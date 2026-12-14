@@ -926,10 +926,22 @@
         resized = true;
       }
       if (!c.on) { c.on = true; c.t0 = now; c.final = false; resized = true; }
+      // tt-setup.js holds an experiment plot (empty axes) until its gold pulse reaches it.
+      var held = c.cv.classList.contains('is-held');
+      if (held) {
+        c.t0 = now;
+        c.final = false;
+        if (c.wasHeld && !resized) return;
+        c.wasHeld = true;
+      } else if (c.wasHeld) {
+        c.wasHeld = false;
+        c.t0 = now;
+        c.final = false;
+      }
       var t = still ? 30 : (now - c.t0) / 1000;
       if ((still || c.final) && !resized) return;
       if (c.settle && t > c.settle) c.final = true;
-      if (!still && !c.final) busy = true;
+      if (!still && !c.final && !held) busy = true;
       c.g.setTransform(dpr, 0, 0, dpr, 0, 0);
       c.g.clearRect(0, 0, w, h);
       c.draw(c.g, w, h, t);

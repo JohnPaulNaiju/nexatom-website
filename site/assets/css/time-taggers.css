@@ -4585,3 +4585,296 @@ main.page.tt-main {
     gap: 12px;
   }
 }
+
+/* ---------- Experiment setup diagrams (tt-setup.js) ----------
+   Each card: the setup wired into a small 3D UTT810 and a PC, then down into the graph.
+   Wires are grey; a gold pulse runs through them stage by stage and leaves a gold trail. */
+
+.tt-exp .tt-experiment {
+  position: relative;
+}
+
+.tt-setup-wires {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.tt-experiment > :not(.tt-setup-wires) {
+  position: relative;
+  z-index: 1;
+}
+
+.tt-experiment-head {
+  z-index: 1;
+}
+
+.tt-wire {
+  fill: none;
+  stroke: #c3ccd1;
+  stroke-width: 1.5;
+}
+
+.tt-wire.is-dashed {
+  stroke-dasharray: 4 4;
+}
+
+.tt-wire-trail {
+  fill: none;
+  stroke: rgba(232, 176, 60, 0.75);
+  stroke-width: 1.6;
+}
+
+.tt-wire-pulse {
+  fill: none;
+  stroke: #ffe3a1;
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: 0;
+  filter: drop-shadow(0 0 3px rgba(250, 196, 80, 0.95)) drop-shadow(0 0 9px rgba(250, 196, 80, 0.7));
+}
+
+.tt-wire-label {
+  fill: #7c8a91;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.tt-setup {
+  grid-area: setup;
+  margin: 14px 0 2px;
+  padding: 2px 0 12px;
+}
+
+.tt-setup-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.tt-setup-col,
+.tt-setup-tagger,
+.tt-setup-pc {
+  flex: none;
+}
+
+.tt-setup {
+  overflow: clip;
+  overflow-clip-margin: 16px;
+}
+
+.tt-setup-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.tt-setup-node,
+.tt-setup-pc {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  width: 104px;
+  text-align: center;
+}
+
+.tt-setup-chip {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid #d3dbdf;
+  border-radius: 10px;
+  background: #fff;
+  color: #6b7a82;
+  box-shadow: 0 1px 2px rgba(22, 32, 38, 0.05);
+  transition: color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease, background 0.35s ease;
+}
+
+.tt-setup-chip svg {
+  width: 18px;
+  height: 18px;
+}
+
+.tt-setup-label {
+  color: #33424a;
+  font-size: 11.5px;
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+.tt-setup-label small {
+  display: block;
+  margin-top: 1px;
+  color: #8a979e;
+  font-size: 10.5px;
+  font-weight: 500;
+}
+
+.tt-setup-pc {
+  width: 64px;
+  flex-direction: column-reverse;
+}
+
+.tt-setup-pc .tt-setup-chip {
+  width: 42px;
+  height: 38px;
+}
+
+.tt-setup-pc .tt-setup-chip svg {
+  width: 24px;
+  height: 24px;
+}
+
+.tt-setup-tagger {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+}
+
+.tt-setup-tagger-box {
+  position: relative;
+  width: 150px;
+  height: 92px;
+  border: 1px solid #d3dbdf;
+  border-radius: 14px;
+  background:
+    radial-gradient(80% 70% at 50% 40%, rgba(250, 196, 80, 0), transparent 70%),
+    linear-gradient(180deg, #fbfcfc, #eef3f2);
+  overflow: hidden;
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+/* Until the model has rendered: a drawn enclosure with eight gold inputs. */
+.tt-setup-tagger-box::before {
+  content: "";
+  position: absolute;
+  left: 32px;
+  right: 32px;
+  top: 30px;
+  bottom: 30px;
+  border-radius: 6px;
+  background:
+    radial-gradient(circle, #d8b25e 2.2px, transparent 2.8px) 6px 50% / 10.8px 100% repeat-x,
+    linear-gradient(160deg, #2a3136, #15191c);
+  box-shadow: 0 8px 16px -8px rgba(0, 0, 0, 0.5);
+  transition: opacity 0.3s ease;
+}
+
+.tt-setup-tagger-box.has-shot::before,
+.tt-setup-tagger-box.has-live::before {
+  opacity: 0;
+}
+
+.tt-setup-tagger-box img,
+.tt-setup-tagger-box canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.tt-setup-tagger-box img:not([src]) {
+  visibility: hidden;
+}
+
+.tt-setup-tagger-box.has-live img {
+  opacity: 0;
+}
+
+/* Lit as the pulse arrives */
+.tt-setup .is-lit .tt-setup-chip {
+  border-color: rgba(232, 176, 60, 0.8);
+  color: #b88428;
+  background: #fffaf0;
+  box-shadow: 0 0 0 3px rgba(250, 196, 80, 0.16), 0 0 14px rgba(250, 196, 80, 0.55);
+}
+
+.tt-setup-tagger.is-lit .tt-setup-tagger-box {
+  border-color: rgba(232, 176, 60, 0.85);
+  background:
+    radial-gradient(70% 70% at 50% 45%, rgba(250, 196, 80, 0.22), transparent 70%),
+    linear-gradient(180deg, #fffdf7, #f4f1e8);
+  box-shadow: 0 0 0 3px rgba(250, 196, 80, 0.16), 0 0 22px rgba(250, 196, 80, 0.5);
+}
+
+/* The graph lights up when the pulse lands, then plots */
+.tt-exp .tt-experiment figure.is-hit .tt-plotwin,
+.tt-exp .tt-experiment figure.tt-plotwin.is-hit {
+  animation: tt-hit 1.2s ease-out;
+}
+
+@keyframes tt-hit {
+  0% { box-shadow: 0 0 0 2px rgba(250, 196, 80, 0.9), 0 0 34px rgba(250, 196, 80, 0.6); }
+  100% { box-shadow: 0 0 0 0 rgba(250, 196, 80, 0), 0 0 0 rgba(250, 196, 80, 0); }
+}
+
+/* Pinned stage: prompt, steps and result on top, then the setup, then the graph at the bottom. */
+.tt-scrolltrack.is-scrolling .tt-exp.has-setup .tt-experiment {
+  grid-template-rows: auto auto auto auto minmax(0, 1fr);
+  grid-template-areas:
+    "field quote"
+    "title quote"
+    "steps result"
+    "setup setup"
+    "fig fig";
+}
+
+.tt-scrolltrack.is-scrolling .tt-exp.has-setup .tt-experiment ol,
+.tt-scrolltrack.is-scrolling .tt-exp.has-setup .tt-experiment .tt-result {
+  margin-top: 12px;
+}
+
+.tt-scrolltrack.is-scrolling .tt-exp.has-setup .tt-experiment .tt-plotwin {
+  margin: 4px 0 0;
+}
+
+/* Cards shown one after another: setup across the top, text and graph below. */
+.tt-exp.has-setup .tt-experiment {
+  grid-template-areas:
+    "setup setup"
+    "head fig";
+}
+
+.tt-exp.has-setup .tt-experiment-head { grid-area: head; }
+.tt-exp.has-setup .tt-experiment figure { grid-area: fig; }
+.tt-exp.has-setup .tt-setup { margin: 22px 26px 0; }
+.tt-scrolltrack.is-scrolling .tt-exp.has-setup .tt-setup { margin: 14px 0 2px; }
+
+@media (max-width: 860px) {
+  .tt-exp.has-setup .tt-experiment {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "head"
+      "setup"
+      "fig";
+  }
+
+  .tt-exp.has-setup .tt-setup {
+    margin: 4px 16px 0;
+  }
+
+  /* Compact nodes; tt-setup.js scales the row to the card width. */
+  .tt-setup-row { gap: 10px; }
+  .tt-setup-node { width: 76px; }
+  .tt-setup-label { font-size: 12.5px; }
+  .tt-setup-label small { display: none; }
+  .tt-setup-tagger-box { width: 112px; height: 70px; }
+  .tt-setup-tagger-box::before { left: 22px; right: 22px; top: 22px; bottom: 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tt-wire-pulse { display: none; }
+  .tt-exp .tt-experiment figure.is-hit .tt-plotwin,
+  .tt-exp .tt-experiment figure.tt-plotwin.is-hit { animation: none; }
+}
