@@ -1,0 +1,50 @@
+# Tools
+
+Helpers used to build and check the static site. None of them run on the live site.
+
+## Site checks
+
+- `verify_site.py`: checks every page for the shared header and footer, the current-page
+  link, the stylesheet, logo and favicon, and other site rules. Run from the repo root:
+  `python3 tools/verify_site.py`
+- `test_download_metadata.js`: tests for `site/assets/js/download-metadata.js`.
+
+## Site build (`site-build/`)
+
+The three time tagger product pages (`site/products/time-taggers/utt810/`, `utt-16in-8out/`,
+`utt32/`) are generated. Edit the family page `site/products/time-taggers/index.html`, then run:
+
+```bash
+python3 tools/site-build/build_product_pages.py "$PWD/site"
+```
+
+- `build_product_pages.py` copies the shared sections (GUI, MCP, MCP agent, experiments,
+  export, APIs) from the family page into each product page, with that model's specs, photos
+  and 3D model. It then runs `apply_chrome.py`.
+- `apply_chrome.py` writes the shared header and footer into every page of the site. It can
+  also run on its own: `python3 tools/site-build/apply_chrome.py "$PWD/site"`
+
+Run `verify_site.py` afterwards.
+
+## 3D models (`models/`)
+
+The web models in `site/assets/models/` come from the enclosure CAD (STEP) files, which are
+not in this repo.
+
+1. `step2glb.py SRC.step OUT.glb [linear_deflection] [angular_deflection]` converts a STEP
+   assembly to glTF. Needs OpenCascade's Python bindings (`pip install cadquery-ocp`).
+2. `build_models.py`, run from a folder that holds `glb/utt810_raw.glb`,
+   `glb/utt160810_raw.glb` and `glb/utt3210_raw.glb`, keeps the visible parts and writes
+   `glb/<model>_web.glb`.
+3. `glbtool.py` is the GLB editing library behind it (drop nodes, graft nodes, repack);
+   `glbinfo.py` and `glbnames.py` print a model's size and node names.
+
+## Video (`media/`)
+
+macOS command-line tools (AVFoundation) used to prepare the GUI clips in
+`site/assets/videos/time-taggers/`. Run with `swift <file>.swift ...` or compile with
+`swiftc -O <file>.swift -o <name>`.
+
+- `trim.swift SRC OUT START END` cuts a clip without re-encoding.
+- `cropper.swift` crops a region to a muted H.264 clip or a JPEG still (usage in the file).
+- `transcode.swift SRC OUT WIDTH HEIGHT BITRATE FPS` re-encodes to H.264.
