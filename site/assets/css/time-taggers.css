@@ -9,7 +9,14 @@
   --tt-panel-ink: #e6eef1;
   --tt-panel-muted: #9fb2ba;
   --tt-header: 89px;
-  --tt-radius: 10px;
+  --tt-radius: 14px;
+  --tt-line-soft: rgba(22, 32, 38, 0.09);
+  --tt-faint: #8a979e;
+  --tt-shadow-sm: 0 1px 2px rgba(22, 32, 38, 0.04), 0 6px 18px -10px rgba(22, 32, 38, 0.16);
+  --tt-shadow: 0 1px 2px rgba(22, 32, 38, 0.04), 0 24px 48px -24px rgba(22, 32, 38, 0.24);
+  --tt-shadow-lg: 0 2px 4px rgba(22, 32, 38, 0.04), 0 40px 80px -32px rgba(14, 26, 32, 0.38);
+  --tt-dark: #0d171c;
+  --tt-sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
 main.page.tt-main {
@@ -1505,50 +1512,308 @@ main.page.tt-main {
   object-fit: contain;
 }
 
-/* ---------- Scroll-driven tab sets ---------- */
+/* ---------- Scroll-driven stages (GUI views, experiments) ----------
+   tt-page.js pins .tt-scrolltrack-sticky and sizes it to the screen under the header
+   (.is-scrolling). Panels then fill that stage. Short or narrow screens get .is-stacked. */
 
 .tt-scrolltrack {
   position: relative;
+}
+
+.tt-tab-num,
+.tt-exp-count {
+  display: none;
 }
 
 .tt-scrolltrack.is-scrolling .tt-scrolltrack-sticky {
   position: sticky;
 }
 
+.tt-scrolltrack.is-scrolling .tt-scrolltrack-sticky > .tt-wrap {
+  height: 100%;
+  max-width: 1400px;
+}
+
+.tt-scrolltrack.is-scrolling [data-tabs] {
+  height: 100%;
+}
+
 .tt-scrolltrack.is-scrolling .tt-panels {
   display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  min-height: 0;
 }
 
 .tt-scrolltrack.is-scrolling .tt-panels > [role="tabpanel"] {
   grid-area: 1 / 1;
-  transition: opacity 0.35s ease, transform 0.35s ease, visibility 0.35s;
+  min-height: 0;
+  transition: opacity 0.45s ease, transform 0.45s ease, visibility 0.45s;
 }
 
 .tt-scrolltrack.is-scrolling .tt-panels > .is-off {
   opacity: 0;
   visibility: hidden;
-  transform: translateY(10px);
+  transform: translateY(14px) scale(0.99);
 }
 
 .tt-scrolltrack.is-scrolling .tt-tab {
   position: relative;
 }
 
-.tt-scrolltrack.is-scrolling .tt-tab[aria-selected="true"] {
-  box-shadow: inset 3px 0 0 var(--line);
-}
-
 .tt-scrolltrack.is-scrolling .tt-tab[aria-selected="true"]::after {
   content: "";
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 3px;
-  height: calc(var(--p, 0) * 100%);
   border-radius: 2px;
-  background: var(--cyan);
+  background: linear-gradient(90deg, var(--cyan), var(--tt-glow));
 }
 
+/* GUI: segmented views on top, the recording fills the rest of the stage. */
+.tt-scrolltrack.is-scrolling .tt-gui {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 16px;
+  align-items: stretch;
+}
+
+.tt-scrolltrack.is-scrolling .tt-gui .tt-tablist {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  padding: 6px;
+  border: 1px solid var(--tt-line-soft);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: var(--tt-shadow-sm);
+  backdrop-filter: blur(10px);
+}
+
+.tt-scrolltrack.is-scrolling .tt-gui .tt-tab {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 12px;
+  align-items: baseline;
+  padding: 12px 16px 14px;
+  border: 0;
+  border-radius: 11px;
+  font-size: 16px;
+  box-shadow: none;
+}
+
+.tt-scrolltrack.is-scrolling .tt-gui .tt-tab small {
+  grid-column: 2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tt-scrolltrack.is-scrolling .tt-tab-num {
+  display: block;
+  grid-row: span 2;
+  color: var(--tt-faint);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.tt-scrolltrack.is-scrolling .tt-gui .tt-tab[aria-selected="true"] {
+  background: var(--panel);
+  color: #fff;
+  box-shadow: 0 12px 26px -14px rgba(10, 20, 26, 0.7);
+}
+
+.tt-scrolltrack.is-scrolling .tt-gui .tt-tab[aria-selected="true"] small {
+  color: var(--tt-panel-muted);
+}
+
+.tt-scrolltrack.is-scrolling .tt-gui .tt-tab[aria-selected="true"] .tt-tab-num {
+  color: #7fd0d8;
+}
+
+.tt-scrolltrack.is-scrolling .tt-gui .tt-tab[aria-selected="true"]::after {
+  left: 16px;
+  right: 16px;
+  bottom: 6px;
+  height: 2px;
+  transform: scaleX(var(--p, 0));
+  transform-origin: left;
+}
+
+.tt-scrolltrack.is-scrolling .tt-gui .tt-panels {
+  container-type: size;
+}
+
+/* Widest the recording (1280 x 636) can be while it and the stats row fit the stage. */
+.tt-scrolltrack.is-scrolling .tt-gui .tt-tabpanel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  width: min(100%, calc((100cqh - 92px) * 2.0126));
+  margin: 0 auto;
+}
+
+.tt-scrolltrack.is-scrolling .tt-gui-frame {
+  aspect-ratio: 1280 / 636;
+}
+
+.tt-scrolltrack.is-scrolling .tt-gui-frame video {
+  height: 100%;
+  object-fit: cover;
+}
+
+.tt-scrolltrack.is-scrolling .tt-gui .tt-stats {
+  margin-top: 0;
+}
+
+/* Experiments: list and counter on the left, the full result card on the right. */
+.tt-scrolltrack.is-scrolling .tt-exp {
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+.tt-exp-side {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 0;
+}
+
+.tt-scrolltrack.is-scrolling .tt-exp .tt-tablist {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  gap: 4px;
+}
+
+.tt-scrolltrack.is-scrolling .tt-exp .tt-tab {
+  padding: 10px 14px 10px 18px;
+  font-size: 15px;
+}
+
+.tt-scrolltrack.is-scrolling .tt-exp .tt-tab small {
+  font-size: 12.5px;
+}
+
+.tt-scrolltrack.is-scrolling .tt-exp .tt-tab[aria-selected="true"]::after {
+  top: 10px;
+  bottom: 10px;
+  left: 7px;
+  width: 3px;
+  transform: scaleY(var(--p, 0));
+  transform-origin: top;
+}
+
+.tt-scrolltrack.is-scrolling .tt-exp-count {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 120px;
+  padding: 20px 22px;
+  border-radius: 18px;
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(47, 169, 189, 0.28), transparent 60%),
+    linear-gradient(160deg, #1b2c35, #0f1a20);
+  color: #fff;
+  overflow: hidden;
+}
+
+.tt-exp-count::before {
+  content: "";
+  position: absolute;
+  inset: 18px 18px auto;
+  height: 46%;
+  opacity: 0.55;
+  background:
+    linear-gradient(transparent 49.5%, rgba(255, 255, 255, 0.08) 50%, transparent 50.5%) 0 0 / 100% 25%,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 80' preserveAspectRatio='none'%3E%3Cpath d='M0 74 L40 74 L52 70 L60 60 L66 40 L70 18 L74 6 L78 18 L82 40 L88 60 L96 70 L108 74 L200 74' fill='none' stroke='%237fd0d8' stroke-width='1.6' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+
+.tt-exp-count b {
+  font-size: 56px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.tt-exp-count span {
+  margin-left: 6px;
+  color: var(--tt-panel-muted);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.tt-exp-count i {
+  position: relative;
+  display: block;
+  height: 3px;
+  margin: 16px 0 10px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.tt-exp-count i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--tt-glow), #7fd0d8);
+  transform: scaleX(var(--tp, 0));
+  transform-origin: left;
+}
+
+.tt-exp-count small {
+  color: var(--tt-panel-muted);
+  font-size: 13px;
+}
+
+.tt-scrolltrack.is-scrolling .tt-exp .tt-experiment {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    "field quote"
+    "title quote"
+    "fig fig"
+    "steps result";
+  column-gap: 32px;
+  height: 100%;
+  padding: 22px 28px 20px;
+}
+
+.tt-scrolltrack.is-scrolling .tt-experiment-head {
+  display: contents;
+}
+
+.tt-scrolltrack.is-scrolling .tt-experiment .tt-field { grid-area: field; }
+.tt-scrolltrack.is-scrolling .tt-experiment h3 { grid-area: title; margin: 0; font-size: 26px; }
+.tt-scrolltrack.is-scrolling .tt-experiment blockquote { grid-area: quote; align-self: center; margin: 0; }
+.tt-scrolltrack.is-scrolling .tt-experiment ol { grid-area: steps; align-self: center; margin: 0; }
+.tt-scrolltrack.is-scrolling .tt-experiment .tt-result { grid-area: result; align-self: center; margin: 0; }
+
+.tt-scrolltrack.is-scrolling .tt-exp .tt-experiment figure {
+  grid-area: fig;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  margin: 18px -28px 16px;
+  padding: 10px 28px;
+  border: 0;
+  border-top: 1px solid var(--tt-line-soft);
+  border-bottom: 1px solid var(--tt-line-soft);
+  background: #fff;
+}
+
+.tt-scrolltrack.is-scrolling .tt-exp .tt-experiment figure img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Stacked: every panel in turn, titled, without the tab list. */
 .tt-panel-title {
   display: none;
 }
@@ -1573,18 +1838,13 @@ main.page.tt-main {
   gap: 36px;
 }
 
-/* ---------- Experiments (tab list + panel) ---------- */
+/* ---------- Experiments (default card) ---------- */
 
 .tt-exp {
   display: grid;
   grid-template-columns: 280px minmax(0, 1fr);
   gap: 32px;
   align-items: start;
-}
-
-.tt-exp .tt-tab {
-  padding: 11px 14px;
-  font-size: 16px;
 }
 
 .tt-exp .tt-experiment {
@@ -1597,7 +1857,7 @@ main.page.tt-main {
 }
 
 .tt-exp .tt-experiment-head {
-  padding: 26px 26px 20px;
+  padding: 26px 26px 22px;
 }
 
 .tt-exp .tt-experiment figure {
@@ -1605,18 +1865,50 @@ main.page.tt-main {
   flex-direction: column;
   justify-content: center;
   margin: 0;
-  border-left: 1px solid var(--line);
+  border-left: 1px solid var(--tt-line-soft);
 }
 
 .tt-exp .tt-experiment figure img {
   border-top: 0;
 }
 
+.tt-result {
+  display: grid;
+  gap: 3px;
+  margin-top: 4px;
+  padding: 12px 16px;
+  border: 1px solid var(--tt-cyan-line);
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(11, 111, 130, 0.1), rgba(47, 169, 189, 0.04));
+}
+
+.tt-result span {
+  color: var(--cyan);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.tt-result strong {
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.tt-result em {
+  color: var(--muted);
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 400;
+}
+
 @media (max-width: 1080px) {
   .tt-exp { grid-template-columns: minmax(0, 1fr); }
   .tt-exp .tt-tablist { flex-direction: row; flex-wrap: wrap; }
   .tt-exp .tt-experiment { grid-template-columns: minmax(0, 1fr); }
-  .tt-exp .tt-experiment figure { border-left: 0; border-top: 1px solid var(--line); }
+  .tt-exp .tt-experiment figure { border-left: 0; border-top: 1px solid var(--tt-line-soft); }
 }
 
 /* Phones: once the story starts, fold the title away so the cables have room. */
@@ -1637,4 +1929,717 @@ main.page.tt-main {
     margin-bottom: 0;
     opacity: 0;
   }
+}
+
+/* =====================================================================
+   Premium layer: typography, surfaces and section treatments.
+   Kept last so it refines the component rules above without restating them.
+   ===================================================================== */
+
+.tt-main {
+  font-family: var(--tt-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.tt-main h1,
+.tt-main h2,
+.tt-main h3 {
+  font-weight: 750;
+  letter-spacing: -0.022em;
+}
+
+.tt-main h1 { letter-spacing: -0.035em; }
+
+.tt-main p {
+  color: var(--muted);
+}
+
+.tt-main .tt-prompt-text {
+  color: #fff;
+}
+
+.tt-section {
+  padding: 112px 0;
+  border-bottom: 0;
+}
+
+.tt-section.tt-soft {
+  background:
+    radial-gradient(70% 60% at 85% 0%, rgba(11, 111, 130, 0.05), transparent 70%),
+    var(--soft);
+}
+
+.tt-section-head {
+  margin-bottom: 48px;
+}
+
+.tt-section-head h2,
+.tt-mcp h2,
+.tt-code h2,
+.tt-split h2,
+.tt-ports h2 {
+  font-size: clamp(30px, 3.4vw, 46px);
+  line-height: 1.06;
+  margin-bottom: 16px;
+}
+
+.tt-section-head p {
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.tt-kicker {
+  padding: 6px 12px 6px 10px;
+  border: 1px solid var(--tt-cyan-line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.7);
+  font-size: 11.5px;
+  letter-spacing: 0.1em;
+}
+
+.tt-kicker::before {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--tt-glow);
+  box-shadow: 0 0 0 3px rgba(47, 169, 189, 0.18);
+}
+
+.tt-lead {
+  font-size: 20px;
+  line-height: 1.55;
+}
+
+/* Buttons inside the time tagger pages */
+.tt-main .button {
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 12px;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.06), 0 10px 22px -12px rgba(11, 111, 130, 0.7);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.tt-main .button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.06), 0 16px 28px -12px rgba(11, 111, 130, 0.8);
+}
+
+.tt-main .button.secondary {
+  border-color: var(--tt-line-soft);
+  background: #fff;
+  color: var(--ink);
+  box-shadow: var(--tt-shadow-sm);
+}
+
+.tt-main .button.secondary:hover {
+  border-color: var(--tt-cyan-line);
+  color: var(--cyan);
+}
+
+/* Reveal: a little softer and with blur for depth */
+.tt-js .tt-reveal {
+  transform: translateY(24px);
+  filter: blur(4px);
+  transition: opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.8s ease;
+}
+
+.tt-js .tt-reveal.is-visible {
+  filter: none;
+}
+
+/* ---------- Story ---------- */
+
+.tt-story {
+  background:
+    radial-gradient(60% 50% at 70% 60%, rgba(184, 132, 40, 0.07), transparent 70%),
+    radial-gradient(50% 40% at 20% 10%, rgba(11, 111, 130, 0.06), transparent 70%),
+    linear-gradient(180deg, #fff 0%, var(--soft) 55%, #fff 100%);
+  border-bottom: 0;
+}
+
+.tt-story-copy h1 {
+  font-size: clamp(40px, 4.6vw, 64px);
+  line-height: 1;
+}
+
+.tt-story-copy h1 span {
+  background: linear-gradient(90deg, var(--cyan), var(--tt-glow));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.tt-story-step strong {
+  font-size: 22px;
+  letter-spacing: -0.015em;
+}
+
+.tt-story-spec {
+  border-color: rgba(255, 255, 255, 0.8);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: var(--tt-shadow);
+  backdrop-filter: blur(14px) saturate(1.3);
+}
+
+.tt-story-spec span {
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.tt-story-spec strong {
+  font-size: 30px;
+  letter-spacing: -0.03em;
+}
+
+.tt-event-log-wrap.tt-frame,
+.tt-event-log-wrap {
+  border-radius: 16px;
+}
+
+/* ---------- Product hero ---------- */
+
+.tt-hero {
+  position: relative;
+  padding: 56px 0 88px;
+  border-bottom: 0;
+  background:
+    radial-gradient(50% 70% at 78% 45%, rgba(47, 169, 189, 0.14), transparent 70%),
+    radial-gradient(40% 50% at 10% 0%, rgba(184, 132, 40, 0.07), transparent 70%),
+    linear-gradient(180deg, #fff 0%, var(--soft) 100%);
+  overflow: hidden;
+}
+
+.tt-hero h1 {
+  font-size: clamp(38px, 4.4vw, 60px);
+  line-height: 1.02;
+}
+
+.tt-badge {
+  padding: 7px 12px;
+  border-color: var(--tt-line-soft);
+  background: rgba(255, 255, 255, 0.8);
+  color: var(--ink);
+  font-size: 12.5px;
+  box-shadow: var(--tt-shadow-sm);
+}
+
+.tt-badge::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--tt-glow);
+  vertical-align: 1px;
+}
+
+.tt-viewer {
+  aspect-ratio: 5 / 4;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 28px;
+  background:
+    radial-gradient(60% 55% at 50% 45%, #fff 0%, rgba(255, 255, 255, 0) 70%),
+    linear-gradient(160deg, #eef4f6, #dfe9ed);
+  box-shadow: var(--tt-shadow-lg), inset 0 1px 0 #fff;
+}
+
+.tt-viewer::after {
+  content: "";
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  bottom: 12%;
+  height: 8%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(14, 26, 32, 0.18), transparent);
+  pointer-events: none;
+}
+
+.tt-viewer-hint {
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  border: 1px solid var(--tt-line-soft);
+  backdrop-filter: blur(8px);
+}
+
+/* ---------- Metrics ---------- */
+
+.tt-section.tt-section-tight,
+.tt-section.tt-section-tight.tt-soft {
+  padding: 0 0 72px;
+  background: linear-gradient(180deg, var(--soft) 0%, #fff 100%);
+}
+
+.tt-metrics {
+  margin-top: -40px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.86);
+  box-shadow: var(--tt-shadow);
+  backdrop-filter: blur(12px);
+}
+
+.tt-metric {
+  padding: 26px 22px;
+  border-right-color: var(--tt-line-soft);
+}
+
+.tt-metric strong {
+  font-size: clamp(22px, 2vw, 28px);
+  white-space: nowrap;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+
+.tt-metric span {
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* ---------- Lineup ---------- */
+
+.tt-lineup {
+  gap: 22px;
+}
+
+.tt-model-card {
+  border-color: var(--tt-line-soft);
+  border-radius: 22px;
+  box-shadow: var(--tt-shadow-sm);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.tt-model-card:hover,
+.tt-model-card:focus-visible {
+  border-color: var(--tt-cyan-line);
+  box-shadow: var(--tt-shadow-lg);
+  transform: translateY(-6px);
+}
+
+.tt-model-card figure {
+  padding: 30px 28px 14px;
+  background:
+    radial-gradient(70% 70% at 50% 60%, #fff 0%, transparent 70%),
+    linear-gradient(180deg, #f6f9fa, #e7eff2);
+}
+
+.tt-model-card img {
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.tt-model-card:hover img {
+  transform: scale(1.04);
+}
+
+.tt-model-body {
+  padding: 24px 26px 26px;
+}
+
+.tt-model-body .tt-channels {
+  font-size: 52px;
+  letter-spacing: -0.05em;
+  background: linear-gradient(180deg, var(--cyan), #0a5867);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.tt-model-body .tt-channels small {
+  -webkit-text-fill-color: var(--muted);
+  letter-spacing: 0;
+}
+
+.tt-model-body li {
+  border-bottom-color: var(--tt-line-soft);
+}
+
+/* ---------- Comparison table ---------- */
+
+.tt-table-wrap {
+  border-color: var(--tt-line-soft);
+  border-radius: 20px;
+  box-shadow: var(--tt-shadow);
+}
+
+.tt-compare th,
+.tt-compare td {
+  padding: 16px 22px;
+  border-bottom-color: var(--tt-line-soft);
+}
+
+.tt-compare thead th {
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  font-size: 18px;
+  letter-spacing: -0.01em;
+}
+
+.tt-compare tbody tr:nth-child(even) {
+  background: rgba(244, 247, 248, 0.6);
+}
+
+.tt-compare tbody tr:hover {
+  background: var(--tt-cyan-soft);
+}
+
+.tt-compare tbody th {
+  font-size: 13px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+/* ---------- Tabs and panels ---------- */
+
+.tt-tab {
+  border-radius: 12px;
+  transition: background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.tt-tab[aria-selected="true"] {
+  border-color: var(--tt-line-soft);
+  box-shadow: var(--tt-shadow-sm);
+}
+
+.tt-scrolltrack.is-scrolling .tt-exp .tt-tab[aria-selected="true"] {
+  border-color: var(--tt-line-soft);
+  background: #fff;
+  box-shadow: var(--tt-shadow-sm);
+}
+
+.tt-frame {
+  border-color: rgba(10, 18, 22, 0.9);
+  border-radius: 18px;
+  box-shadow: var(--tt-shadow-lg);
+}
+
+.tt-stats {
+  border-color: var(--tt-line-soft);
+  border-radius: 14px;
+  background: var(--tt-line-soft);
+  box-shadow: var(--tt-shadow-sm);
+}
+
+.tt-stats span {
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.tt-stats strong {
+  font-size: 19px;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.tt-experiment {
+  border-color: var(--tt-line-soft);
+  border-radius: 22px;
+  box-shadow: var(--tt-shadow);
+}
+
+.tt-experiment blockquote {
+  padding: 14px 18px;
+  border-left: 0;
+  border-radius: 14px;
+  background: #16222a;
+  color: #fff;
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+.tt-experiment blockquote::before {
+  content: "Prompt";
+  display: block;
+  margin-bottom: 4px;
+  color: #7fd0d8;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.tt-experiment ol li {
+  border-color: var(--tt-line-soft);
+  background: #fff;
+  color: var(--ink);
+  font-size: 12.5px;
+}
+
+/* ---------- Dark sections (MCP, APIs) ---------- */
+
+.tt-section.tt-dark {
+  position: relative;
+  background:
+    radial-gradient(60% 70% at 85% 20%, rgba(47, 169, 189, 0.16), transparent 65%),
+    radial-gradient(45% 60% at 5% 100%, rgba(184, 132, 40, 0.1), transparent 70%),
+    var(--tt-dark);
+  color: var(--tt-panel-ink);
+  overflow: hidden;
+}
+
+.tt-section.tt-dark::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(70% 80% at 60% 40%, #000, transparent 75%);
+  mask-image: radial-gradient(70% 80% at 60% 40%, #000, transparent 75%);
+  pointer-events: none;
+}
+
+.tt-section.tt-dark > .tt-wrap {
+  position: relative;
+}
+
+.tt-dark h2,
+.tt-dark h3,
+.tt-dark strong {
+  color: #fff;
+}
+
+.tt-dark p,
+.tt-main .tt-dark p {
+  color: var(--tt-panel-muted);
+}
+
+.tt-dark .tt-kicker {
+  border-color: rgba(127, 208, 216, 0.3);
+  background: rgba(127, 208, 216, 0.08);
+  color: #7fd0d8;
+}
+
+.tt-dark .tt-mcp-flow div {
+  border-color: rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(6px);
+}
+
+.tt-dark .tt-mcp-flow span {
+  color: var(--tt-panel-muted);
+}
+
+.tt-dark .tt-mcp-flow div::before {
+  display: block;
+  margin-bottom: 8px;
+  color: #7fd0d8;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.tt-dark .tt-mcp-flow div:nth-child(1)::before { content: "01"; }
+.tt-dark .tt-mcp-flow div:nth-child(2)::before { content: "02"; }
+.tt-dark .tt-mcp-flow div:nth-child(3)::before { content: "03"; }
+
+.tt-dark .tt-prompt {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 22px;
+  background: linear-gradient(160deg, rgba(34, 52, 61, 0.9), rgba(16, 26, 32, 0.95));
+  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(10px);
+}
+
+.tt-prompt {
+  border-radius: 22px;
+}
+
+.tt-dark .tt-api-list li strong {
+  color: #fff;
+}
+
+.tt-dark .tt-api-list li {
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+  color: var(--tt-panel-muted);
+}
+
+.tt-dark .tt-frame {
+  border-color: rgba(255, 255, 255, 0.1);
+  background: rgba(8, 14, 18, 0.85);
+  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.tt-dark .button.secondary {
+  border-color: rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.04);
+  color: #fff;
+  box-shadow: none;
+}
+
+.tt-dark .button.secondary:hover {
+  border-color: rgba(127, 208, 216, 0.6);
+  color: #7fd0d8;
+}
+
+.tt-langs {
+  padding: 10px 12px 0;
+}
+
+/* ---------- Export ---------- */
+
+.tt-format {
+  border-color: var(--tt-line-soft);
+  border-radius: 14px;
+  box-shadow: var(--tt-shadow-sm);
+}
+
+.tt-export-grid {
+  gap: 22px;
+}
+
+.tt-export-grid figure {
+  padding: 10px 10px 16px;
+  border: 1px solid var(--tt-line-soft);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: var(--tt-shadow-sm);
+}
+
+.tt-export-grid img {
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+.tt-export-grid figcaption {
+  padding: 0 8px;
+}
+
+.tt-file {
+  border-top-color: var(--tt-line-soft);
+}
+
+/* ---------- Ports, photos, applications, specs ---------- */
+
+.tt-panel-diagram {
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 24px;
+  background:
+    radial-gradient(80% 80% at 50% 0%, rgba(201, 162, 77, 0.12), transparent 70%),
+    linear-gradient(160deg, #222a30, #14191d);
+  box-shadow: var(--tt-shadow-lg), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.tt-port {
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.35), 0 6px 12px -4px rgba(0, 0, 0, 0.6);
+}
+
+.tt-photo img {
+  border-color: var(--tt-line-soft);
+  border-radius: 20px;
+  box-shadow: var(--tt-shadow);
+}
+
+.tt-apps {
+  gap: 16px;
+  counter-reset: tt-app;
+}
+
+.tt-app {
+  position: relative;
+  padding: 24px 22px 22px;
+  border-color: var(--tt-line-soft);
+  border-radius: 18px;
+  box-shadow: var(--tt-shadow-sm);
+  counter-increment: tt-app;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.tt-app::before {
+  content: counter(tt-app, decimal-leading-zero);
+  display: block;
+  margin-bottom: 14px;
+  color: var(--tt-glow);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.tt-app:hover {
+  border-color: var(--tt-cyan-line);
+  box-shadow: var(--tt-shadow);
+  transform: translateY(-3px);
+}
+
+.tt-specs-table .tt-table-wrap {
+  padding: 8px 26px;
+}
+
+.tt-specs-table .spec-table th,
+.tt-specs-table .spec-table td {
+  padding: 14px 8px;
+  border-bottom-color: var(--tt-line-soft);
+}
+
+.tt-specs-table .spec-table tr:last-child th,
+.tt-specs-table .spec-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.tt-specs-table .spec-table th {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- Video and closing call to action ---------- */
+
+.tt-video {
+  border-color: var(--tt-line-soft);
+  border-radius: 24px;
+  box-shadow: var(--tt-shadow-lg);
+}
+
+.tt-cta {
+  position: relative;
+  padding: 48px 52px;
+  border-radius: 28px;
+  background:
+    radial-gradient(60% 120% at 100% 0%, rgba(47, 169, 189, 0.3), transparent 60%),
+    radial-gradient(50% 120% at 0% 100%, rgba(184, 132, 40, 0.16), transparent 60%),
+    linear-gradient(140deg, #1b2c35, var(--tt-dark));
+  box-shadow: var(--tt-shadow-lg);
+  overflow: hidden;
+}
+
+.tt-cta h2 {
+  font-size: clamp(26px, 2.8vw, 36px);
+}
+
+.tt-main .tt-cta p {
+  color: var(--tt-panel-muted);
+}
+
+.tt-cta .button.secondary {
+  border-color: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+  box-shadow: none;
+}
+
+@media (max-width: 860px) {
+  .tt-section { padding: 72px 0; }
+  .tt-section.tt-section-tight { padding: 0 0 48px; }
+  .tt-metrics { margin-top: -28px; }
+  .tt-cta { padding: 32px 24px; border-radius: 22px; }
+  .tt-viewer { border-radius: 22px; }
+  .tt-specs-table .tt-table-wrap { padding: 4px 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tt-js .tt-reveal { filter: none; }
+  .tt-model-card img,
+  .tt-app,
+  .tt-main .button { transition: none; }
 }

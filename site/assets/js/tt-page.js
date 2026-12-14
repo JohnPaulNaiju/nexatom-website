@@ -115,22 +115,29 @@
       set.ttSelect(m === 'stacked' ? tabs[0] : selected(), false, true);
     }
 
+    var counter = track.querySelector('[data-track-count]');
+
+    // The pinned panel is a stage that fills the screen under the header; its media
+    // scales to the stage height. Narrow or short screens show the panels stacked.
     function layout() {
       pending = 0;
       var vh = window.innerHeight, hh = headerHeight();
-      setMode('scroll');
-      track.style.height = '';
-      var h = stick.offsetHeight;
-      active = window.innerWidth > 860 && h <= vh - hh - 24;
+      var gap = vh > 820 ? 24 : 14;
+      var stage = vh - hh - gap * 2;
+      active = window.innerWidth > 860 && stage >= 500;
       if (!active) {
         setMode('stacked');
         stick.style.top = '';
+        stick.style.height = '';
+        track.style.height = '';
         return;
       }
+      setMode('scroll');
       var step = Math.max(vh * 0.5, 320);
-      stickTop = hh + Math.min(72, Math.max(16, (vh - hh - h) / 3));
+      stickTop = hh + gap;
       stick.style.top = stickTop + 'px';
-      track.style.height = (h + n * step) + 'px';
+      stick.style.height = stage + 'px';
+      track.style.height = (stage + n * step) + 'px';
       total = n * step;
       update();
     }
@@ -142,6 +149,8 @@
       var idx = Math.floor(f * n);
       set.ttSelect(tabs[idx]);
       tabs[idx].style.setProperty('--p', (f * n - idx).toFixed(3));
+      track.style.setProperty('--tp', f.toFixed(3));
+      if (counter) counter.textContent = (idx < 9 ? '0' : '') + (idx + 1);
     }
 
     set.ttScrollTo = function (i) {
