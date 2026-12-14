@@ -3,10 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Nexatom Universal Time Taggers include UTT810 and custom high-channel-count boards for event timing workflows.">
+  <meta name="description" content="Nexatom Universal Time Taggers: UTT810, UTT160810 and UTT3210 with 8, 16 or 32 inputs, under 10 ps timing jitter, 1 ps time bins, a native GUI, AI control through Nexatom MCP, and C, C++, Python and MATLAB APIs.">
   <title>Universal Time Taggers | Nexatom Research &amp; Instruments</title>
   <link rel="stylesheet" href="../../assets/css/styles.css">
+  <link rel="stylesheet" href="../../assets/css/time-taggers.css">
   <link rel="icon" type="image/png" href="../../assets/images/nexatom-favicon-filled.png">
+  <link rel="modulepreload" href="../../assets/js/tt-3d.js">
 </head>
 <body>
   <header class="site-header">
@@ -21,60 +23,443 @@
       <a href="../../contact/">Contact</a>
     </nav>
   </header>
-  <main class="page">
-    <section class="hero">
-      <div>
-        <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="../../">Home</a><span>/</span><a href="../../products/">Products</a><span>/</span><span>Time Taggers</span>
-        </nav>
-        <div class="eyebrow">Products / Time Taggers</div>
-        <h1>Nexatom Universal Time Taggers</h1>
-        <p>Multi-channel event-timing hardware for coincidence, histogram, correlation, and synchronized measurements.</p>
-        <div class="actions">
-          <a class="button" href="../../products/time-taggers/utt810/">View UTT810</a>
-          <a class="button secondary" href="../../contact/">Discuss custom boards</a>
+  <main class="page tt-main">
+    <section class="tt-story" data-model="../../assets/models/utt810.glb" data-logo='{"logoFlip":true}' aria-labelledby="tt-title">
+      <div class="tt-story-sticky">
+        <canvas class="tt-story-photons" aria-hidden="true"></canvas>
+        <canvas class="tt-story-model" aria-hidden="true"></canvas>
+        <img class="tt-story-fallback" src="../../assets/images/time-taggers/lineup-utt810.jpg" alt="Top view of the Nexatom UTT810 time tagger with eight SMA inputs">
+        <div class="tt-story-copy">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="../../">Home</a><span>/</span><a href="../../products/">Products</a><span>/</span><span>Time Taggers</span>
+          </nav>
+          <div class="tt-kicker">Universal Time Tagger</div>
+          <h1 id="tt-title">Nexatom Universal Time Taggers <span>Picosecond precision.</span></h1>
+          <div class="tt-story-steps">
+            <div class="tt-story-step is-active">
+              <strong>Every photon is an event.</strong>
+              <p>Single-photon detectors, scintillators and pulse sources produce streams of events that arrive picoseconds apart.</p>
+            </div>
+            <div class="tt-story-step">
+              <strong>Captured on every input.</strong>
+              <p>Each SMA input discriminates the pulse with its own threshold, edge, delay and hysteresis.</p>
+            </div>
+            <div class="tt-story-step">
+              <strong>Time-tagged in hardware.</strong>
+              <p>The FPGA stamps every arrival with 1 ps resolution and streams the tags over USB 3, ready for live analysis or export.</p>
+            </div>
+            <div class="tt-story-step">
+              <strong>Built for your channel count.</strong>
+              <p>The same timing core, software and APIs in 8, 16 and 32 channel models.</p>
+            </div>
+          </div>
+          <div class="tt-story-specs" aria-label="Key specifications">
+            <div class="tt-story-spec"><span>Timing jitter</span><strong>&lt;10 ps</strong></div>
+            <div class="tt-story-spec"><span>Sampling rate</span><strong>125 MSPS</strong></div>
+            <div class="tt-story-spec"><span>Time bin width</span><strong>1 ps</strong></div>
+            <div class="tt-story-spec"><span>Channels</span><strong>8 · 16 · 32</strong></div>
+          </div>
         </div>
+        <div class="tt-event-log-wrap tt-frame" aria-hidden="true">
+          <div class="tt-frame-bar"><span class="tt-dots"><i></i><i></i><i></i></span>Live time tags<span class="tt-frame-tag">ps</span></div>
+          <ul class="tt-event-log">
+            <li><span>Input 3</span><b>846 216 876 888 990 ps</b></li>
+            <li><span>Input 2</span><b>846 216 624 864 795 ps</b></li>
+            <li><span>Input 1</span><b>846 216 250 680 796 ps</b></li>
+          </ul>
+        </div>
+        <div class="tt-story-progress" aria-hidden="true"><i class="is-on"></i><i></i><i></i><i></i></div>
+        <div class="tt-scroll-hint" aria-hidden="true">Scroll to follow the photons &darr;</div>
       </div>
-      <figure class="product-visual">
-        <img src="../../assets/images/time-taggers/utt810-product.jpg" alt="Nexatom UTT810 enclosed time tagger with software interface">
-      </figure>
     </section>
 
-    <section class="section">
-      <div class="eyebrow">Hardware variants</div>
-      <h2>Time-tagging hardware platforms</h2>
-      <p>UTT810 is the 8-channel model with a Windows software installer. The higher-channel boards extend the same time-tagging product family into custom channel counts.</p>
-      <div class="grid">
-        <div class="card media-card">
-          <img class="contain-image" src="../../assets/images/time-taggers/utt810-box.png" alt="Nexatom UTT810 enclosed 8-channel time tagger hardware">
-          <h3>UTT810</h3>
-          <p>8-channel, 10 ps class universal time tagger with GUI/API software and Windows installer.</p>
-          <a class="text-link" href="../../products/time-taggers/utt810/">View product details</a>
+    <section class="tt-section" id="models">
+      <div class="tt-wrap">
+        <div class="tt-section-head tt-reveal">
+          <div class="tt-kicker">Choose your channel count</div>
+          <h2>Three models, one timing core</h2>
+          <p>UTT810, UTT160810 and UTT3210 share the same picosecond timing performance, the same native GUI, Nexatom MCP and the same APIs. Pick the input count your experiment needs.</p>
         </div>
-        <div class="card media-card">
-          <img src="../../assets/images/time-taggers/tt-16-8-top.jpg" alt="Top view of Nexatom 16 input 8 output custom time tagger board">
-          <h3>16-in / 8-out custom board</h3>
-          <p>Custom time-tagging board for 16 input and 8 output timing systems.</p>
-          <a class="text-link" href="../../products/time-taggers/utt-16in-8out/">View board details</a>
-        </div>
-        <div class="card media-card">
-          <img src="../../assets/images/time-taggers/tt-32-top.jpg" alt="Top view of Nexatom 32-channel time tagger board">
-          <h3>32-channel time tagger board</h3>
-          <p>32-channel, 10 ps class Nexatom-designed board for high-channel-count timing systems.</p>
-          <a class="text-link" href="../../products/time-taggers/utt32/">View board details</a>
+        <div class="tt-lineup">
+          <a class="tt-model-card tt-reveal" href="../../products/time-taggers/utt810/">
+            <figure><img src="../../assets/images/time-taggers/lineup-utt810.jpg" alt="Nexatom UTT810 time tagger, top panel with eight SMA inputs and four GPIO connectors"></figure>
+            <div class="tt-model-body">
+              <div class="tt-channels">8<small>inputs</small></div>
+              <h3>UTT810</h3>
+              <ul>
+                <li>8 SMA inputs, 4 GPIO</li>
+                <li>External 10 MHz TTL sync on GPIO 2</li>
+                <li>Windows installer and SDK available now</li>
+              </ul>
+              <span class="text-link">View UTT810</span>
+            </div>
+          </a>
+          <a class="tt-model-card tt-reveal" href="../../products/time-taggers/utt-16in-8out/">
+            <figure><img src="../../assets/images/time-taggers/lineup-utt160810.jpg" alt="Nexatom UTT160810 time tagger, top panel with sixteen inputs, eight outputs and an external clock input"></figure>
+            <div class="tt-model-body">
+              <div class="tt-channels">16<small>inputs</small></div>
+              <h3>UTT160810</h3>
+              <ul>
+                <li>16 SMA inputs, 8 pulse outputs</li>
+                <li>Dedicated Ext. CLK input and GPIO</li>
+                <li>Fast TIHI and pulse outputs (DTC)</li>
+              </ul>
+              <span class="text-link">View UTT160810</span>
+            </div>
+          </a>
+          <a class="tt-model-card tt-reveal" href="../../products/time-taggers/utt32/">
+            <figure><img src="../../assets/images/time-taggers/lineup-utt3210.jpg" alt="Nexatom UTT3210 time tagger, top panel with thirty-two SMA inputs and an external clock input"></figure>
+            <div class="tt-model-body">
+              <div class="tt-channels">32<small>inputs</small></div>
+              <h3>UTT3210</h3>
+              <ul>
+                <li>32 SMA inputs</li>
+                <li>Dedicated Ext. CLK input and GPIO</li>
+                <li>For detector arrays and multi-party setups</li>
+              </ul>
+              <span class="text-link">View UTT3210</span>
+            </div>
+          </a>
         </div>
       </div>
     </section>
 
-    <section class="section split-section">
-      <div>
-        <div class="eyebrow">Performance</div>
-        <h2>Measured timing workflow</h2>
-        <p>A two-channel timing measurement for UTT810 produced a combined coincidence peak of approximately 49 ps FWHM and an effective single-channel contribution of 24.5 ps FWHM / 10.5 ps RMS, including signal source and measurement-chain uncertainty.</p>
+    <section class="tt-section tt-soft" id="compare">
+      <div class="tt-wrap">
+        <div class="tt-section-head tt-reveal">
+          <div class="tt-kicker">Compare</div>
+          <h2>Same precision on every model</h2>
+          <p>The models differ in connectors, not in timing. Every specification below the channel rows is shared.</p>
+        </div>
+        <div class="tt-table-wrap tt-reveal">
+          <table class="tt-compare">
+            <thead>
+              <tr><th scope="col"><span class="sr-only">Specification</span></th><th scope="col">UTT810</th><th scope="col">UTT160810</th><th scope="col">UTT3210</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Inputs</th><td>8</td><td>16</td><td>32</td></tr>
+              <tr><th scope="row">Outputs and GPIO</th><td>4 GPIO</td><td>8 pulse outputs, GPIO</td><td>GPIO</td></tr>
+              <tr><th scope="row">External clock</th><td>10 MHz TTL on GPIO 2</td><td>Ext. CLK input, 10 MHz</td><td>Ext. CLK input, 10 MHz</td></tr>
+              <tr><th scope="row">Timing jitter</th><td class="tt-shared" colspan="3">&lt;10 ps</td></tr>
+              <tr><th scope="row">Time bin width</th><td class="tt-shared" colspan="3">1 ps</td></tr>
+              <tr><th scope="row">Dead time</th><td class="tt-shared" colspan="3">4 ns</td></tr>
+              <tr><th scope="row">Sampling rate</th><td class="tt-shared" colspan="3">125 MSPS</td></tr>
+              <tr><th scope="row">Inputs</th><td class="tt-shared" colspan="3">0 to 5 V range, 0 to 2.5 V threshold in 1 mV steps, 1 to 100 mV hysteresis, 50 ohm, 1 ps to 4 ns delay</td></tr>
+              <tr><th scope="row">Interface</th><td class="tt-shared" colspan="3">USB 3, data transfer &gt;300 MB/s</td></tr>
+              <tr><th scope="row">Software</th><td class="tt-shared" colspan="3">Native GUI, Nexatom MCP, C, C++, Python and MATLAB APIs, time tag export</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
-      <figure class="product-visual">
-        <img src="../../assets/images/time-taggers/tt-accuracy-histogram.jpg" alt="Time tagger timing histogram from a two-channel measurement" data-expand-image>
-      </figure>
+    </section>
+
+    <section class="tt-section" id="gui">
+      <div class="tt-wrap">
+        <div class="tt-section-head tt-reveal">
+          <div class="tt-kicker">Native GUI</div>
+          <h2>Read the signal</h2>
+          <p>Add live count rates, histograms, coincidences and correlations to your workspace in a few clicks. Every view is processed in real time.</p>
+        </div>
+        <div class="tt-gui tt-reveal" data-tabs>
+          <div class="tt-tablist" role="tablist" aria-label="GUI measurement views">
+            <button class="tt-tab" role="tab" id="gui-tab-cps" aria-controls="gui-cps" aria-selected="true">Count rate<small>Counts per second on every input</small></button>
+            <button class="tt-tab" role="tab" id="gui-tab-tihi" aria-controls="gui-tihi" aria-selected="false">Histogram<small>Time histogram (TIHI) with fit</small></button>
+            <button class="tt-tab" role="tab" id="gui-tab-coinc" aria-controls="gui-coinc" aria-selected="false">Coincidence<small>Pair and multi-fold patterns</small></button>
+            <button class="tt-tab" role="tab" id="gui-tab-corr" aria-controls="gui-corr" aria-selected="false">Correlation<small>Multi-tau and linear g&sup2;(&tau;)</small></button>
+          </div>
+          <div>
+            <div class="tt-tabpanel" role="tabpanel" id="gui-cps" aria-labelledby="gui-tab-cps">
+              <div class="tt-frame">
+                <video data-loop muted loop playsinline preload="metadata" poster="../../assets/images/time-taggers/gui-count-rate.jpg" aria-label="Counts per second view with two inputs stepping to 9.6 million counts per second"><source src="../../assets/videos/time-taggers/gui-count-rate.mp4" type="video/mp4"></video>
+              </div>
+              <div class="tt-stats">
+                <div><span>Total CPS</span><strong>19.24M</strong></div>
+                <div><span>Mean per channel</span><strong>2.40M</strong></div>
+                <div><span>Highest</span><strong>1 / 9.62M</strong></div>
+                <div><span>Lowest</span><strong>3 / 1.00k</strong></div>
+              </div>
+            </div>
+            <div class="tt-tabpanel" role="tabpanel" id="gui-tihi" aria-labelledby="gui-tab-tihi" hidden>
+              <div class="tt-frame">
+                <video data-loop muted loop playsinline preload="none" poster="../../assets/images/time-taggers/gui-histogram.jpg" aria-label="Time histogram building up a Gaussian peak with a fitted curve"><source src="../../assets/videos/time-taggers/gui-histogram.mp4" type="video/mp4"></video>
+              </div>
+              <div class="tt-stats">
+                <div><span>FWHM</span><strong>26 ps</strong></div>
+                <div><span>Bin size</span><strong>1 ps</strong></div>
+                <div><span>Peak bin</span><strong>101 ps</strong></div>
+                <div><span>Fit R&sup2;</span><strong>0.996</strong></div>
+              </div>
+            </div>
+            <div class="tt-tabpanel" role="tabpanel" id="gui-coinc" aria-labelledby="gui-tab-coinc" hidden>
+              <div class="tt-frame">
+                <video data-loop muted loop playsinline preload="none" poster="../../assets/images/time-taggers/gui-coincidence.jpg" aria-label="Coincidence patterns for input pairs and three-input combinations with a rate trace"><source src="../../assets/videos/time-taggers/gui-coincidence.mp4" type="video/mp4"></video>
+              </div>
+              <div class="tt-stats">
+                <div><span>Window</span><strong>1 &micro;s</strong></div>
+                <div><span>Live time</span><strong>52.4 s</strong></div>
+                <div><span>Coincidences</span><strong>43.2M</strong></div>
+                <div><span>Patterns</span><strong>Pairs to 8-fold</strong></div>
+              </div>
+            </div>
+            <div class="tt-tabpanel" role="tabpanel" id="gui-corr" aria-labelledby="gui-tab-corr" hidden>
+              <div class="tt-frame">
+                <video data-loop muted loop playsinline preload="none" poster="../../assets/images/time-taggers/gui-correlation.jpg" aria-label="Intensity correlator showing multi-tau and linear second-order correlation"><source src="../../assets/videos/time-taggers/gui-correlation.mp4" type="video/mp4"></video>
+              </div>
+              <div class="tt-stats">
+                <div><span>Inputs</span><strong>1 &times; 2</strong></div>
+                <div><span>Rate A</span><strong>8.9 M/s</strong></div>
+                <div><span>Rate B</span><strong>8.7 M/s</strong></div>
+                <div><span>Modes</span><strong>Multi-tau, linear</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tt-section tt-soft" id="mcp">
+      <div class="tt-wrap">
+        <div class="tt-mcp">
+          <div class="tt-reveal">
+            <div class="tt-kicker">Nexatom MCP</div>
+            <h2>Prompt your experiment</h2>
+            <p class="tt-lead">Through the Nexatom MCP server, an AI agent finds your time tagger, configures the inputs, runs the acquisition and plots the result in MATLAB or Jupyter.</p>
+            <div class="tt-mcp-flow">
+              <div><strong>Describe</strong><span>State the measurement in plain language.</span></div>
+              <div><strong>Configure</strong><span>The agent sets channels, windows and delays.</span></div>
+              <div><strong>Analyse</strong><span>Results are computed and plotted in MATLAB or Jupyter.</span></div>
+            </div>
+          </div>
+          <div class="tt-prompt tt-reveal" data-typed="Measure the correlation between channels 1 and 2 and plot it in MATLAB.">
+            <div class="tt-prompt-label">Your prompt</div>
+            <p class="tt-prompt-text">Measure the correlation between channels 1 and 2 and plot it in MATLAB.</p>
+            <ul class="tt-steps">
+              <li>Discover the time tagger<small>Through the MCP connection</small></li>
+              <li>Configure channels 1 &amp; 2</li>
+              <li>Calculate correlation<small>Result: g&sup2;(0) = 0.14, plotted in MATLAB</small></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tt-section" id="experiments">
+      <div class="tt-wrap">
+        <div class="tt-section-head tt-reveal">
+          <div class="tt-kicker">Experiments</div>
+          <h2>What you can measure</h2>
+          <p>Six experiments run end to end from a single prompt. Each card shows the prompt, the steps the agent took and the MATLAB result.</p>
+        </div>
+        <div class="tt-filters" data-filter-group="experiment-grid" hidden>
+          <button type="button" class="tt-filter" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="tt-filter" data-filter="quantum" aria-pressed="false">Quantum optics &amp; information</button>
+          <button type="button" class="tt-filter" data-filter="physics" aria-pressed="false">Particle physics</button>
+          <button type="button" class="tt-filter" data-filter="life" aria-pressed="false">Life sciences</button>
+        </div>
+        <div class="tt-experiments" id="experiment-grid">
+          <article class="tt-experiment tt-reveal" data-tags="quantum">
+            <div class="tt-experiment-head">
+              <span class="tt-field">Quantum optics</span>
+              <h3>Photon antibunching</h3>
+              <blockquote>&ldquo;Measure the correlation between channels 1 and 2 and plot it in MATLAB.&rdquo;</blockquote>
+              <ol><li>Configure channels 1 &amp; 2</li><li>Calculate correlation</li></ol>
+            </div>
+            <figure>
+              <img src="../../assets/images/time-taggers/exp-antibunching.jpg" alt="MATLAB plot of second-order correlation g2 versus detection-time difference with a dip to 0.14 at zero delay" loading="lazy">
+              <figcaption><strong>g&sup2;(0) = 0.14</strong><span class="tt-data-label">Simulated data</span></figcaption>
+            </figure>
+          </article>
+          <article class="tt-experiment tt-reveal" data-tags="physics">
+            <div class="tt-experiment-head">
+              <span class="tt-field">High-energy physics &middot; TOF</span>
+              <h3>Particle time of flight</h3>
+              <blockquote>&ldquo;Plot the flight time between my two scintillators.&rdquo;</blockquote>
+              <ol><li>Pair detector hits, start &rarr; stop</li><li>Correct channel delay, subtract 0.84 ns</li><li>Histogram flight times, 2.0 m path</li></ol>
+            </div>
+            <figure>
+              <img src="../../assets/images/time-taggers/exp-tof.jpg" alt="MATLAB histogram of corrected flight times between two scintillators centred near 6.67 nanoseconds" loading="lazy">
+              <figcaption><strong>Mean flight time 6.67 ns</strong><span class="tt-data-label">Simulated data</span></figcaption>
+            </figure>
+          </article>
+          <article class="tt-experiment tt-reveal" data-tags="life">
+            <div class="tt-experiment-head">
+              <span class="tt-field">Microbiology &middot; TCSPC</span>
+              <h3>Fluorescence lifetime in yeast</h3>
+              <blockquote>&ldquo;Fit the fluorescence lifetime of my labeled yeast sample.&rdquo;</blockquote>
+              <ol><li>Match photons to sync, 25 ns period</li><li>Bin arrival delays, 100 ps per bin</li><li>Fit the decay, IRF reconvolution</li></ol>
+            </div>
+            <figure>
+              <img src="../../assets/images/time-taggers/exp-lifetime.jpg" alt="MATLAB semi-log plot of photon arrivals after excitation with a single-exponential fit" loading="lazy">
+              <figcaption><strong>Lifetime &tau; = 2.74 ns</strong><span class="tt-data-label">Simulated data</span></figcaption>
+            </figure>
+          </article>
+          <article class="tt-experiment tt-reveal" data-tags="quantum">
+            <div class="tt-experiment-head">
+              <span class="tt-field">Bell inequality</span>
+              <h3>Polarization entanglement</h3>
+              <blockquote>&ldquo;Use these correlations. Calculate the Bell parameter.&rdquo;</blockquote>
+              <ol><li>Load correlations, four analyzer pairs</li><li>Combine E&#8321; &minus; E&#8322; + E&#8323; + E&#8324;</li><li>Propagate uncertainty</li></ol>
+            </div>
+            <figure>
+              <img src="../../assets/images/time-taggers/exp-bell.jpg" alt="MATLAB bar chart of correlation E for four Alice and Bob analyzer angle pairs" loading="lazy">
+              <figcaption><strong>|S| = 2.72 &plusmn; 0.04, above the CHSH bound of 2</strong><span class="tt-data-label">Published data: Kim, Kwon &amp; Moon, Scientific Reports 9, 5031 (2019)</span></figcaption>
+            </figure>
+          </article>
+          <article class="tt-experiment tt-reveal" data-tags="quantum">
+            <div class="tt-experiment-head">
+              <span class="tt-field">Quantum communication</span>
+              <h3>Quantum key distribution</h3>
+              <blockquote>&ldquo;Match Alice and Bob&rsquo;s detections. Compare the error rate by basis.&rdquo;</blockquote>
+              <ol><li>Match detections, 1 ns window</li><li>Sift same-basis pairs</li><li>Count bit errors</li></ol>
+            </div>
+            <figure>
+              <img src="../../assets/images/time-taggers/exp-qkd.jpg" alt="MATLAB bar chart of bit error rate: 2.06 percent in the Z basis and 3.30 percent in the X basis" loading="lazy">
+              <figcaption><strong>QBER 2.06% (Z), 3.30% (X), 12,017 sifted pairs</strong><span class="tt-data-label">Simulated data</span></figcaption>
+            </figure>
+          </article>
+          <article class="tt-experiment tt-reveal" data-tags="quantum">
+            <div class="tt-experiment-head">
+              <span class="tt-field">Photonic quantum computing</span>
+              <h3>Two-photon interference</h3>
+              <blockquote>&ldquo;Plot my delay scan. Calculate the interference visibility.&rdquo;</blockquote>
+              <ol><li>Group coincidences by delay</li><li>Normalize by dwell time, 2 s</li><li>Calculate visibility</li></ol>
+            </div>
+            <figure>
+              <img src="../../assets/images/time-taggers/exp-hom.jpg" alt="MATLAB Hong-Ou-Mandel scan showing a coincidence dip at zero optical delay" loading="lazy">
+              <figcaption><strong>Hong&ndash;Ou&ndash;Mandel visibility 87.6%</strong><span class="tt-data-label">Simulated data</span></figcaption>
+            </figure>
+          </article>
+        </div>
+        <p class="tt-note">Results labelled simulated data illustrate the workflow and are not measurements from a specific instrument. The Bell result uses the published correlations cited on the card.</p>
+      </div>
+    </section>
+
+    <section class="tt-section tt-soft" id="export">
+      <div class="tt-wrap">
+        <div class="tt-section-head tt-reveal">
+          <div class="tt-kicker">Time tag export</div>
+          <h2>Take the raw events anywhere</h2>
+          <p>Save every picosecond timestamp with the input that recorded it, then open the capture in the tools you already use.</p>
+        </div>
+        <div class="tt-formats tt-reveal" aria-label="Export formats">
+          <div class="tt-format"><i class="f-nxtt">.nxtt</i><span>Nexatom binary<small>Native capture format</small></span></div>
+          <div class="tt-format"><i class="f-hdf5">HDF5</i><span>HDF5<small>Large datasets</small></span></div>
+          <div class="tt-format"><i class="f-tab">TAB</i><span>Tab-separated<small>Plain text</small></span></div>
+          <div class="tt-format"><i class="f-csv">CSV</i><span>CSV<small>Event time (ps), input</small></span></div>
+        </div>
+        <div class="tt-export-grid">
+          <figure class="tt-reveal">
+            <img src="../../assets/images/time-taggers/export-ferrite.jpg" alt="Exported time tags in a table: row, event time in picoseconds and input number" loading="lazy">
+            <figcaption><strong>Read the raw events</strong>Each timestamp and its input, opened in Ferrite.</figcaption>
+          </figure>
+          <figure class="tt-reveal">
+            <img src="../../assets/images/time-taggers/export-jupyter.jpg" alt="Jupyter event timeline for inputs 1 to 3 over the first 4 milliseconds" loading="lazy">
+            <figcaption><strong>Plot event timing</strong>The first 4 ms of the same capture in Jupyter.</figcaption>
+          </figure>
+          <figure class="tt-reveal">
+            <img src="../../assets/images/time-taggers/export-spreadsheet.jpg" alt="Spreadsheet bar chart of events per input: 1,997, 3,992 and 9,979" loading="lazy">
+            <figcaption><strong>Compare input counts</strong>Every event counted in a spreadsheet.</figcaption>
+          </figure>
+        </div>
+        <div class="tt-file"><span class="tt-mono">raw_test_pulse_demo_20261209_151729_530_TAGS_0001.csv</span><strong>15,968 events</strong></div>
+      </div>
+    </section>
+
+    <section class="tt-section" id="api">
+      <div class="tt-wrap">
+        <div class="tt-code">
+          <div class="tt-reveal">
+            <div class="tt-kicker">Control APIs</div>
+            <h2>Control the time tagger from your code</h2>
+            <p>The same calls are available from C, C++, Python and MATLAB. This example streams real-time data and prints the count rate.</p>
+            <ul class="tt-api-list">
+              <li><strong>C / C++</strong><span>Native runtime library with a C ABI</span></li>
+              <li><strong>Python</strong><span>Wrapper with acquisition and analysis examples</span></li>
+              <li><strong>MATLAB</strong><span>Callbacks straight into your scripts</span></li>
+            </ul>
+            <div class="actions">
+              <a class="button" href="../../downloads/utt810/sdk-preview/">Download SDK Preview</a>
+              <a class="button secondary" href="https://downloads.nexatom.in/docs/">Read the SDK manual</a>
+            </div>
+          </div>
+          <div class="tt-frame tt-reveal" data-tabs>
+            <div class="tt-langs" role="tablist" aria-label="Example language">
+              <button class="tt-lang" role="tab" id="code-tab-c" aria-controls="code-c" aria-selected="true">C</button>
+              <button class="tt-lang" role="tab" id="code-tab-cpp" aria-controls="code-cpp" aria-selected="false">C++</button>
+              <button class="tt-lang" role="tab" id="code-tab-py" aria-controls="code-py" aria-selected="false">Python</button>
+              <button class="tt-lang" role="tab" id="code-tab-m" aria-controls="code-m" aria-selected="false">MATLAB</button>
+            </div>
+<pre role="tabpanel" id="code-c" aria-labelledby="code-tab-c"><span class="file">pulse_rate.c</span><span class="k">int</span> status = <span class="f">nexatom_tt_set_output_type</span>(
+    device, <span class="c">NEXATOM_OUTPUT_REALTIME_DATA</span>);
+<span class="k">if</span> (!status)
+    status = <span class="f">nexatom_tt_set_cps_period_selector</span>(
+        device, <span class="n">1</span>);
+<span class="k">if</span> (!status)
+    status = <span class="f">nexatom_tt_enable_system</span>(
+        device, <span class="k">true</span>);</pre>
+<pre role="tabpanel" id="code-cpp" aria-labelledby="code-tab-cpp" hidden><span class="file">pulse_rate.cpp</span><span class="k">int</span> status = <span class="f">nexatom_tt_set_output_type</span>(
+    device, <span class="c">NEXATOM_OUTPUT_REALTIME_DATA</span>);
+<span class="k">if</span> (!status) {
+    status = <span class="f">nexatom_tt_set_cps_period_selector</span>(
+        device, <span class="n">1</span>);
+}
+<span class="k">if</span> (!status)
+    status = <span class="f">nexatom_tt_enable_system</span>(
+        device, <span class="k">true</span>);</pre>
+<pre role="tabpanel" id="code-py" aria-labelledby="code-tab-py" hidden><span class="file">pulse_rate.py</span>device.<span class="f">set_output_type</span>(
+    <span class="c">NEXATOM_OUTPUT_REALTIME_DATA</span>)
+device.<span class="f">set_cps_period_selector</span>(<span class="n">1</span>)
+device.<span class="f">set_count_rate_callback</span>(print_rate)
+device.<span class="f">enable_system</span>(<span class="k">True</span>)</pre>
+<pre role="tabpanel" id="code-m" aria-labelledby="code-tab-m" hidden><span class="file">pulse_rate.m</span>device.<span class="f">set_output_type</span>( ...
+    <span class="c">NEXATOM_OUTPUT_REALTIME_DATA</span>);
+device.<span class="f">set_cps_period_selector</span>(<span class="n">1</span>);
+device.<span class="f">set_count_rate_callback</span>( ...
+    @print_rate, <span class="n">256</span>);
+device.<span class="f">enable_system</span>(<span class="k">true</span>);</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tt-section tt-soft" id="performance">
+      <div class="tt-wrap tt-split">
+        <div class="tt-reveal">
+          <div class="tt-kicker">Performance</div>
+          <h2>Measured timing workflow</h2>
+          <p>A two-channel timing measurement for UTT810 produced a combined coincidence peak of approximately 49 ps FWHM and an effective single-channel contribution of 24.5 ps FWHM / 10.5 ps RMS, including signal source and measurement-chain uncertainty.</p>
+          <p>UTT810 is the 8-channel model with a Windows software installer; UTT160810 and UTT3210 extend the same timing core to 16 and 32 inputs.</p>
+        </div>
+        <figure class="tt-photo tt-reveal">
+          <img src="../../assets/images/time-taggers/tt-accuracy-histogram.jpg" alt="Time tagger timing histogram from a two-channel measurement" data-expand-image>
+        </figure>
+      </div>
+    </section>
+
+    <section class="tt-section" id="overview-video">
+      <div class="tt-wrap">
+        <div class="tt-section-head tt-reveal">
+          <div class="tt-kicker">Overview</div>
+          <h2>See the time taggers in action</h2>
+          <p>The native GUI, AI-driven experiments through Nexatom MCP, time tag export, the control APIs and the 8, 16 and 32 channel hardware in 90 seconds.</p>
+        </div>
+        <div class="tt-video tt-reveal">
+          <video controls playsinline preload="none" poster="../../assets/videos/time-tagger-promo-poster.jpg" aria-label="Nexatom Universal Time Tagger overview video">
+            <source src="../../assets/videos/time-tagger-promo.mp4" type="video/mp4">
+            <a href="../../assets/videos/time-tagger-promo.mp4">Download the overview video (MP4)</a>
+          </video>
+        </div>
+        <div class="tt-cta tt-reveal">
+          <div>
+            <h2>Plan your timing setup</h2>
+            <p>Discuss channel count, synchronisation and integration with the Nexatom team.</p>
+          </div>
+          <div class="actions">
+            <a class="button" href="../../contact/">Discuss your experiment</a>
+            <a class="button secondary" href="../../downloads/utt810/">Download UTT810 Software</a>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
   <footer class="site-footer">
@@ -92,6 +477,8 @@
       </nav>
     </div>
   </footer>
+  <script src="../../assets/js/tt-page.js"></script>
   <script src="../../assets/js/image-lightbox.js"></script>
+  <script type="module" src="../../assets/js/tt-story.js"></script>
 </body>
 </html>

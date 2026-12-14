@@ -110,6 +110,45 @@ def main() -> None:
         "assets/images/time-taggers/tt-16-8-bottom.jpg",
         "assets/images/time-taggers/tt-32-top.jpg",
         "assets/images/time-taggers/tt-32-bottom.jpg",
+        "assets/images/time-taggers/lineup-utt810.jpg",
+        "assets/images/time-taggers/lineup-utt160810.jpg",
+        "assets/images/time-taggers/lineup-utt3210.jpg",
+        "assets/images/time-taggers/utt3210-render.jpg",
+        "assets/images/time-taggers/family-packaging.jpg",
+        "assets/images/time-taggers/nexatom-logo-white.png",
+        "assets/images/time-taggers/gui-count-rate.jpg",
+        "assets/images/time-taggers/gui-histogram.jpg",
+        "assets/images/time-taggers/gui-coincidence.jpg",
+        "assets/images/time-taggers/gui-correlation.jpg",
+        "assets/images/time-taggers/exp-antibunching.jpg",
+        "assets/images/time-taggers/exp-tof.jpg",
+        "assets/images/time-taggers/exp-lifetime.jpg",
+        "assets/images/time-taggers/exp-bell.jpg",
+        "assets/images/time-taggers/exp-qkd.jpg",
+        "assets/images/time-taggers/exp-hom.jpg",
+        "assets/images/time-taggers/export-ferrite.jpg",
+        "assets/images/time-taggers/export-jupyter.jpg",
+        "assets/images/time-taggers/export-spreadsheet.jpg",
+        "assets/models/utt810.glb",
+        "assets/models/utt160810.glb",
+        "assets/models/utt3210.glb",
+        "assets/videos/time-tagger-promo.mp4",
+        "assets/videos/time-tagger-promo-poster.jpg",
+        "assets/videos/time-taggers/gui-count-rate.mp4",
+        "assets/videos/time-taggers/gui-histogram.mp4",
+        "assets/videos/time-taggers/gui-coincidence.mp4",
+        "assets/videos/time-taggers/gui-correlation.mp4",
+        "assets/css/time-taggers.css",
+        "assets/js/tt-page.js",
+        "assets/js/tt-3d.js",
+        "assets/js/tt-story.js",
+        "assets/js/tt-viewer.js",
+        "assets/js/vendor/three/three.module.js",
+        "assets/js/vendor/three/three.core.js",
+        "assets/js/vendor/three/LICENSE",
+        "assets/js/vendor/three/loaders/GLTFLoader.js",
+        "assets/js/vendor/three/utils/BufferGeometryUtils.js",
+        "assets/js/vendor/three/environments/RoomEnvironment.js",
         "assets/videos/precision-laser-system.mp4",
         "assets/videos/precision-laser-system-poster.jpg",
         "assets/js/image-lightbox.js",
@@ -142,8 +181,11 @@ def main() -> None:
         "products/time-taggers/utt-16in-8out/index.html": {
             "../../../assets/images/time-taggers/tt-16-8-top.jpg",
             "../../../assets/images/time-taggers/tt-16-8-bottom.jpg",
+            "../../../assets/images/time-taggers/family-packaging.jpg",
         },
         "products/time-taggers/utt32/index.html": {
+            "../../../assets/images/time-taggers/utt3210-render.jpg",
+            "../../../assets/images/time-taggers/family-packaging.jpg",
             "../../../assets/images/time-taggers/tt-32-top.jpg",
             "../../../assets/images/time-taggers/tt-32-bottom.jpg",
         },
@@ -179,7 +221,7 @@ def main() -> None:
             fail(f"{html.relative_to(ROOT)} missing shared header")
         if '<footer class="site-footer">' not in text:
             fail(f"{html.relative_to(ROOT)} missing shared footer")
-        if '<main class="page"' not in text:
+        if '<main class="page"' not in text and '<main class="page ' not in text:
             fail(f"{html.relative_to(ROOT)} missing page wrapper")
         if '<meta name="description"' not in text:
             fail(f"{html.relative_to(ROOT)} missing meta description")
@@ -311,10 +353,19 @@ def main() -> None:
     family = (SITE / "products/time-taggers/index.html").read_text(encoding="utf-8")
     for phrase in [
         "Nexatom Universal Time Taggers",
-        "Time-tagging hardware platforms",
+        "Picosecond precision.",
+        "Three models, one timing core",
         "UTT810 is the 8-channel model",
-        "16-in / 8-out custom board",
-        "32-channel time tagger board",
+        "UTT160810",
+        "UTT3210",
+        "125 MSPS",
+        "Nexatom MCP",
+        "Photon antibunching",
+        "Hong&ndash;Ou&ndash;Mandel visibility 87.6%",
+        "Kim, Kwon &amp; Moon, Scientific Reports 9, 5031 (2019)",
+        "Simulated data",
+        "assets/videos/time-tagger-promo.mp4",
+        "assets/js/tt-story.js",
         "24.5 ps FWHM / 10.5 ps RMS",
     ]:
         if phrase not in family:
@@ -341,27 +392,35 @@ def main() -> None:
         "combined coincidence peak of approximately 49 ps FWHM / 20.81 ps RMS",
         "24.5 ps FWHM / 10.5 ps RMS",
         "Measured performance",
+        "125 MSPS",
+        "Nexatom MCP",
+        "assets/models/utt810.glb",
     ]:
         if phrase not in product:
             fail(f"product page missing phrase: {phrase}")
 
     board_16 = (SITE / "products/time-taggers/utt-16in-8out/index.html").read_text(encoding="utf-8")
     for phrase in [
-        "16-in / 8-out custom time tagger board",
+        "Nexatom UTT160810 Universal Time Tagger",
+        "16 input / 8 output time tagger",
+        "pulse outputs (DTC)",
+        "&lt;10 ps",
         "Hardware overview",
-        "Configuration",
         "Custom board for 16-input, 8-output timing systems",
+        "assets/models/utt160810.glb",
     ]:
         if phrase not in board_16:
             fail(f"16-in / 8-out board page missing phrase: {phrase}")
 
     board_32 = (SITE / "products/time-taggers/utt32/index.html").read_text(encoding="utf-8")
     for phrase in [
-        "32-channel time tagger board",
+        "Nexatom UTT3210 Universal Time Tagger",
         "32-channel, 10 ps class",
+        "32 input channels",
+        "&lt;10 ps",
         "Hardware overview",
-        "Configuration",
         "Custom board for high-channel-count timing systems",
+        "assets/models/utt3210.glb",
     ]:
         if phrase not in board_32:
             fail(f"32-channel board page missing phrase: {phrase}")
