@@ -866,42 +866,6 @@ main.page.tt-main {
 
 /* ---------- Experiments ---------- */
 
-.tt-filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 24px;
-}
-
-.tt-filter {
-  padding: 8px 14px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: #fff;
-  color: var(--muted);
-  font: inherit;
-  font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.tt-filter[aria-pressed="true"] {
-  border-color: var(--cyan);
-  background: var(--cyan);
-  color: #fff;
-}
-
-.tt-filter:focus-visible {
-  outline: 2px solid var(--cyan);
-  outline-offset: 2px;
-}
-
-.tt-experiments {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
-}
-
 .tt-experiment {
   display: flex;
   flex-direction: column;
@@ -1412,7 +1376,6 @@ main.page.tt-main {
   .tt-two-col { grid-template-columns: 1fr; }
   .tt-hero h1 { font-size: 36px; }
   .tt-lineup,
-  .tt-experiments,
   .tt-export-grid { grid-template-columns: 1fr; }
   .tt-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tt-mcp-flow { grid-template-columns: 1fr; }
@@ -1540,4 +1503,138 @@ main.page.tt-main {
 .tt-photo-grid .tt-photo img[src$=".png"],
 .tt-photo-grid .tt-photo img[src*="tt-accuracy"] {
   object-fit: contain;
+}
+
+/* ---------- Scroll-driven tab sets ---------- */
+
+.tt-scrolltrack {
+  position: relative;
+}
+
+.tt-scrolltrack.is-scrolling .tt-scrolltrack-sticky {
+  position: sticky;
+}
+
+.tt-scrolltrack.is-scrolling .tt-panels {
+  display: grid;
+}
+
+.tt-scrolltrack.is-scrolling .tt-panels > [role="tabpanel"] {
+  grid-area: 1 / 1;
+  transition: opacity 0.35s ease, transform 0.35s ease, visibility 0.35s;
+}
+
+.tt-scrolltrack.is-scrolling .tt-panels > .is-off {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+}
+
+.tt-scrolltrack.is-scrolling .tt-tab {
+  position: relative;
+}
+
+.tt-scrolltrack.is-scrolling .tt-tab[aria-selected="true"] {
+  box-shadow: inset 3px 0 0 var(--line);
+}
+
+.tt-scrolltrack.is-scrolling .tt-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: calc(var(--p, 0) * 100%);
+  border-radius: 2px;
+  background: var(--cyan);
+}
+
+.tt-panel-title {
+  display: none;
+}
+
+.tt-scrolltrack.is-stacked .tt-panel-title {
+  display: block;
+  margin: 0 0 12px;
+  font-size: 20px;
+}
+
+.tt-scrolltrack.is-stacked [role="tablist"] {
+  display: none;
+}
+
+.tt-scrolltrack.is-stacked .tt-gui,
+.tt-scrolltrack.is-stacked .tt-exp {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.tt-scrolltrack.is-stacked .tt-panels {
+  display: grid;
+  gap: 36px;
+}
+
+/* ---------- Experiments (tab list + panel) ---------- */
+
+.tt-exp {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.tt-exp .tt-tab {
+  padding: 11px 14px;
+  font-size: 16px;
+}
+
+.tt-exp .tt-experiment {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+}
+
+.tt-exp .tt-experiment[hidden] {
+  display: none;
+}
+
+.tt-exp .tt-experiment-head {
+  padding: 26px 26px 20px;
+}
+
+.tt-exp .tt-experiment figure {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin: 0;
+  border-left: 1px solid var(--line);
+}
+
+.tt-exp .tt-experiment figure img {
+  border-top: 0;
+}
+
+@media (max-width: 1080px) {
+  .tt-exp { grid-template-columns: minmax(0, 1fr); }
+  .tt-exp .tt-tablist { flex-direction: row; flex-wrap: wrap; }
+  .tt-exp .tt-experiment { grid-template-columns: minmax(0, 1fr); }
+  .tt-exp .tt-experiment figure { border-left: 0; border-top: 1px solid var(--line); }
+}
+
+/* Phones: once the story starts, fold the title away so the cables have room. */
+@media (max-width: 860px) {
+  .tt-js .tt-story:not(.is-static) .tt-story-copy .breadcrumb,
+  .tt-js .tt-story:not(.is-static) .tt-story-copy .tt-kicker,
+  .tt-js .tt-story:not(.is-static) .tt-story-copy h1 {
+    max-height: 320px;
+    overflow: hidden;
+    transition: max-height 0.45s ease, opacity 0.3s ease, margin 0.45s ease;
+  }
+
+  .tt-js .tt-story.is-scrolled:not(.is-static) .tt-story-copy .breadcrumb,
+  .tt-js .tt-story.is-scrolled:not(.is-static) .tt-story-copy .tt-kicker,
+  .tt-js .tt-story.is-scrolled:not(.is-static) .tt-story-copy h1 {
+    max-height: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+    opacity: 0;
+  }
 }

@@ -1,5 +1,7 @@
-// Scroll story for products/time-taggers/: photons fall, the UTT810 rises into view,
-// photons are captured by its SMA inputs (each arrival is time-tagged) and the specs appear.
+// Scroll story for products/time-taggers/.
+// As the page scrolls: pale golden signal cables lower from the top, the UTT810 rises from
+// below, each cable plugs into one SMA input, then golden pulses run down the cables and
+// every arrival is time-tagged (a floating tag at the input and a row in the live log).
 import { THREE, loadTagger, makeRenderer, makeScene, webglAvailable, reducedMotion } from './tt-3d.js';
 
 const story = document.querySelector('.tt-story');
@@ -12,45 +14,63 @@ if (story && !reducedMotion()) {
 
 function init() {
   const sticky = story.querySelector('.tt-story-sticky');
-  const photonCanvas = story.querySelector('.tt-story-photons');
+  const wireCanvas = story.querySelector('.tt-story-photons');
   const modelCanvas = story.querySelector('.tt-story-model');
   const steps = Array.from(story.querySelectorAll('.tt-story-step'));
   const dots = Array.from(story.querySelectorAll('.tt-story-progress i'));
   const log = story.querySelector('.tt-event-log');
-  const ctx = photonCanvas.getContext('2d');
+  const ctx = wireCanvas.getContext('2d');
   const has3d = webglAvailable();
   if (!has3d) story.dataset['3d'] = 'off';
 
+  const N = 8;
   let W = 0, H = 0, dpr = 1, progress = 0, visible = false, last = performance.now();
   let renderer, scene, camera, pivot, model, connectors = [];
-  const screenTargets = [];
-  const photons = [];
+  let targets = [];            // projected SMA tips, index = input number - 1
+  let tops = [];               // x where each cable enters at the top edge
+  let topY = -6;               // y where cables start (below the copy on phones)
+  const copy = story.querySelector('.tt-story-copy');
+  const cables = Array.from({ length: N }, (_, i) => ({
+    hang: 0.26 + ((i * 37) % 11) / 11 * 0.14, // dangling length as a fraction of height
+    phase: i * 1.7,
+    plugged: false,
+  }));
+  const pulses = [];
   const rings = [];
-  let lastLog = 0;
+  const chips = [];
+  let lastLog = 0, lastChip = 0;
   let tagClock = 846216250680796; // ps, continues the demo capture's timeline
 
+  const ease = (t) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
+  const seg = (p, a, b) => ease((p - a) / (b - a));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const narrow = () => W < 760;
+
   function resize() {
+    const header = document.querySelector('.site-header');
+    if (header) document.documentElement.style.setProperty('--tt-header', header.offsetHeight + 'px');
     const r = sticky.getBoundingClientRect();
     W = r.width;
     H = r.height;
     dpr = Math.min(window.devicePixelRatio || 1, 2);
-    photonCanvas.width = W * dpr;
-    photonCanvas.height = H * dpr;
+    wireCanvas.width = W * dpr;
+    wireCanvas.height = H * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     if (renderer) {
       renderer.setSize(W, H, false);
       camera.aspect = W / H;
       camera.updateProjectionMatrix();
     }
-    const header = document.querySelector('.site-header');
-    if (header) {
-      document.documentElement.style.setProperty('--tt-header', header.offsetHeight + 'px');
-    }
+    layoutTops();
+    measureTop();
   }
 
-  const ease = (t) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
-  const seg = (p, a, b) => ease((p - a) / (b - a));
-  const narrow = () => W < 760;
+  function measureTop() {
+    if (!narrow() || !copy) { topY = -6; return; }
+    const active = story.querySelector('.tt-story-step.is-active') || copy;
+    const bottom = story.classList.contains('show-specs') ? copy.getBoundingClientRect().bottom : active.getBoundingClientRect().bottom;
+    topY = bottom - sticky.getBoundingClientRect().top + 14;
+  }
 
   // ---- 3D ----
   if (has3d) {
@@ -78,133 +98,245 @@ function init() {
     const byZ = new Map();
     all.forEach((c) => { const k = key(c.z); byZ.set(k, (byZ.get(k) || []).concat([c])); });
     const ends = Array.from(byZ.values()).filter((g) => g.length >= 3);
-    if (!ends.length) return all.slice(0, 8);
+    if (!ends.length) return all.slice(0, N);
     const end = ends.sort((a, b) => Math.abs(b[0].z) - Math.abs(a[0].z))[0];
     const rest = all.filter((c) => end.indexOf(c) === -1);
     const side = rest.filter((c) => c.x > 0).length >= 4 ? rest.filter((c) => c.x > 0) : rest.filter((c) => c.x <= 0);
-    return end.concat(side).slice(0, 8);
+    return end.concat(side).slice(0, N);
   }
 
-  function placeModel(p) {
-    if (!model) return;
+  function pose(p) {
     const rise = seg(p, 0.16, 0.42);
     const settle = seg(p, 0.7, 0.9);
     const span = Math.max(model.size.x, model.size.z);
-    const wobble = Math.sin(performance.now() / 3200) * 0.035;
+    const wobble = Math.sin(performance.now() / 3200) * 0.03;
     pivot.position.set(0, (rise - 1) * span * 1.4, 0);
-    pivot.rotation.set((1 - rise) * 0.55, Math.PI / 2 + (1 - rise) * 0.7 - settle * 0.3 + wobble, 0);
+    pivot.rotation.set((1 - rise) * 0.55, Math.PI / 2 + (1 - rise) * 0.7 - settle * 0.25 + wobble, 0);
     pivot.scale.setScalar(narrow() ? 0.62 : 1);
     if (narrow()) camera.setViewOffset(W, H, 0, -H * 0.26, W, H);
     else camera.setViewOffset(W, H, -W * 0.2, H * 0.02, W, H);
     pivot.updateMatrixWorld(true);
-    screenTargets.length = 0;
+  }
+
+  function project() {
     const v = new THREE.Vector3();
-    connectors.forEach((c) => {
+    return connectors.map((c) => {
       v.copy(c).applyMatrix4(pivot.matrixWorld).project(camera);
-      screenTargets.push({ x: (v.x + 1) / 2 * W, y: (1 - v.y) / 2 * H });
+      return { x: (v.x + 1) / 2 * W, y: (1 - v.y) / 2 * H };
     });
   }
 
-  // ---- Photons ----
-  function spawn(converge) {
-    const x0 = Math.random() * W;
-    if (converge && screenTargets.length) {
-      const ti = Math.floor(Math.random() * screenTargets.length);
-      photons.push({ kind: 'in', x0, y0: -30, ti, t: 0, speed: 0.55 + Math.random() * 0.35, cx: x0 + (Math.random() - 0.5) * 120 });
+  // Cable entry points: spread above the tagger, ordered like the inputs they reach,
+  // so the cables fan down without crossing.
+  function layoutTops() {
+    let lo, hi, order;
+    if (model && W) {
+      pose(0.56);
+      const t = project();
+      const xs = t.map((q) => q.x);
+      const mid = (Math.min(...xs) + Math.max(...xs)) / 2;
+      const half = Math.max((Math.max(...xs) - Math.min(...xs)) * 0.8, narrow() ? 120 : 190);
+      lo = mid - half;
+      hi = mid + half;
+      order = t.map((q, i) => i).sort((a, b) => t[a].x - t[b].x);
     } else {
-      photons.push({ kind: 'rain', x: x0, y: -40 - Math.random() * 200, v: 520 + Math.random() * 520, len: 50 + Math.random() * 90 });
+      lo = narrow() ? W * 0.12 : W * 0.52;
+      hi = narrow() ? W * 0.88 : W * 0.92;
+      order = cables.map((c, i) => i);
+    }
+    tops = new Array(N);
+    order.forEach((ci, rank) => { tops[ci] = lerp(lo, hi, (rank + 0.5) / N); });
+  }
+
+  // ---- Cable geometry ----
+  function cableEnd(i, p, now) {
+    const c = cables[i];
+    const grow = seg(p, i * 0.008, 0.2 + i * 0.008);
+    const attach = targets[i] ? seg(p, 0.33 + i * 0.01, 0.45 + i * 0.01) : 0;
+    const sway = Math.sin(now / 900 + c.phase) * 4 * (1 - attach);
+    const hangX = tops[i] + sway;
+    const hangY = topY + Math.max(6, (H - topY) * c.hang * grow);
+    if (!attach) return { x: hangX, y: hangY, attach, grow };
+    return { x: lerp(hangX, targets[i].x, attach), y: lerp(hangY, targets[i].y, attach), attach, grow };
+  }
+
+  function bez(i, end, t) {
+    const x0 = tops[i], y0 = topY;
+    const c1x = x0, c1y = topY + (end.y - topY) * 0.5;
+    const c2x = end.x, c2y = end.y - Math.min(140, (end.y - topY) * 0.45);
+    const u = 1 - t;
+    return {
+      x: u * u * u * x0 + 3 * u * u * t * c1x + 3 * u * t * t * c2x + t * t * t * end.x,
+      y: u * u * u * y0 + 3 * u * u * t * c1y + 3 * u * t * t * c2y + t * t * t * end.y,
+    };
+  }
+
+  function drawCable(i, end) {
+    const g = ctx.createLinearGradient(0, topY, 0, Math.max(topY + 40, end.y));
+    g.addColorStop(0, 'rgba(201,162,77,0)');
+    g.addColorStop(0.35, 'rgba(201,162,77,0.42)');
+    g.addColorStop(1, 'rgba(184,140,58,0.7)');
+    ctx.strokeStyle = g;
+    ctx.lineWidth = narrow() ? 1.6 : 2.2;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(tops[i], topY);
+    const c2y = end.y - Math.min(140, (end.y - topY) * 0.45);
+    ctx.bezierCurveTo(tops[i], topY + (end.y - topY) * 0.5, end.x, c2y, end.x, end.y);
+    ctx.stroke();
+    // SMA plug on the loose end, fading as it seats on the input
+    if (end.attach < 1 && end.grow > 0.05) {
+      ctx.globalAlpha = 1 - end.attach;
+      ctx.fillStyle = '#c9a24d';
+      ctx.fillRect(end.x - 3.5, end.y - 4, 7, 11);
+      ctx.fillStyle = '#f3dc9b';
+      ctx.fillRect(end.x - 1.5, end.y - 4, 2, 11);
+      ctx.globalAlpha = 1;
     }
   }
 
-  function arrive(ti) {
-    const t = screenTargets[ti];
-    if (!t) return;
-    rings.push({ x: t.x, y: t.y, r: 3, a: 1 });
+  function drawPulse(i, end, t) {
+    const head = bez(i, end, t);
+    const tail = bez(i, end, Math.max(0, t - 0.14));
+    const g = ctx.createLinearGradient(tail.x, tail.y, head.x, head.y);
+    g.addColorStop(0, 'rgba(245,190,70,0)');
+    g.addColorStop(1, 'rgba(255,214,120,0.95)');
+    ctx.strokeStyle = g;
+    ctx.lineWidth = narrow() ? 2.6 : 3.4;
+    ctx.beginPath();
+    ctx.moveTo(tail.x, tail.y);
+    for (let k = 1; k <= 6; k++) {
+      const q = bez(i, end, Math.max(0, t - 0.14) + (Math.min(t, 0.14) * k) / 6);
+      ctx.lineTo(q.x, q.y);
+    }
+    ctx.stroke();
+    const glow = ctx.createRadialGradient(head.x, head.y, 0, head.x, head.y, 16);
+    glow.addColorStop(0, 'rgba(255,246,214,1)');
+    glow.addColorStop(0.35, 'rgba(250,196,80,0.75)');
+    glow.addColorStop(1, 'rgba(245,190,70,0)');
+    ctx.fillStyle = glow;
+    ctx.beginPath();
+    ctx.arc(head.x, head.y, 16, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function fmt(ps) {
+    return ps.toLocaleString('en-US').replace(/,/g, ' ');
+  }
+
+  function arrive(i, end, now) {
+    rings.push({ x: end.x, y: end.y, r: 4, a: 1 });
     tagClock += 12000000 + Math.floor(Math.random() * 480000000);
-    const now = performance.now();
-    if (log && now - lastLog > 260) {
+    if (now - lastChip > 520) {
+      lastChip = now;
+      const s = fmt(tagClock).split(' ');
+      chips.push({ i, x: end.x, y: end.y, left: end.x > W * 0.72, age: 0, text: 'IN ' + (i + 1) + ' · ' + s.slice(-3).join(' ') + ' ps' });
+    }
+    if (log && now - lastLog > 240) {
       lastLog = now;
       const row = document.createElement('li');
-      row.innerHTML = '<span>Input ' + (ti + 1) + '</span><b>' + tagClock.toLocaleString('en-US').replace(/,/g, ' ') + ' ps</b>';
+      row.innerHTML = '<span>Input ' + (i + 1) + '</span><b>' + fmt(tagClock) + ' ps</b>';
       log.prepend(row);
       while (log.children.length > 5) log.lastChild.remove();
     }
   }
 
-  function drawStreak(x1, y1, x2, y2, alpha) {
-    const g = ctx.createLinearGradient(x1, y1, x2, y2);
-    g.addColorStop(0, 'rgba(11,111,130,0)');
-    g.addColorStop(1, 'rgba(11,111,130,' + alpha + ')');
-    ctx.strokeStyle = g;
-    ctx.lineWidth = 1.6;
+  function roundRect(x, y, w, h, r) {
     ctx.beginPath();
-    ctx.moveTo(x1, y1);
-    ctx.lineTo(x2, y2);
-    ctx.stroke();
-    ctx.fillStyle = 'rgba(47,169,189,' + Math.min(1, alpha + 0.2) + ')';
-    ctx.beginPath();
-    ctx.arc(x2, y2, 2.2, 0, Math.PI * 2);
-    ctx.fill();
-  }
-
-  function quad(p, t) {
-    const tgt = screenTargets[p.ti] || { x: p.x0, y: H };
-    const u = 1 - t;
-    return {
-      x: u * u * p.x0 + 2 * u * t * p.cx + t * t * tgt.x,
-      y: u * u * p.y0 + 2 * u * t * (tgt.y * 0.25) + t * t * tgt.y,
-    };
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
   }
 
   function tick(now) {
     if (!visible) return;
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
-    placeModel(progress);
-    if (renderer && model) renderer.render(scene, camera);
+    const p = progress;
 
-    ctx.clearRect(0, 0, W, H);
-    const rainRate = 70 * (1 - seg(progress, 0.3, 0.5));
-    const convergeRate = model ? 16 * seg(progress, 0.4, 0.5) : 0;
-    if (Math.random() < rainRate * dt) spawn(false);
-    if (Math.random() < rainRate * dt) spawn(false);
-    if (screenTargets.length && Math.random() < convergeRate * dt) spawn(true);
-
-    for (let i = photons.length - 1; i >= 0; i--) {
-      const p = photons[i];
-      if (p.kind === 'rain') {
-        p.y += p.v * dt;
-        drawStreak(p.x, p.y - p.len, p.x, p.y, 0.55);
-        if (p.y - p.len > H) photons.splice(i, 1);
-      } else {
-        p.t += p.speed * dt;
-        const a = quad(p, Math.max(0, p.t - 0.08));
-        const b = quad(p, Math.min(1, p.t));
-        drawStreak(a.x, a.y, b.x, b.y, 0.9);
-        if (p.t >= 1) {
-          arrive(p.ti);
-          photons.splice(i, 1);
-        }
-      }
+    if (model) {
+      pose(p);
+      targets = project();
+      renderer.render(scene, camera);
     }
-    for (let i = rings.length - 1; i >= 0; i--) {
-      const r = rings[i];
-      r.r += 34 * dt;
-      r.a -= 1.05 * dt;
-      if (r.a <= 0) { rings.splice(i, 1); continue; }
-      ctx.strokeStyle = 'rgba(11,111,130,' + r.a + ')';
-      ctx.lineWidth = 2.4;
+
+    if (narrow()) measureTop();
+    ctx.clearRect(0, 0, W, H);
+    ctx.globalAlpha = 1;
+    const fade = narrow() ? 1 - 0.75 * seg(p, 0.7, 0.8) : 1;
+    const ends = cables.map((c, i) => cableEnd(i, p, now));
+
+    ctx.globalAlpha = fade;
+    ends.forEach((end, i) => {
+      drawCable(i, end);
+      const c = cables[i];
+      if (end.attach >= 1 && !c.plugged) {
+        c.plugged = true;
+        rings.push({ x: end.x, y: end.y, r: 3, a: 0.9 });
+      } else if (end.attach < 1) {
+        c.plugged = false;
+      }
+    });
+
+    // Pulses start once the cables are seated (or, without 3D, once they hang fully).
+    const live = model ? seg(p, 0.44, 0.52) : seg(p, 0.2, 0.3);
+    if (live > 0 && Math.random() < 7 * live * dt) {
+      pulses.push({ i: Math.floor(Math.random() * N), t: 0, speed: 0.75 + Math.random() * 0.45 });
+    }
+    for (let k = pulses.length - 1; k >= 0; k--) {
+      const q = pulses[k];
+      const end = ends[q.i];
+      q.t += q.speed * dt;
+      if (q.t >= 1) {
+        pulses.splice(k, 1);
+        if (live > 0) arrive(q.i, end, now);
+        continue;
+      }
+      ctx.globalAlpha = fade * Math.min(1, live * 1.5 + 0.2);
+      drawPulse(q.i, end, q.t);
+    }
+    ctx.globalAlpha = fade;
+
+    for (let k = rings.length - 1; k >= 0; k--) {
+      const r = rings[k];
+      r.r += 30 * dt;
+      r.a -= 1.2 * dt;
+      if (r.a <= 0) { rings.splice(k, 1); continue; }
+      const glow = ctx.createRadialGradient(r.x, r.y, 0, r.x, r.y, 18);
+      glow.addColorStop(0, 'rgba(255,236,180,' + r.a + ')');
+      glow.addColorStop(1, 'rgba(245,190,70,0)');
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.arc(r.x, r.y, 18, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(201,162,77,' + r.a + ')';
+      ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.arc(r.x, r.y, r.r, 0, Math.PI * 2);
       ctx.stroke();
-      const glow = ctx.createRadialGradient(r.x, r.y, 0, r.x, r.y, 14);
-      glow.addColorStop(0, 'rgba(47,169,189,' + (r.a * 0.85) + ')');
-      glow.addColorStop(1, 'rgba(47,169,189,0)');
-      ctx.fillStyle = glow;
-      ctx.beginPath();
-      ctx.arc(r.x, r.y, 14, 0, Math.PI * 2);
-      ctx.fill();
     }
+
+    const fs = narrow() ? 10 : 11;
+    ctx.font = '600 ' + fs + 'px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+    for (let k = chips.length - 1; k >= 0; k--) {
+      const c = chips[k];
+      c.age += dt;
+      if (c.age > 1.3) { chips.splice(k, 1); continue; }
+      const a = Math.min(1, c.age * 6) * (1 - seg(c.age, 0.85, 1.3));
+      const w = ctx.measureText(c.text).width + 14;
+      const x = Math.min(W - w - 6, Math.max(6, c.left ? c.x - w - 14 : c.x + 14));
+      const y = c.y - 34 - c.age * 26;
+      ctx.globalAlpha = a * fade;
+      ctx.fillStyle = 'rgba(27,34,48,0.92)';
+      roundRect(x, y, w, fs + 10, 5);
+      ctx.fill();
+      ctx.fillStyle = '#f3dc9b';
+      ctx.fillText(c.text, x + 7, y + fs + 3);
+    }
+    ctx.globalAlpha = 1;
     requestAnimationFrame(tick);
   }
 
@@ -213,12 +345,13 @@ function init() {
     const r = story.getBoundingClientRect();
     const total = story.offsetHeight - sticky.offsetHeight;
     progress = Math.min(1, Math.max(0, -r.top / Math.max(1, total)));
-    const stepIndex = progress < 0.18 ? 0 : progress < 0.44 ? 1 : progress < 0.7 ? 2 : 3;
+    const stepIndex = progress < 0.2 ? 0 : progress < 0.46 ? 1 : progress < 0.7 ? 2 : 3;
     steps.forEach((s, i) => s.classList.toggle('is-active', i === stepIndex));
     dots.forEach((d, i) => d.classList.toggle('is-on', i <= stepIndex));
     story.classList.toggle('show-specs', progress >= 0.7);
-    story.classList.toggle('show-log', progress >= 0.44 && progress < 0.7);
+    story.classList.toggle('show-log', progress >= 0.46 && progress < 0.7);
     story.classList.toggle('is-scrolled', progress > 0.02);
+    measureTop();
   }
 
   new IntersectionObserver((entries) => {

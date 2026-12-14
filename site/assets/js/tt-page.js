@@ -1,5 +1,5 @@
 // Interactions shared by the time tagger pages. Everything here is progressive:
-// without JavaScript all panels, the first tab of each set and every experiment stay visible.
+// without JavaScript the first panel of each tab set stays visible.
 (function () {
   var root = document.documentElement;
   root.classList.add('tt-js');
@@ -26,7 +26,7 @@
     if (!('IntersectionObserver' in window) || still) return;
     new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
-        if (e.isIntersecting && !e.target.closest('[hidden]')) {
+        if (e.isIntersecting && !e.target.closest('[hidden], .is-off')) {
           e.target.play().catch(function () {});
         } else {
           e.target.pause();
@@ -36,54 +36,129 @@
   }
   document.querySelectorAll('video[data-loop]').forEach(watchVideo);
 
-  // Tab sets: [data-tabs] containing [role=tab] buttons with aria-controls
+  // Tab sets: [data-tabs] containing [role=tab] buttons with aria-controls.
+  // Inside a .tt-scrolltrack the selected tab follows the scroll position instead.
   document.querySelectorAll('[data-tabs]').forEach(function (set) {
     var tabs = Array.prototype.slice.call(set.querySelectorAll('[role="tab"]'));
-    function select(tab, focus) {
+    var current = null;
+    function panelOf(t) { return document.getElementById(t.getAttribute('aria-controls')); }
+    function select(tab, focus, force) {
+      if (tab === current && !force) return;
+      current = tab;
+      var scrolling = set.closest('.tt-scrolltrack.is-scrolling');
+      var stacked = set.closest('.tt-scrolltrack.is-stacked');
       tabs.forEach(function (t) {
         var on = t === tab;
         t.setAttribute('aria-selected', on ? 'true' : 'false');
         t.tabIndex = on ? 0 : -1;
-        var panel = document.getElementById(t.getAttribute('aria-controls'));
+        if (!on) t.style.removeProperty('--p');
+        var panel = panelOf(t);
         if (!panel) return;
-        panel.hidden = !on;
+        if (scrolling || stacked) {
+          panel.hidden = false;
+          panel.classList.toggle('is-off', !on && !stacked);
+        } else {
+          panel.hidden = !on;
+          panel.classList.remove('is-off');
+        }
         var v = panel.querySelector('video');
-        if (v) {
+        if (v && !stacked) {
           if (on && !still) { v.currentTime = 0; v.play().catch(function () {}); } else { v.pause(); }
         }
       });
       if (focus) tab.focus();
     }
+    set.ttSelect = select;
+    set.ttTabs = tabs;
+    function go(tab, focus) {
+      if (set.ttScrollTo && set.ttScrollTo(tabs.indexOf(tab))) { if (focus) tab.focus(); return; }
+      select(tab, focus);
+    }
     tabs.forEach(function (tab, i) {
-      tab.addEventListener('click', function () { select(tab); });
+      tab.addEventListener('click', function () { go(tab); });
       tab.addEventListener('keydown', function (e) {
         var next = null;
         if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = tabs[(i + 1) % tabs.length];
         if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = tabs[(i - 1 + tabs.length) % tabs.length];
         if (e.key === 'Home') next = tabs[0];
         if (e.key === 'End') next = tabs[tabs.length - 1];
-        if (next) { e.preventDefault(); select(next, true); }
+        if (next) { e.preventDefault(); go(next, true); }
       });
     });
     var initial = tabs.filter(function (t) { return t.getAttribute('aria-selected') === 'true'; })[0] || tabs[0];
-    if (initial) select(initial);
+    if (initial) select(initial, false, true);
   });
 
-  // Experiment filters
-  document.querySelectorAll('[data-filter-group]').forEach(function (group) {
-    var target = document.getElementById(group.getAttribute('data-filter-group'));
-    if (!target) return;
-    group.hidden = false;
-    var buttons = Array.prototype.slice.call(group.querySelectorAll('button'));
-    buttons.forEach(function (b) {
-      b.addEventListener('click', function () {
-        var f = b.getAttribute('data-filter');
-        buttons.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-        target.querySelectorAll('[data-tags]').forEach(function (card) {
-          card.hidden = f !== 'all' && card.getAttribute('data-tags').split(' ').indexOf(f) === -1;
-        });
-      });
+  // Scroll-driven tab sets: the panel stays pinned while scrolling steps through the tabs.
+  // If the pinned panel would not fit the screen, every panel is shown one after another.
+  document.querySelectorAll('.tt-scrolltrack').forEach(function (track) {
+    var stick = track.querySelector('.tt-scrolltrack-sticky');
+    var set = track.querySelector('[data-tabs]');
+    if (!stick || !set || !set.ttTabs) return;
+    var tabs = set.ttTabs, n = tabs.length;
+    var stickTop = 0, total = 1, active = false, mode = '', pending = 0;
+
+    function headerHeight() {
+      var h = document.querySelector('.site-header');
+      return h ? h.getBoundingClientRect().height : 0;
+    }
+
+    function selected() {
+      return tabs.filter(function (t) { return t.getAttribute('aria-selected') === 'true'; })[0] || tabs[0];
+    }
+
+    function setMode(m) {
+      if (m === mode) return;
+      mode = m;
+      track.classList.toggle('is-scrolling', m === 'scroll');
+      track.classList.toggle('is-stacked', m === 'stacked');
+      set.ttSelect(m === 'stacked' ? tabs[0] : selected(), false, true);
+    }
+
+    function layout() {
+      pending = 0;
+      var vh = window.innerHeight, hh = headerHeight();
+      setMode('scroll');
+      track.style.height = '';
+      var h = stick.offsetHeight;
+      active = window.innerWidth > 860 && h <= vh - hh - 24;
+      if (!active) {
+        setMode('stacked');
+        stick.style.top = '';
+        return;
+      }
+      var step = Math.max(vh * 0.5, 320);
+      stickTop = hh + Math.min(72, Math.max(16, (vh - hh - h) / 3));
+      stick.style.top = stickTop + 'px';
+      track.style.height = (h + n * step) + 'px';
+      total = n * step;
+      update();
+    }
+
+    function update() {
+      if (!active) return;
+      var scrolled = stickTop - track.getBoundingClientRect().top;
+      var f = Math.min(0.9999, Math.max(0, scrolled / total));
+      var idx = Math.floor(f * n);
+      set.ttSelect(tabs[idx]);
+      tabs[idx].style.setProperty('--p', (f * n - idx).toFixed(3));
+    }
+
+    set.ttScrollTo = function (i) {
+      if (!active || i < 0) return false;
+      var y = window.scrollY + track.getBoundingClientRect().top - stickTop + ((i + 0.5) / n) * total;
+      window.scrollTo({ top: y, behavior: still ? 'auto' : 'smooth' });
+      return true;
+    };
+
+    window.addEventListener('scroll', update, { passive: true });
+    function queue() { if (!pending) pending = requestAnimationFrame(layout); }
+    window.addEventListener('resize', queue);
+    window.addEventListener('load', queue);
+    stick.querySelectorAll('img, video').forEach(function (m) {
+      m.addEventListener(m.tagName === 'IMG' ? 'load' : 'loadedmetadata', queue);
     });
+    layout();
   });
 
   // Typed prompt demo

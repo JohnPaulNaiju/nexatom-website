@@ -107,56 +107,66 @@
           <h2>Read the signal</h2>
           <p>Add live count rates, histograms, coincidences and correlations to your workspace in a few clicks. Every view is processed in real time.</p>
         </div>
-        <div class="tt-gui tt-reveal" data-tabs>
-          <div class="tt-tablist" role="tablist" aria-label="GUI measurement views">
-            <button class="tt-tab" role="tab" id="gui-tab-cps" aria-controls="gui-cps" aria-selected="true">Count rate<small>Counts per second on every input</small></button>
-            <button class="tt-tab" role="tab" id="gui-tab-tihi" aria-controls="gui-tihi" aria-selected="false">Histogram<small>Time histogram (TIHI) with fit</small></button>
-            <button class="tt-tab" role="tab" id="gui-tab-coinc" aria-controls="gui-coinc" aria-selected="false">Coincidence<small>Pair and multi-fold patterns</small></button>
-            <button class="tt-tab" role="tab" id="gui-tab-corr" aria-controls="gui-corr" aria-selected="false">Correlation<small>Multi-tau and linear g&sup2;(&tau;)</small></button>
-          </div>
-          <div>
-            <div class="tt-tabpanel" role="tabpanel" id="gui-cps" aria-labelledby="gui-tab-cps">
-              <div class="tt-frame">
-                <video data-loop muted loop playsinline preload="metadata" poster="../../../assets/images/time-taggers/gui-count-rate.jpg" aria-label="Counts per second view with two inputs stepping to 9.6 million counts per second"><source src="../../../assets/videos/time-taggers/gui-count-rate.mp4" type="video/mp4"></video>
+      </div>
+      <div class="tt-scrolltrack">
+        <div class="tt-scrolltrack-sticky">
+          <div class="tt-wrap">
+            <div class="tt-gui" data-tabs>
+              <div class="tt-tablist" role="tablist" aria-label="GUI measurement views">
+                <button class="tt-tab" role="tab" id="gui-tab-cps" aria-controls="gui-cps" aria-selected="true">Count rate<small>Counts per second on every input</small></button>
+                <button class="tt-tab" role="tab" id="gui-tab-tihi" aria-controls="gui-tihi" aria-selected="false">Histogram<small>Time histogram (TIHI) with fit</small></button>
+                <button class="tt-tab" role="tab" id="gui-tab-coinc" aria-controls="gui-coinc" aria-selected="false">Coincidence<small>Pair and multi-fold patterns</small></button>
+                <button class="tt-tab" role="tab" id="gui-tab-corr" aria-controls="gui-corr" aria-selected="false">Correlation<small>Multi-tau and linear g&sup2;(&tau;)</small></button>
               </div>
-              <div class="tt-stats">
-                <div><span>Total CPS</span><strong>19.24M</strong></div>
-                <div><span>Mean per channel</span><strong>2.40M</strong></div>
-                <div><span>Highest</span><strong>1 / 9.62M</strong></div>
-                <div><span>Lowest</span><strong>3 / 1.00k</strong></div>
-              </div>
-            </div>
-            <div class="tt-tabpanel" role="tabpanel" id="gui-tihi" aria-labelledby="gui-tab-tihi" hidden>
-              <div class="tt-frame">
-                <video data-loop muted loop playsinline preload="none" poster="../../../assets/images/time-taggers/gui-histogram.jpg" aria-label="Time histogram building up a Gaussian peak with a fitted curve"><source src="../../../assets/videos/time-taggers/gui-histogram.mp4" type="video/mp4"></video>
-              </div>
-              <div class="tt-stats">
-                <div><span>FWHM</span><strong>26 ps</strong></div>
-                <div><span>Bin size</span><strong>1 ps</strong></div>
-                <div><span>Peak bin</span><strong>101 ps</strong></div>
-                <div><span>Fit R&sup2;</span><strong>0.996</strong></div>
-              </div>
-            </div>
-            <div class="tt-tabpanel" role="tabpanel" id="gui-coinc" aria-labelledby="gui-tab-coinc" hidden>
-              <div class="tt-frame">
-                <video data-loop muted loop playsinline preload="none" poster="../../../assets/images/time-taggers/gui-coincidence.jpg" aria-label="Coincidence patterns for input pairs and three-input combinations with a rate trace"><source src="../../../assets/videos/time-taggers/gui-coincidence.mp4" type="video/mp4"></video>
-              </div>
-              <div class="tt-stats">
-                <div><span>Window</span><strong>1 &micro;s</strong></div>
-                <div><span>Live time</span><strong>52.4 s</strong></div>
-                <div><span>Coincidences</span><strong>43.2M</strong></div>
-                <div><span>Patterns</span><strong>Pairs to 8-fold</strong></div>
-              </div>
-            </div>
-            <div class="tt-tabpanel" role="tabpanel" id="gui-corr" aria-labelledby="gui-tab-corr" hidden>
-              <div class="tt-frame">
-                <video data-loop muted loop playsinline preload="none" poster="../../../assets/images/time-taggers/gui-correlation.jpg" aria-label="Intensity correlator showing multi-tau and linear second-order correlation"><source src="../../../assets/videos/time-taggers/gui-correlation.mp4" type="video/mp4"></video>
-              </div>
-              <div class="tt-stats">
-                <div><span>Inputs</span><strong>1 &times; 2</strong></div>
-                <div><span>Rate A</span><strong>8.9 M/s</strong></div>
-                <div><span>Rate B</span><strong>8.7 M/s</strong></div>
-                <div><span>Modes</span><strong>Multi-tau, linear</strong></div>
+              <div class="tt-panels">
+                <div class="tt-tabpanel" role="tabpanel" id="gui-cps" aria-labelledby="gui-tab-cps">
+                  <h3 class="tt-panel-title">Count rate</h3>
+                  <div class="tt-frame">
+                    <video data-loop muted loop playsinline preload="metadata" poster="../../../assets/images/time-taggers/gui-count-rate.jpg" aria-label="Counts per second view with two inputs stepping to 9.6 million counts per second"><source src="../../../assets/videos/time-taggers/gui-count-rate.mp4" type="video/mp4"></video>
+                  </div>
+                  <div class="tt-stats">
+                    <div><span>Total CPS</span><strong>19.24M</strong></div>
+                    <div><span>Mean per channel</span><strong>2.40M</strong></div>
+                    <div><span>Highest</span><strong>1 / 9.62M</strong></div>
+                    <div><span>Lowest</span><strong>3 / 1.00k</strong></div>
+                  </div>
+                </div>
+                <div class="tt-tabpanel" role="tabpanel" id="gui-tihi" aria-labelledby="gui-tab-tihi" hidden>
+                  <h3 class="tt-panel-title">Histogram</h3>
+                  <div class="tt-frame">
+                    <video data-loop muted loop playsinline preload="none" poster="../../../assets/images/time-taggers/gui-histogram.jpg" aria-label="Time histogram building up a Gaussian peak with a fitted curve"><source src="../../../assets/videos/time-taggers/gui-histogram.mp4" type="video/mp4"></video>
+                  </div>
+                  <div class="tt-stats">
+                    <div><span>FWHM</span><strong>26 ps</strong></div>
+                    <div><span>Bin size</span><strong>1 ps</strong></div>
+                    <div><span>Peak bin</span><strong>101 ps</strong></div>
+                    <div><span>Fit R&sup2;</span><strong>0.996</strong></div>
+                  </div>
+                </div>
+                <div class="tt-tabpanel" role="tabpanel" id="gui-coinc" aria-labelledby="gui-tab-coinc" hidden>
+                  <h3 class="tt-panel-title">Coincidence</h3>
+                  <div class="tt-frame">
+                    <video data-loop muted loop playsinline preload="none" poster="../../../assets/images/time-taggers/gui-coincidence.jpg" aria-label="Coincidence patterns for input pairs and three-input combinations with a rate trace"><source src="../../../assets/videos/time-taggers/gui-coincidence.mp4" type="video/mp4"></video>
+                  </div>
+                  <div class="tt-stats">
+                    <div><span>Window</span><strong>1 &micro;s</strong></div>
+                    <div><span>Live time</span><strong>52.4 s</strong></div>
+                    <div><span>Coincidences</span><strong>43.2M</strong></div>
+                    <div><span>Patterns</span><strong>Pairs to 8-fold</strong></div>
+                  </div>
+                </div>
+                <div class="tt-tabpanel" role="tabpanel" id="gui-corr" aria-labelledby="gui-tab-corr" hidden>
+                  <h3 class="tt-panel-title">Correlation</h3>
+                  <div class="tt-frame">
+                    <video data-loop muted loop playsinline preload="none" poster="../../../assets/images/time-taggers/gui-correlation.jpg" aria-label="Intensity correlator showing multi-tau and linear second-order correlation"><source src="../../../assets/videos/time-taggers/gui-correlation.mp4" type="video/mp4"></video>
+                  </div>
+                  <div class="tt-stats">
+                    <div><span>Inputs</span><strong>1 &times; 2</strong></div>
+                    <div><span>Rate A</span><strong>8.9 M/s</strong></div>
+                    <div><span>Rate B</span><strong>8.7 M/s</strong></div>
+                    <div><span>Modes</span><strong>Multi-tau, linear</strong></div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -193,89 +203,101 @@
         <div class="tt-section-head tt-reveal">
           <div class="tt-kicker">Experiments</div>
           <h2>What you can measure</h2>
-          <p>Six experiments run end to end from a single prompt. Each card shows the prompt, the steps the agent took and the MATLAB result.</p>
+          <p>Six experiments run end to end from a single prompt. Scroll through each one: the prompt, the steps the agent took and the MATLAB result.</p>
         </div>
-        <div class="tt-filters" data-filter-group="experiment-grid" hidden>
-          <button type="button" class="tt-filter" data-filter="all" aria-pressed="true">All</button>
-          <button type="button" class="tt-filter" data-filter="quantum" aria-pressed="false">Quantum optics &amp; information</button>
-          <button type="button" class="tt-filter" data-filter="physics" aria-pressed="false">Particle physics</button>
-          <button type="button" class="tt-filter" data-filter="life" aria-pressed="false">Life sciences</button>
+      </div>
+      <div class="tt-scrolltrack">
+        <div class="tt-scrolltrack-sticky">
+          <div class="tt-wrap">
+            <div class="tt-exp" data-tabs>
+              <div class="tt-tablist" role="tablist" aria-label="Experiments">
+                <button class="tt-tab" role="tab" id="exp-tab-antibunching" aria-controls="exp-antibunching" aria-selected="true">Photon antibunching<small>Quantum optics</small></button>
+                <button class="tt-tab" role="tab" id="exp-tab-tof" aria-controls="exp-tof" aria-selected="false">Particle time of flight<small>High-energy physics &middot; TOF</small></button>
+                <button class="tt-tab" role="tab" id="exp-tab-lifetime" aria-controls="exp-lifetime" aria-selected="false">Fluorescence lifetime in yeast<small>Microbiology &middot; TCSPC</small></button>
+                <button class="tt-tab" role="tab" id="exp-tab-bell" aria-controls="exp-bell" aria-selected="false">Polarization entanglement<small>Bell inequality</small></button>
+                <button class="tt-tab" role="tab" id="exp-tab-qkd" aria-controls="exp-qkd" aria-selected="false">Quantum key distribution<small>Quantum communication</small></button>
+                <button class="tt-tab" role="tab" id="exp-tab-hom" aria-controls="exp-hom" aria-selected="false">Two-photon interference<small>Photonic quantum computing</small></button>
+              </div>
+              <div class="tt-panels">
+                <article class="tt-experiment" role="tabpanel" id="exp-antibunching" aria-labelledby="exp-tab-antibunching">
+                  <div class="tt-experiment-head">
+                    <span class="tt-field">Quantum optics</span>
+                    <h3>Photon antibunching</h3>
+                    <blockquote>&ldquo;Measure the correlation between channels 1 and 2 and plot it in MATLAB.&rdquo;</blockquote>
+                    <ol><li>Configure channels 1 &amp; 2</li><li>Calculate correlation</li></ol>
+                  </div>
+                  <figure>
+                    <img src="../../../assets/images/time-taggers/exp-antibunching.jpg" alt="MATLAB plot of second-order correlation g2 versus detection-time difference with a dip to 0.14 at zero delay" loading="lazy">
+                    <figcaption><strong>g&sup2;(0) = 0.14</strong><span class="tt-data-label">Simulated data</span></figcaption>
+                  </figure>
+                </article>
+                <article class="tt-experiment" role="tabpanel" id="exp-tof" aria-labelledby="exp-tab-tof" hidden>
+                  <div class="tt-experiment-head">
+                    <span class="tt-field">High-energy physics &middot; TOF</span>
+                    <h3>Particle time of flight</h3>
+                    <blockquote>&ldquo;Plot the flight time between my two scintillators.&rdquo;</blockquote>
+                    <ol><li>Pair detector hits, start &rarr; stop</li><li>Correct channel delay, subtract 0.84 ns</li><li>Histogram flight times, 2.0 m path</li></ol>
+                  </div>
+                  <figure>
+                    <img src="../../../assets/images/time-taggers/exp-tof.jpg" alt="MATLAB histogram of corrected flight times between two scintillators centred near 6.67 nanoseconds" loading="lazy">
+                    <figcaption><strong>Mean flight time 6.67 ns</strong><span class="tt-data-label">Simulated data</span></figcaption>
+                  </figure>
+                </article>
+                <article class="tt-experiment" role="tabpanel" id="exp-lifetime" aria-labelledby="exp-tab-lifetime" hidden>
+                  <div class="tt-experiment-head">
+                    <span class="tt-field">Microbiology &middot; TCSPC</span>
+                    <h3>Fluorescence lifetime in yeast</h3>
+                    <blockquote>&ldquo;Fit the fluorescence lifetime of my labeled yeast sample.&rdquo;</blockquote>
+                    <ol><li>Match photons to sync, 25 ns period</li><li>Bin arrival delays, 100 ps per bin</li><li>Fit the decay, IRF reconvolution</li></ol>
+                  </div>
+                  <figure>
+                    <img src="../../../assets/images/time-taggers/exp-lifetime.jpg" alt="MATLAB semi-log plot of photon arrivals after excitation with a single-exponential fit" loading="lazy">
+                    <figcaption><strong>Lifetime &tau; = 2.74 ns</strong><span class="tt-data-label">Simulated data</span></figcaption>
+                  </figure>
+                </article>
+                <article class="tt-experiment" role="tabpanel" id="exp-bell" aria-labelledby="exp-tab-bell" hidden>
+                  <div class="tt-experiment-head">
+                    <span class="tt-field">Bell inequality</span>
+                    <h3>Polarization entanglement</h3>
+                    <blockquote>&ldquo;Use these correlations. Calculate the Bell parameter.&rdquo;</blockquote>
+                    <ol><li>Load correlations, four analyzer pairs</li><li>Combine E&#8321; &minus; E&#8322; + E&#8323; + E&#8324;</li><li>Propagate uncertainty</li></ol>
+                  </div>
+                  <figure>
+                    <img src="../../../assets/images/time-taggers/exp-bell.jpg" alt="MATLAB bar chart of correlation E for four Alice and Bob analyzer angle pairs" loading="lazy">
+                    <figcaption><strong>|S| = 2.72 &plusmn; 0.04, above the CHSH bound of 2</strong><span class="tt-data-label">Published data: Kim, Kwon &amp; Moon, Scientific Reports 9, 5031 (2019)</span></figcaption>
+                  </figure>
+                </article>
+                <article class="tt-experiment" role="tabpanel" id="exp-qkd" aria-labelledby="exp-tab-qkd" hidden>
+                  <div class="tt-experiment-head">
+                    <span class="tt-field">Quantum communication</span>
+                    <h3>Quantum key distribution</h3>
+                    <blockquote>&ldquo;Match Alice and Bob&rsquo;s detections. Compare the error rate by basis.&rdquo;</blockquote>
+                    <ol><li>Match detections, 1 ns window</li><li>Sift same-basis pairs</li><li>Count bit errors</li></ol>
+                  </div>
+                  <figure>
+                    <img src="../../../assets/images/time-taggers/exp-qkd.jpg" alt="MATLAB bar chart of bit error rate: 2.06 percent in the Z basis and 3.30 percent in the X basis" loading="lazy">
+                    <figcaption><strong>QBER 2.06% (Z), 3.30% (X), 12,017 sifted pairs</strong><span class="tt-data-label">Simulated data</span></figcaption>
+                  </figure>
+                </article>
+                <article class="tt-experiment" role="tabpanel" id="exp-hom" aria-labelledby="exp-tab-hom" hidden>
+                  <div class="tt-experiment-head">
+                    <span class="tt-field">Photonic quantum computing</span>
+                    <h3>Two-photon interference</h3>
+                    <blockquote>&ldquo;Plot my delay scan. Calculate the interference visibility.&rdquo;</blockquote>
+                    <ol><li>Group coincidences by delay</li><li>Normalize by dwell time, 2 s</li><li>Calculate visibility</li></ol>
+                  </div>
+                  <figure>
+                    <img src="../../../assets/images/time-taggers/exp-hom.jpg" alt="MATLAB Hong-Ou-Mandel scan showing a coincidence dip at zero optical delay" loading="lazy">
+                    <figcaption><strong>Hong&ndash;Ou&ndash;Mandel visibility 87.6%</strong><span class="tt-data-label">Simulated data</span></figcaption>
+                  </figure>
+                </article>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="tt-experiments" id="experiment-grid">
-          <article class="tt-experiment tt-reveal" data-tags="quantum">
-            <div class="tt-experiment-head">
-              <span class="tt-field">Quantum optics</span>
-              <h3>Photon antibunching</h3>
-              <blockquote>&ldquo;Measure the correlation between channels 1 and 2 and plot it in MATLAB.&rdquo;</blockquote>
-              <ol><li>Configure channels 1 &amp; 2</li><li>Calculate correlation</li></ol>
-            </div>
-            <figure>
-              <img src="../../../assets/images/time-taggers/exp-antibunching.jpg" alt="MATLAB plot of second-order correlation g2 versus detection-time difference with a dip to 0.14 at zero delay" loading="lazy">
-              <figcaption><strong>g&sup2;(0) = 0.14</strong><span class="tt-data-label">Simulated data</span></figcaption>
-            </figure>
-          </article>
-          <article class="tt-experiment tt-reveal" data-tags="physics">
-            <div class="tt-experiment-head">
-              <span class="tt-field">High-energy physics &middot; TOF</span>
-              <h3>Particle time of flight</h3>
-              <blockquote>&ldquo;Plot the flight time between my two scintillators.&rdquo;</blockquote>
-              <ol><li>Pair detector hits, start &rarr; stop</li><li>Correct channel delay, subtract 0.84 ns</li><li>Histogram flight times, 2.0 m path</li></ol>
-            </div>
-            <figure>
-              <img src="../../../assets/images/time-taggers/exp-tof.jpg" alt="MATLAB histogram of corrected flight times between two scintillators centred near 6.67 nanoseconds" loading="lazy">
-              <figcaption><strong>Mean flight time 6.67 ns</strong><span class="tt-data-label">Simulated data</span></figcaption>
-            </figure>
-          </article>
-          <article class="tt-experiment tt-reveal" data-tags="life">
-            <div class="tt-experiment-head">
-              <span class="tt-field">Microbiology &middot; TCSPC</span>
-              <h3>Fluorescence lifetime in yeast</h3>
-              <blockquote>&ldquo;Fit the fluorescence lifetime of my labeled yeast sample.&rdquo;</blockquote>
-              <ol><li>Match photons to sync, 25 ns period</li><li>Bin arrival delays, 100 ps per bin</li><li>Fit the decay, IRF reconvolution</li></ol>
-            </div>
-            <figure>
-              <img src="../../../assets/images/time-taggers/exp-lifetime.jpg" alt="MATLAB semi-log plot of photon arrivals after excitation with a single-exponential fit" loading="lazy">
-              <figcaption><strong>Lifetime &tau; = 2.74 ns</strong><span class="tt-data-label">Simulated data</span></figcaption>
-            </figure>
-          </article>
-          <article class="tt-experiment tt-reveal" data-tags="quantum">
-            <div class="tt-experiment-head">
-              <span class="tt-field">Bell inequality</span>
-              <h3>Polarization entanglement</h3>
-              <blockquote>&ldquo;Use these correlations. Calculate the Bell parameter.&rdquo;</blockquote>
-              <ol><li>Load correlations, four analyzer pairs</li><li>Combine E&#8321; &minus; E&#8322; + E&#8323; + E&#8324;</li><li>Propagate uncertainty</li></ol>
-            </div>
-            <figure>
-              <img src="../../../assets/images/time-taggers/exp-bell.jpg" alt="MATLAB bar chart of correlation E for four Alice and Bob analyzer angle pairs" loading="lazy">
-              <figcaption><strong>|S| = 2.72 &plusmn; 0.04, above the CHSH bound of 2</strong><span class="tt-data-label">Published data: Kim, Kwon &amp; Moon, Scientific Reports 9, 5031 (2019)</span></figcaption>
-            </figure>
-          </article>
-          <article class="tt-experiment tt-reveal" data-tags="quantum">
-            <div class="tt-experiment-head">
-              <span class="tt-field">Quantum communication</span>
-              <h3>Quantum key distribution</h3>
-              <blockquote>&ldquo;Match Alice and Bob&rsquo;s detections. Compare the error rate by basis.&rdquo;</blockquote>
-              <ol><li>Match detections, 1 ns window</li><li>Sift same-basis pairs</li><li>Count bit errors</li></ol>
-            </div>
-            <figure>
-              <img src="../../../assets/images/time-taggers/exp-qkd.jpg" alt="MATLAB bar chart of bit error rate: 2.06 percent in the Z basis and 3.30 percent in the X basis" loading="lazy">
-              <figcaption><strong>QBER 2.06% (Z), 3.30% (X), 12,017 sifted pairs</strong><span class="tt-data-label">Simulated data</span></figcaption>
-            </figure>
-          </article>
-          <article class="tt-experiment tt-reveal" data-tags="quantum">
-            <div class="tt-experiment-head">
-              <span class="tt-field">Photonic quantum computing</span>
-              <h3>Two-photon interference</h3>
-              <blockquote>&ldquo;Plot my delay scan. Calculate the interference visibility.&rdquo;</blockquote>
-              <ol><li>Group coincidences by delay</li><li>Normalize by dwell time, 2 s</li><li>Calculate visibility</li></ol>
-            </div>
-            <figure>
-              <img src="../../../assets/images/time-taggers/exp-hom.jpg" alt="MATLAB Hong-Ou-Mandel scan showing a coincidence dip at zero optical delay" loading="lazy">
-              <figcaption><strong>Hong&ndash;Ou&ndash;Mandel visibility 87.6%</strong><span class="tt-data-label">Simulated data</span></figcaption>
-            </figure>
-          </article>
-        </div>
-        <p class="tt-note">Results labelled simulated data illustrate the workflow and are not measurements from a specific instrument. The Bell result uses the published correlations cited on the card.</p>
+      </div>
+      <div class="tt-wrap">
+          <p class="tt-note">Results labelled simulated data illustrate the workflow and are not measurements from a specific instrument. The Bell result uses the published correlations cited on the card.</p>
       </div>
     </section>
     <section class="tt-section" id="export">
