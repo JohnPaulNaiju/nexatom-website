@@ -34,7 +34,12 @@
 
 html { scroll-behavior: smooth; }
 
+/* The page fills the window, so the footer sits at the bottom of short pages. */
 body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
   margin: 0;
   overflow-x: clip;
   font-family: var(--sans);
@@ -368,9 +373,26 @@ a { color: var(--cyan); }
    ==================================================================== */
 
 .page {
+  flex: 1 0 auto;
+  width: 100%;
   max-width: 1160px;
   margin: 0 auto;
   padding: 0 24px;
+}
+
+.site-header,
+.site-footer {
+  flex: 0 0 auto;
+}
+
+/* On short pages the last section stretches, so its background meets the footer. */
+.page:not(.tt-main) {
+  display: flex;
+  flex-direction: column;
+}
+
+.page:not(.tt-main) > :last-child {
+  flex-grow: 1;
 }
 
 main.page:has(.product-hero-large) {
