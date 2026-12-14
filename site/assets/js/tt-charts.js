@@ -793,27 +793,27 @@
     };
   };
 
-  // The MCP result: g2 between inputs 1 and 2 in the dark theme. It waits for the typed
+  // The MCP result: g2 between inputs 1 and 2 with 1 ns bins, in the dark theme. It waits for the typed
   // prompt to finish, plots in, then keeps refining as the acquisition continues.
   DEFS.g2live = function (c) {
     var r = seeded(5), xs = [], noise = [];
-    for (var x = -12; x <= 12.001; x += 0.25) {
+    for (var x = -30; x <= 30; x += 1) {
       xs.push(x);
       var row = [];
       for (var k = 0; k < 48; k++) row.push(normal(r));
       noise.push(row);
     }
-    function model(x) { return Math.abs(x) < 0.01 ? 0.14 : 1 - 0.86 * Math.exp(-Math.abs(x) / 1.55); }
+    function model(x) { return Math.abs(x) < 0.01 ? 0.14 : 1 - 0.86 * Math.exp(-Math.abs(x) / 3.4); }
     var prompt = c.cv.closest('.tt-mcp');
     prompt = prompt && prompt.querySelector('[data-typed]');
     var start = -1;
-    var GREEN = '#46c98a', GOLD = '#fac450';
+    var GREEN = '#46c98a', GOLD = '#fac450', MID = 30; // 1 ns bins, zero delay at index 30
     return function (g, w, h, t) {
       var box = { l: 62, t: 16, r: w - 20, b: h - 50 };
-      var sx = lin(-13, 13, box.l, box.r), sy = lin(0, 1.3, box.b, box.t);
+      var sx = lin(-32, 32, box.l, box.r), sy = lin(0, 1.3, box.b, box.t);
       axes(g, box, DARK, {
         sx: sx, sy: sy, gridX: false,
-        xt: [-12, -6, 0, 6, 12].map(function (v) { return [v, v < 0 ? '−' + (-v) : String(v)]; }),
+        xt: [-30, -15, 0, 15, 30].map(function (v) { return [v, v < 0 ? '−' + (-v) : String(v)]; }),
         yt: [[0, '0'], [0.5, '0.5'], [1, '1']],
         xTitle: 'Detection-time difference (ns)', yTitle: 'g⁽²⁾(τ)', yTitleX: 12
       });
@@ -851,13 +851,13 @@
       g.restore();
       var k = Math.floor(n);
       for (var i = 0; i < k && i < pts.length; i++) {
-        if (i === 48) continue;
-        dot(g, pts[i][0], pts[i][1], 1.9, '#a6f0c8');
+        if (i === MID) continue;
+        dot(g, pts[i][0], pts[i][1], 2.4, '#a6f0c8');
       }
       if (k > 0 && k < pts.length) dot(g, pts[k - 1][0], pts[k - 1][1], 7, 'rgba(70,201,138,0.25)');
       var ca = ease((tt - 0.9) / 0.5);
-      if (ca > 0 && k > 48) {
-        var p0 = pts[48];
+      if (ca > 0 && k > MID) {
+        var p0 = pts[MID];
         g.globalAlpha = ca;
         dot(g, p0[0], p0[1], 9 + 3 * Math.sin(tt * 3), 'rgba(250,196,80,0.18)');
         g.strokeStyle = GOLD; g.lineWidth = 1.6;

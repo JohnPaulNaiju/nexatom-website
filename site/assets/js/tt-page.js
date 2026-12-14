@@ -37,6 +37,83 @@
   }, { passive: true });
   drawBar();
 
+  // Section rail: a slim bar on the right with an icon per section. The line fills as the
+  // page is read, the current section lights up, and hovering shows the section names.
+  var RAIL_ICONS = {
+    intro: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>',
+    models: '<rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="9.5" y="4" width="5" height="16" rx="1.5"/><rect x="16" y="4" width="5" height="16" rx="1.5"/>',
+    compare: '<path d="M2 20h20M5 20v-9M10.5 20V5M16 20v-6M21 20v-3"/>',
+    connectors: '<circle cx="12" cy="12" r="3.5"/><circle cx="12" cy="12" r="8.5"/><path d="M12 1v2.5M12 20.5V23"/>',
+    hardware: '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
+    gui: '<rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4M6 13l3-4 3 3 3-5 3 4"/>',
+    mcp: '<path d="M4 4.5h16v11H9.5L4 20z"/><path d="M12 7.5v5M9.5 10h5"/>',
+    'mcp-agent': '<circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7.5 6h9M6.3 8.2l4.4 7.6M17.7 8.2l-4.4 7.6"/>',
+    experiments: '<path d="M9 3h6M10 3v6l-5.4 9.4A1.8 1.8 0 0 0 6.2 21h11.6a1.8 1.8 0 0 0 1.6-2.6L14 9V3M7.4 15h9.2"/>',
+    export: '<path d="M12 3v12M7 10l5 5 5-5M4 17v3h16v-3"/>',
+    api: '<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>',
+    applications: '<ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/>',
+    specifications: '<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/>',
+    performance: '<path d="M3 20h18M4 20c3 0 4-2 5.5-8S11 4 12 4s1.5 2 2.5 8 2.5 8 5.5 8"/>',
+    'overview-video': '<rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="M10 9l5 3-5 3z"/>',
+    'get-started': '<path d="M5 12h14M13 6l6 6-6 6"/>'
+  };
+  var RAIL_NAMES = { models: 'Models', 'mcp-agent': 'MCP agent', 'overview-video': 'Video' };
+  var main = document.querySelector('main.tt-main');
+  var railSecs = main ? Array.prototype.filter.call(main.children, function (el) { return el.tagName === 'SECTION'; }) : [];
+  if (railSecs.length > 2) {
+    if (!railSecs[0].id) railSecs[0].id = 'intro';
+    var rail = document.createElement('nav');
+    rail.className = 'tt-rail';
+    rail.setAttribute('aria-label', 'Page sections');
+    var html = '<ol><li class="tt-rail-track" aria-hidden="true"><i></i></li>';
+    railSecs.forEach(function (sec, i) {
+      var kicker = sec.querySelector('.tt-kicker');
+      var label = i === 0 ? 'Intro' : (RAIL_NAMES[sec.id] || (kicker ? kicker.textContent.trim() : sec.id));
+      var icon = RAIL_ICONS[i === 0 ? 'intro' : sec.id] || RAIL_ICONS.intro;
+      html += '<li><a href="#' + sec.id + '"><span class="tt-rail-label">' + label + '</span>' +
+        '<span class="tt-rail-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' +
+        icon + '</svg></span></a></li>';
+    });
+    html += '</ol><span class="tt-rail-pct" aria-hidden="true">0%</span>';
+    rail.innerHTML = html;
+    document.body.appendChild(rail);
+    var railLinks = rail.querySelectorAll('a');
+    var railFill = rail.querySelector('.tt-rail-track i');
+    var railPct = rail.querySelector('.tt-rail-pct');
+    var tops = [], railIdx = -1, railQueued = false;
+    var measureRail = function () {
+      tops = railSecs.map(function (sec) { return sec.getBoundingClientRect().top + window.scrollY; });
+      drawRail();
+    };
+    var drawRail = function () {
+      railQueued = false;
+      var y = window.scrollY + window.innerHeight * 0.35;
+      var idx = 0;
+      for (var i = 0; i < tops.length; i++) if (tops[i] <= y) idx = i;
+      var next = idx + 1 < tops.length ? tops[idx + 1] : document.documentElement.scrollHeight;
+      var frac = Math.max(0, Math.min(1, (y - tops[idx]) / Math.max(1, next - tops[idx])));
+      var reach = idx + 1 < tops.length ? (idx + frac) / (tops.length - 1) : 1;
+      railFill.style.transform = 'scaleY(' + reach.toFixed(4) + ')';
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      railPct.textContent = Math.round(max > 0 ? Math.min(1, window.scrollY / max) * 100 : 0) + '%';
+      if (idx === railIdx) return;
+      railIdx = idx;
+      railLinks.forEach(function (a, i) {
+        a.classList.toggle('is-past', i < idx);
+        a.classList.toggle('is-on', i === idx);
+        if (i === idx) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+      });
+      rail.classList.toggle('is-dark', railSecs[idx].classList.contains('tt-dark'));
+    };
+    window.addEventListener('scroll', function () {
+      if (!railQueued) { railQueued = true; requestAnimationFrame(drawRail); }
+    }, { passive: true });
+    window.addEventListener('resize', measureRail);
+    window.addEventListener('load', measureRail);
+    if ('ResizeObserver' in window) new ResizeObserver(measureRail).observe(main);
+    measureRail();
+  }
+
   // Muted loops play only while on screen
   function watchVideo(video) {
     if (!('IntersectionObserver' in window) || still) return;

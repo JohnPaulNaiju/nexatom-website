@@ -170,20 +170,20 @@
           <p class="tt-lead">The Nexatom MCP server connects an AI assistant to your time tagger. Describe the measurement in plain language and the agent finds the device, sets up the inputs, runs the acquisition and plots the result in MATLAB or Jupyter.</p>
         </div>
         <div class="tt-mcp">
-          <div class="tt-prompt tt-beam tt-reveal" data-typed="Measure the correlation between channels 1 and 2 and plot it in MATLAB.">
+          <div class="tt-prompt tt-beam tt-reveal" data-typed="Measure the second-order correlation between channels 1 and 2 with 1 ns bin width and plot it in MATLAB.">
             <div class="tt-prompt-label"><span class="tt-live-dot"></span>Your prompt</div>
-            <p class="tt-prompt-text">Measure the correlation between channels 1 and 2 and plot it in MATLAB.</p>
+            <p class="tt-prompt-text">Measure the second-order correlation between channels 1 and 2 with 1 ns bin width and plot it in MATLAB.</p>
             <ol class="tt-steps">
               <li><b>Discover the time tagger</b><small>Finds the UTT over USB and opens a session through MCP</small></li>
               <li><b>Configure inputs 1 &amp; 2</b><small>Sets threshold, edge and delay on each input</small></li>
-              <li><b>Acquire and correlate</b><small>Streams time tags and computes g&sup2;(&tau;) in real time</small></li>
+              <li><b>Acquire and correlate</b><small>Streams time tags and computes g&sup2;(&tau;) with 1 ns bins</small></li>
               <li><b>Plot the result in MATLAB</b><small>Fits the dip and reports g&sup2;(0) = 0.14</small></li>
             </ol>
           </div>
           <figure class="tt-plotwin tt-mcp-result tt-reveal">
             <div class="tt-plotwin-bar"><span class="tt-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="tt-plotwin-app">MATLAB &middot; correlation_ch1_ch2</span><em>Simulated data</em></div>
-            <div class="tt-plotwin-title">g&sup2;(&tau;) between inputs 1 and 2</div>
-            <div class="tt-plotwin-plot"><canvas data-chart="g2live" role="img" aria-label="Plotted result: second-order correlation with a dip to 0.14 at zero delay"></canvas></div>
+            <div class="tt-plotwin-title">g&sup2;(&tau;) between inputs 1 and 2 &middot; 1 ns bins</div>
+            <div class="tt-plotwin-plot"><canvas data-chart="g2live" role="img" aria-label="Plotted result: second-order correlation between inputs 1 and 2 in 1 nanosecond bins, with a dip to 0.14 at zero delay"></canvas></div>
             <figcaption class="tt-plotwin-foot tt-mcp-result-foot">
               <span><small>Result</small><strong>g&sup2;(0) = 0.14</strong></span>
               <span><small>Inputs</small><strong>1 &times; 2</strong></span>

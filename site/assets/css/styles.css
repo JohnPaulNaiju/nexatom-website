@@ -32,7 +32,10 @@
 
 * { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-h);
+}
 
 /* The page fills the window, so the footer sits at the bottom of short pages. */
 body {
