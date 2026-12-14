@@ -4720,8 +4720,19 @@ main.page.tt-main {
 }
 
 .tt-setup-pc {
+  position: relative;
   width: 64px;
-  flex-direction: column-reverse;
+  /* Label sits above the chip, clear of the wire down to the graph; the bottom
+     padding matches the time tagger's label so the chip lines up with its box. */
+  padding-bottom: 31px;
+}
+
+.tt-setup-pc .tt-setup-label {
+  position: absolute;
+  bottom: calc(100% + 5px);
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
 }
 
 .tt-setup-pc .tt-setup-chip {
@@ -4871,6 +4882,7 @@ main.page.tt-main {
   .tt-setup-label small { display: none; }
   .tt-setup-tagger-box { width: 112px; height: 70px; }
   .tt-setup-tagger-box::before { left: 22px; right: 22px; top: 22px; bottom: 22px; }
+  .tt-setup-pc { padding-bottom: 20px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
