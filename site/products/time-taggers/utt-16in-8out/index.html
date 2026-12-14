@@ -103,7 +103,7 @@
           <p>Add live count rates, histograms, coincidences and correlations to your workspace in a few clicks. Every view is processed in real time.</p>
         </div>
       </div>
-      <div class="tt-scrolltrack">
+      <div class="tt-scrolltrack" data-dwell="4">
         <div class="tt-scrolltrack-sticky">
           <div class="tt-wrap">
             <div class="tt-gui" data-tabs>
@@ -168,26 +168,22 @@
         </div>
       </div>
     </section>
-    <section class="tt-section tt-dark" id="mcp">
+    <section class="tt-section tt-dark tt-mcp-section" id="mcp">
       <div class="tt-wrap">
+        <div class="tt-mcp-head tt-reveal">
+          <div class="tt-kicker">Nexatom MCP</div>
+          <h2>Ask for an experiment. <span>The AI runs your time tagger.</span></h2>
+          <p class="tt-lead">The Nexatom MCP server connects an AI assistant to your time tagger. Describe the measurement in plain language and the agent finds the device, sets up the inputs, runs the acquisition and plots the result in MATLAB or Jupyter.</p>
+        </div>
         <div class="tt-mcp">
-          <div class="tt-reveal">
-            <div class="tt-kicker">Nexatom MCP</div>
-            <h2>Prompt your experiment</h2>
-            <p class="tt-lead">Through the Nexatom MCP server, an AI agent finds your time tagger, configures the inputs, runs the acquisition and plots the result in MATLAB or Jupyter.</p>
-            <div class="tt-mcp-flow">
-              <div><strong>Describe</strong><span>State the measurement in plain language.</span></div>
-              <div><strong>Configure</strong><span>The agent sets channels, windows and delays.</span></div>
-              <div><strong>Analyse</strong><span>Results are computed and plotted in MATLAB or Jupyter.</span></div>
-            </div>
-          </div>
           <div class="tt-prompt tt-beam tt-reveal" data-typed="Measure the correlation between channels 1 and 2 and plot it in MATLAB.">
-            <div class="tt-prompt-label">Your prompt</div>
+            <div class="tt-prompt-label"><span class="tt-live-dot"></span>Your prompt</div>
             <p class="tt-prompt-text">Measure the correlation between channels 1 and 2 and plot it in MATLAB.</p>
             <ul class="tt-steps">
               <li>Discover the time tagger<small>Through the MCP connection</small></li>
-              <li>Configure channels 1 &amp; 2</li>
-              <li>Calculate correlation<small>Result: g&sup2;(0) = 0.14, plotted in MATLAB</small></li>
+              <li>Configure channels 1 &amp; 2<small>Threshold, edge and delay on each input</small></li>
+              <li>Acquire and correlate<small>Time tags processed in real time</small></li>
+              <li>Plot the result<small>g&sup2;(0) = 0.14, plotted in MATLAB</small></li>
             </ul>
             <figure class="tt-prompt-plot" aria-label="Plotted result: antibunching dip with g&sup2;(0) = 0.14">
               <figcaption><span>MATLAB &middot; g&sup2;(&tau;)</span><strong>g&sup2;(0) = 0.14</strong></figcaption>
@@ -197,6 +193,17 @@
                 <path class="tt-plot-line" pathLength="1" d="M0 24.0 L4 22.9 L8 24.4 L12 24.7 L16 24.5 L20 22.5 L24 25.0 L28 24.3 L32 24.8 L36 22.3 L40 25.5 L44 24.2 L48 25.0 L52 22.5 L56 25.8 L60 24.7 L64 25.1 L68 23.4 L72 26.2 L76 25.8 L80 25.4 L84 25.0 L88 27.0 L92 27.7 L96 26.5 L100 27.8 L104 29.2 L108 31.3 L112 29.8 L116 32.9 L120 34.4 L124 38.3 L128 37.6 L132 42.9 L136 46.2 L140 52.4 L144 54.7 L148 63.6 L152 71.4 L156 82.1 L160 91.3 L164 81.1 L168 71.9 L172 63.7 L176 55.5 L180 50.6 L184 47.5 L188 42.4 L192 38.9 L196 36.0 L200 36.3 L204 32.0 L208 31.1 L212 29.0 L216 31.0 L220 27.1 L224 27.4 L228 26.0 L232 28.3 L236 24.9 L240 25.4 L244 24.8 L248 26.7 L252 24.2 L256 24.2 L260 24.7 L264 25.5 L268 24.1 L272 23.2 L276 25.1 L280 24.7 L284 24.3 L288 22.6 L292 25.5 L296 24.1 L300 24.4 L304 22.3 L308 25.7 L312 23.8 L316 24.4 L320 22.4"/>
               </svg>
             </figure>
+          </div>
+          <div class="tt-mcp-side tt-reveal">
+            <h3>What the agent can do</h3>
+            <ul class="tt-mcp-caps">
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0 M7.8 16.2a6 6 0 0 1 0-8.4 M16.2 7.8a6 6 0 0 1 0 8.4 M5 19a10 10 0 0 1 0-14 M19 5a10 10 0 0 1 0 14"/></svg><strong>Find and connect</strong><span>Discovers your Nexatom time tagger and opens a session.</span></li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10 M18 6h2 M16 4v4 M4 12h4 M12 12h8 M10 10v4 M4 18h12 M20 18h0 M18 16v4"/></svg><strong>Set up every input</strong><span>Threshold, edge, delay and hysteresis per input, plus GPIO and external clock.</span></li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10 M9 20V4 M14 20v-8 M19 20v-5 M3 20h18"/></svg><strong>Run measurements</strong><span>Count rates, histograms, coincidences and correlations in real time.</span></li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14 M5 12h14 M5 18h9 M18 15v3l2 1"/></svg><strong>Record time tags</strong><span>Captures raw events and exports them as .nxtt, HDF5, TAB or CSV.</span></li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18 M4 16l4-5 4 3 4-7 4 4"/></svg><strong>Analyse and plot</strong><span>Fits, statistics and figures in MATLAB or Jupyter.</span></li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6 M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3 M7.5 14h9"/></svg><strong>Run whole experiments</strong><span>Antibunching, lifetime, time of flight, Bell tests, QKD and HOM.</span></li>
+            </ul>
           </div>
         </div>
       </div>
@@ -209,7 +216,7 @@
           <p>Six experiments run end to end from a single prompt. Scroll through each one: the prompt, the steps the agent took and the MATLAB result.</p>
         </div>
       </div>
-      <div class="tt-scrolltrack">
+      <div class="tt-scrolltrack" data-dwell="5">
         <div class="tt-scrolltrack-sticky">
           <div class="tt-wrap">
             <div class="tt-exp" data-tabs>
@@ -222,10 +229,14 @@
                 <button class="tt-tab" role="tab" id="exp-tab-qkd" aria-controls="exp-qkd" aria-selected="false">Quantum key distribution<small>Quantum communication</small></button>
                 <button class="tt-tab" role="tab" id="exp-tab-hom" aria-controls="exp-hom" aria-selected="false">Two-photon interference<small>Photonic quantum computing</small></button>
               </div>
-              <div class="tt-exp-count tt-beam" aria-hidden="true"><div><b data-track-count>01</b><span>/ 06</span></div><i></i><small>Scroll to step through each experiment</small></div>
+              <div class="tt-exp-count tt-beam" aria-hidden="true">
+                <div class="tt-exp-count-top"><span>Experiment</span><b data-track-count>01</b><em>/ 06</em></div>
+                <div class="tt-exp-metric"><small>Result</small><strong data-track-metric>g&sup2;(0) = 0.14</strong><span data-track-metric-label>Zero-delay correlation</span></div>
+                <div class="tt-exp-segs"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              </div>
               </div>
               <div class="tt-panels">
-                <article class="tt-experiment" role="tabpanel" id="exp-antibunching" aria-labelledby="exp-tab-antibunching">
+                <article class="tt-experiment" role="tabpanel" id="exp-antibunching" data-metric="g&sup2;(0) = 0.14" data-metric-label="Zero-delay correlation" aria-labelledby="exp-tab-antibunching">
                   <div class="tt-experiment-head">
                     <span class="tt-field">Quantum optics</span>
                     <h3>Photon antibunching</h3>
@@ -237,7 +248,7 @@
                     <img src="../../../assets/images/time-taggers/exp-antibunching.jpg" alt="MATLAB plot of second-order correlation g2 versus detection-time difference with a dip to 0.14 at zero delay" loading="lazy">
                   </figure>
                 </article>
-                <article class="tt-experiment" role="tabpanel" id="exp-tof" aria-labelledby="exp-tab-tof" hidden>
+                <article class="tt-experiment" role="tabpanel" id="exp-tof" data-metric="6.67 ns" data-metric-label="Mean flight time" aria-labelledby="exp-tab-tof" hidden>
                   <div class="tt-experiment-head">
                     <span class="tt-field">High-energy physics &middot; TOF</span>
                     <h3>Particle time of flight</h3>
@@ -249,7 +260,7 @@
                     <img src="../../../assets/images/time-taggers/exp-tof.jpg" alt="MATLAB histogram of corrected flight times between two scintillators centred near 6.67 nanoseconds" loading="lazy">
                   </figure>
                 </article>
-                <article class="tt-experiment" role="tabpanel" id="exp-lifetime" aria-labelledby="exp-tab-lifetime" hidden>
+                <article class="tt-experiment" role="tabpanel" id="exp-lifetime" data-metric="&tau; = 2.74 ns" data-metric-label="Fluorescence lifetime" aria-labelledby="exp-tab-lifetime" hidden>
                   <div class="tt-experiment-head">
                     <span class="tt-field">Microbiology &middot; TCSPC</span>
                     <h3>Fluorescence lifetime in yeast</h3>
@@ -261,7 +272,7 @@
                     <img src="../../../assets/images/time-taggers/exp-lifetime.jpg" alt="MATLAB semi-log plot of photon arrivals after excitation with a single-exponential fit" loading="lazy">
                   </figure>
                 </article>
-                <article class="tt-experiment" role="tabpanel" id="exp-bell" aria-labelledby="exp-tab-bell" hidden>
+                <article class="tt-experiment" role="tabpanel" id="exp-bell" data-metric="|S| = 2.72" data-metric-label="Above the CHSH bound of 2" aria-labelledby="exp-tab-bell" hidden>
                   <div class="tt-experiment-head">
                     <span class="tt-field">Bell inequality</span>
                     <h3>Polarization entanglement</h3>
@@ -273,7 +284,7 @@
                     <img src="../../../assets/images/time-taggers/exp-bell.jpg" alt="MATLAB bar chart of correlation E for four Alice and Bob analyzer angle pairs" loading="lazy">
                   </figure>
                 </article>
-                <article class="tt-experiment" role="tabpanel" id="exp-qkd" aria-labelledby="exp-tab-qkd" hidden>
+                <article class="tt-experiment" role="tabpanel" id="exp-qkd" data-metric="QBER 2.06%" data-metric-label="Z basis, 12,017 sifted pairs" aria-labelledby="exp-tab-qkd" hidden>
                   <div class="tt-experiment-head">
                     <span class="tt-field">Quantum communication</span>
                     <h3>Quantum key distribution</h3>
@@ -285,7 +296,7 @@
                     <img src="../../../assets/images/time-taggers/exp-qkd.jpg" alt="MATLAB bar chart of bit error rate: 2.06 percent in the Z basis and 3.30 percent in the X basis" loading="lazy">
                   </figure>
                 </article>
-                <article class="tt-experiment" role="tabpanel" id="exp-hom" aria-labelledby="exp-tab-hom" hidden>
+                <article class="tt-experiment" role="tabpanel" id="exp-hom" data-metric="V = 87.6%" data-metric-label="Hong&ndash;Ou&ndash;Mandel visibility" aria-labelledby="exp-tab-hom" hidden>
                   <div class="tt-experiment-head">
                     <span class="tt-field">Photonic quantum computing</span>
                     <h3>Two-photon interference</h3>

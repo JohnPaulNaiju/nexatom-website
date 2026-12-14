@@ -112,7 +112,7 @@
     var set = track.querySelector('[data-tabs]');
     if (!stick || !set || !set.ttTabs) return;
     var tabs = set.ttTabs, n = tabs.length;
-    var stickTop = 0, total = 1, active = false, mode = '', pending = 0;
+    var stickTop = 0, total = 1, active = false, mode = '', pending = 0, scrollIdx = -1;
 
     function headerHeight() {
       var h = document.querySelector('.site-header');
@@ -126,12 +126,18 @@
     function setMode(m) {
       if (m === mode) return;
       mode = m;
+      scrollIdx = -1;
       track.classList.toggle('is-scrolling', m === 'scroll');
       track.classList.toggle('is-stacked', m === 'stacked');
       set.ttSelect(m === 'stacked' ? tabs[0] : selected(), false, true);
     }
 
     var counter = track.querySelector('[data-track-count]');
+    var metric = track.querySelector('[data-track-metric]');
+    var metricLabel = track.querySelector('[data-track-metric-label]');
+    var segs = Array.prototype.slice.call(track.querySelectorAll('.tt-exp-segs i'));
+    var dwell = (parseFloat(track.getAttribute('data-dwell')) || 4) * 1000;
+    var shown = 0, elapsed = 0, last = 0, raf = 0, lockUntil = 0;
 
     // The pinned panel is a stage that fills the screen under the header; its media
     // scales to the stage height. Narrow or short screens show the panels stacked.
@@ -158,20 +164,84 @@
       update();
     }
 
+    // Each tab holds for `dwell` while the stage is pinned, then the next one follows.
+    // Scrolling into another tab's stretch of the track jumps straight to that tab.
+    function show(i) {
+      shown = i;
+      elapsed = 0;
+      set.ttSelect(tabs[i]);
+      if (counter) counter.textContent = (i < 9 ? '0' : '') + (i + 1);
+      var panel = document.getElementById(tabs[i].getAttribute('aria-controls'));
+      if (panel && metric) metric.textContent = panel.getAttribute('data-metric') || '';
+      if (panel && metricLabel) metricLabel.textContent = panel.getAttribute('data-metric-label') || '';
+      paint();
+    }
+
+    function paint() {
+      var f = still ? 1 : Math.min(1, elapsed / dwell);
+      tabs[shown].style.setProperty('--p', f.toFixed(3));
+      track.style.setProperty('--tp', ((shown + f) / n).toFixed(3));
+      segs.forEach(function (s, k) {
+        s.style.setProperty('--f', k < shown ? 1 : k === shown ? f.toFixed(3) : 0);
+      });
+    }
+
+    function pinned() {
+      var r = track.getBoundingClientRect();
+      return r.top <= stickTop + 2 && r.bottom >= stickTop + stick.offsetHeight - 2;
+    }
+
+    // Runs while the track is on screen; time only counts while the stage is pinned.
+    var onScreen = false;
+    var asked = 0;
+    function tick(now) {
+      raf = 0;
+      if (!active || !onScreen || still) { last = 0; return; }
+      var dt = last ? Math.min(100, now - last) : 0;
+      last = now;
+      if (pinned()) {
+        elapsed += dt;
+        if (elapsed >= dwell) show((shown + 1) % n); else paint();
+      }
+      asked = Date.now();
+      raf = requestAnimationFrame(tick);
+    }
+
+    function wake() {
+      // A frame requested while the page was still loading can be dropped; ask again.
+      if (raf && Date.now() - asked > 500) { cancelAnimationFrame(raf); raf = 0; }
+      if (!raf && active && onScreen && !still) {
+        last = 0;
+        asked = Date.now();
+        raf = requestAnimationFrame(tick);
+      }
+    }
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        onScreen = entries[0].isIntersecting;
+        wake();
+      }).observe(track);
+    }
+
     function update() {
       if (!active) return;
       var scrolled = stickTop - track.getBoundingClientRect().top;
       var f = Math.min(0.9999, Math.max(0, scrolled / total));
       var idx = Math.floor(f * n);
-      set.ttSelect(tabs[idx]);
-      tabs[idx].style.setProperty('--p', (f * n - idx).toFixed(3));
-      track.style.setProperty('--tp', f.toFixed(3));
-      if (counter) counter.textContent = (idx < 9 ? '0' : '') + (idx + 1);
+      if (idx !== scrollIdx) {
+        scrollIdx = idx;
+        if (Date.now() > lockUntil) show(idx);
+      }
+      if (pinned()) onScreen = true;
+      wake();
     }
 
     set.ttScrollTo = function (i) {
       if (!active || i < 0) return false;
       var y = window.scrollY + track.getBoundingClientRect().top - stickTop + ((i + 0.5) / n) * total;
+      lockUntil = Date.now() + 1000;
+      show(i);
       window.scrollTo({ top: y, behavior: still ? 'auto' : 'smooth' });
       return true;
     };
