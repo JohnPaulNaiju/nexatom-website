@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>document.documentElement.classList.add('js')</script>
   <meta name="description" content="Contact Nexatom Research &amp; Instruments by email, phone, or LinkedIn for product and collaboration support.">
   <title>Contact | Nexatom Research &amp; Instruments</title>
   <link rel="stylesheet" href="../assets/css/styles.css">
@@ -10,16 +11,19 @@
 </head>
 <body>
   <header class="site-header">
-    <a class="brand" href="../" aria-label="Nexatom Research &amp; Instruments home"><img class="brand-logo" src="../assets/images/nexatom-lockup.png" alt="Nexatom Research &amp; Instruments"></a>
-    <nav class="site-nav" aria-label="Primary navigation">
-      <a href="../">Home</a>
-      <a href="../products/">Products</a>
-      <a href="../downloads/">Downloads</a>
-      <a href="../achievements/">Achievements</a>
-      <a href="../press/">Press</a>
-      <a href="../team/">Team</a>
-      <a href="../contact/" aria-current="page">Contact</a>
-    </nav>
+    <div class="site-header-inner">
+      <a class="brand" href="../" aria-label="Nexatom Research &amp; Instruments home"><img class="brand-logo" src="../assets/images/nexatom-lockup.png" alt="Nexatom Research &amp; Instruments" width="451" height="158"></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="sr-only">Menu</span><i></i><i></i></button>
+      <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
+        <a href="../">Home</a>
+        <a href="../products/">Products</a>
+        <a href="../downloads/">Downloads</a>
+        <a href="../achievements/">Achievements</a>
+        <a href="../press/">Press</a>
+        <a href="../team/">Team</a>
+        <a class="nav-cta" href="../contact/" aria-current="page">Contact</a>
+      </nav>
+    </div>
   </header>
   <main class="page">
     <section class="hero compact">
@@ -81,18 +85,40 @@
   </main>
   <footer class="site-footer">
     <div class="site-footer-inner">
-      <div>
-        <span>Nexatom Research &amp; Instruments Pvt. Ltd.</span>
-        <span class="footer-contact"><a href="mailto:subodh@nexatom.in">subodh@nexatom.in</a> | +91 8884998660</span>
+      <div class="footer-brand">
+        <a class="footer-logo" href="../" aria-label="Nexatom Research &amp; Instruments home"><img src="../assets/images/nexatom-lockup.png" alt="" width="451" height="158" loading="lazy" decoding="async"></a>
+        <p>Indigenous precision laser systems, universal time taggers and scientific instruments. Let's build together.</p>
+        <span class="footer-contact"><a href="mailto:subodh@nexatom.in">subodh@nexatom.in</a><a href="tel:+918884998660">+91 8884998660</a></span>
       </div>
       <nav class="footer-links" aria-label="Footer navigation">
-        <a href="../products/">Products</a>
-        <a href="../products/time-taggers/">Time Taggers</a>
-        <a href="../products/laser-systems/">Laser Systems</a>
-        <a href="../downloads/">Downloads</a>
-        <a href="../contact/">Contact</a>
+        <div class="footer-col">
+          <p class="footer-title">Products</p>
+          <a href="../products/time-taggers/">Time Taggers</a>
+          <a href="../products/time-taggers/utt810/">UTT810 &middot; 8 channel</a>
+          <a href="../products/time-taggers/utt-16in-8out/">UTT160810 &middot; 16 channel</a>
+          <a href="../products/time-taggers/utt32/">UTT3210 &middot; 32 channel</a>
+          <a href="../products/laser-systems/">Laser Systems</a>
+        </div>
+        <div class="footer-col">
+          <p class="footer-title">Software</p>
+          <a href="../downloads/">Downloads</a>
+          <a href="../downloads/utt810/">UTT810 software</a>
+          <a href="../downloads/utt810/sdk-preview/">SDK preview</a>
+        </div>
+        <div class="footer-col">
+          <p class="footer-title">Company</p>
+          <a href="../achievements/">Achievements</a>
+          <a href="../press/">Press</a>
+          <a href="../team/">Team</a>
+          <a href="../contact/">Contact</a>
+        </div>
       </nav>
     </div>
+    <div class="site-footer-base">
+      <span>&copy; <span data-year>2026</span> Nexatom Research &amp; Instruments Pvt. Ltd.</span>
+      <span class="footer-tag">Precision light &middot; Timing &middot; Measurement</span>
+    </div>
   </footer>
+  <script src="../assets/js/site.js"></script>
 </body>
 </html>

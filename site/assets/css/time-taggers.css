@@ -8,7 +8,7 @@
   --tt-glow: #2fa9bd;
   --tt-panel-ink: #e6eef1;
   --tt-panel-muted: #9fb2ba;
-  --tt-header: 89px;
+  --tt-header: 72px;
   --tt-radius: 14px;
   --tt-line-soft: rgba(22, 32, 38, 0.09);
   --tt-faint: #8a979e;
@@ -17,6 +17,10 @@
   --tt-shadow-lg: 0 2px 4px rgba(22, 32, 38, 0.04), 0 40px 80px -32px rgba(14, 26, 32, 0.38);
   --tt-dark: #0d171c;
   --tt-sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+@media (max-width: 860px) {
+  :root { --tt-header: 64px; }
 }
 
 main.page.tt-main {
@@ -2661,11 +2665,6 @@ main.page.tt-main {
   --tt-corner: radial-gradient(90% 75% at 100% 0%, var(--tt-green-soft), transparent 58%);
 }
 
-@property --tt-angle {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0deg;
-}
 
 /* ---------- Section canvases ---------- */
 
@@ -2999,9 +2998,6 @@ main.page.tt-main {
   opacity: 1;
 }
 
-@keyframes tt-beam {
-  to { --tt-angle: 360deg; }
-}
 
 /* ---------- Reading progress ---------- */
 
@@ -3588,83 +3584,11 @@ main.page.tt-main {
   .tt-live-dot::after { animation: none; opacity: 0; }
 }
 
-/* ---------- Card light: moving line with its own glow, and a cursor glow ----------
-   tt-page.js adds <span class="tt-trace"><i></i></span> to every .tt-beam and a
-   <span class="tt-spot"> to every .tt-glow. The line is a masked conic gradient on <i>;
-   the drop-shadow on the span lights only the stretch of border the line is on.
-   Gold is the photon gold from the story; green is the brand green. */
-
-.tt-beam,
-.tt-glow {
-  --tt-trace: rgba(64, 205, 136, 0.95);
-  --tt-trace-0: rgba(64, 205, 136, 0);
-  --tt-trace-head: #8ff0bd;
-  --tt-trace-glow: rgba(70, 201, 138, 0.85);
-  --tt-spot: rgba(70, 201, 138, 0.16);
-  --tt-lift: rgba(45, 125, 86, 0.2);
-}
-
-.tt-fx-gold {
-  --tt-trace: rgba(250, 192, 66, 0.95);
-  --tt-trace-0: rgba(250, 192, 66, 0);
-  --tt-trace-head: #ffdd73;
-  --tt-trace-glow: rgba(245, 190, 70, 0.95);
-  --tt-spot: rgba(250, 196, 80, 0.18);
-  --tt-lift: rgba(184, 132, 40, 0.22);
-}
-
 .tt-beam::after,
 .tt-model-card.tt-beam::after {
   content: none;
 }
 
-.tt-trace {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  border-radius: inherit;
-  pointer-events: none;
-  filter: drop-shadow(0 0 1.5px var(--tt-trace-glow)) drop-shadow(0 0 6px var(--tt-trace-glow)) drop-shadow(0 0 14px var(--tt-trace-glow));
-  transition: opacity 0.45s ease;
-}
-
-.tt-trace i {
-  position: absolute;
-  inset: 0;
-  padding: 2px;
-  border-radius: inherit;
-  background: conic-gradient(from var(--tt-angle),
-    transparent 0deg 220deg,
-    var(--tt-trace-0) 220deg,
-    var(--tt-trace) 326deg,
-    var(--tt-trace-head) 352deg,
-    transparent 360deg);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  animation: tt-beam 6s linear infinite;
-}
-
-.tt-beam-hover .tt-trace {
-  opacity: 0;
-}
-
-.tt-beam-hover .tt-trace i {
-  animation-duration: 4.2s;
-  animation-play-state: paused;
-}
-
-.tt-beam-hover:hover .tt-trace,
-.tt-beam-hover:focus-visible .tt-trace,
-.tt-beam-hover:focus-within .tt-trace {
-  opacity: 1;
-}
-
-.tt-beam-hover:hover .tt-trace i,
-.tt-beam-hover:focus-visible .tt-trace i,
-.tt-beam-hover:focus-within .tt-trace i {
-  animation-play-state: running;
-}
 
 .tt-glow {
   position: relative;
@@ -3672,18 +3596,6 @@ main.page.tt-main {
   transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.35s ease, border-color 0.35s ease;
 }
 
-.tt-spot {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: 0;
-  background:
-    radial-gradient(280px circle at var(--mx, 50%) var(--my, 0%), var(--tt-spot), transparent 70%),
-    radial-gradient(120% 90% at 100% 0%, var(--tt-spot), transparent 55%);
-  transition: opacity 0.4s ease;
-}
 
 .tt-glow:hover,
 .tt-glow:focus-within {
@@ -3691,28 +3603,7 @@ main.page.tt-main {
   box-shadow: 0 24px 48px -24px var(--tt-lift), 0 0 0 1px var(--tt-trace-0);
 }
 
-.tt-glow:hover .tt-spot,
-.tt-glow:focus-within .tt-spot {
-  opacity: 1;
-}
 
-.tt-dark .tt-beam,
-.tt-dark .tt-glow {
-  --tt-trace: rgba(70, 201, 138, 0.9);
-  --tt-trace-0: rgba(70, 201, 138, 0);
-  --tt-trace-head: #d9fbe8;
-  --tt-spot: rgba(70, 201, 138, 0.14);
-}
-
-.tt-dark .tt-fx-gold {
-  --tt-trace: rgba(250, 196, 80, 0.95);
-  --tt-trace-0: rgba(250, 196, 80, 0);
-  --tt-trace-head: #fff6d6;
-}
-
-.tt-dark .tt-glow.tt-fx-gold {
-  --tt-spot: rgba(250, 196, 80, 0.12);
-}
 
 /* The model card lets its glow reach past the border; the figure keeps its own corners. */
 .tt-model-card {
