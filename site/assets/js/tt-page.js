@@ -256,6 +256,56 @@
     layout();
   });
 
+  // Card light: a moving line that glows where it is (.tt-beam) and a glow that follows
+  // the cursor (.tt-glow). Gold is the photon gold from the story, used on hardware;
+  // green is used on software and data. 'hover' shows the line only on hover.
+  var FX = [
+    ['.tt-model-card', 'gold', 'hover glow'],
+    ['.tt-bento .tt-photo', 'gold', 'hover'],
+    ['.tt-metric', 'gold', 'hover glow'],
+    ['.tt-cta, .tt-panel-diagram', 'gold', 'line'],
+    ['.tt-format, .tt-export-grid figure, .tt-file', 'green', 'hover glow'],
+    ['.tt-mcp-caps li', 'green', 'hover glow'],
+    ['.tt-app', 'green', 'hover glow']
+  ];
+  FX.forEach(function (fx) {
+    document.querySelectorAll(fx[0]).forEach(function (el) {
+      if (fx[1] === 'gold') el.classList.add('tt-fx-gold');
+      if (/hover|line/.test(fx[2])) el.classList.add('tt-beam');
+      if (/hover/.test(fx[2])) el.classList.add('tt-beam-hover');
+      if (/glow/.test(fx[2])) el.classList.add('tt-glow');
+    });
+  });
+  document.querySelectorAll('.tt-beam').forEach(function (el) {
+    var t = document.createElement('span');
+    t.className = 'tt-trace';
+    t.setAttribute('aria-hidden', 'true');
+    t.appendChild(document.createElement('i'));
+    el.appendChild(t);
+  });
+  document.querySelectorAll('.tt-glow').forEach(function (el) {
+    var s = document.createElement('span');
+    s.className = 'tt-spot';
+    s.setAttribute('aria-hidden', 'true');
+    el.insertBefore(s, el.firstChild);
+  });
+  var spotEl = null, spotX = 0, spotY = 0, spotQueued = false;
+  document.addEventListener('pointermove', function (e) {
+    spotEl = e.target.closest ? e.target.closest('.tt-glow') : null;
+    if (!spotEl) return;
+    spotX = e.clientX;
+    spotY = e.clientY;
+    if (spotQueued) return;
+    spotQueued = true;
+    requestAnimationFrame(function () {
+      spotQueued = false;
+      if (!spotEl) return;
+      var r = spotEl.getBoundingClientRect();
+      spotEl.style.setProperty('--mx', Math.round(spotX - r.left) + 'px');
+      spotEl.style.setProperty('--my', Math.round(spotY - r.top) + 'px');
+    });
+  }, { passive: true });
+
   // Typed prompt demo
   document.querySelectorAll('[data-typed]').forEach(function (box) {
     var text = box.getAttribute('data-typed');

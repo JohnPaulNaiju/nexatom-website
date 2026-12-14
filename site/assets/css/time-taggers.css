@@ -3573,3 +3573,738 @@ main.page.tt-main {
 @media (prefers-reduced-motion: reduce) {
   .tt-live-dot { animation: none; }
 }
+
+/* ---------- Card light: moving line with its own glow, and a cursor glow ----------
+   tt-page.js adds <span class="tt-trace"><i></i></span> to every .tt-beam and a
+   <span class="tt-spot"> to every .tt-glow. The line is a masked conic gradient on <i>;
+   the drop-shadow on the span lights only the stretch of border the line is on.
+   Gold is the photon gold from the story; green is the brand green. */
+
+.tt-beam,
+.tt-glow {
+  --tt-trace: rgba(45, 160, 105, 0.95);
+  --tt-trace-0: rgba(45, 160, 105, 0);
+  --tt-trace-head: #46c98a;
+  --tt-trace-glow: rgba(70, 201, 138, 0.8);
+  --tt-spot: rgba(70, 201, 138, 0.16);
+  --tt-lift: rgba(45, 125, 86, 0.2);
+}
+
+.tt-fx-gold {
+  --tt-trace: rgba(232, 164, 40, 0.95);
+  --tt-trace-0: rgba(232, 164, 40, 0);
+  --tt-trace-head: rgb(250, 196, 80);
+  --tt-trace-glow: rgba(245, 190, 70, 0.95);
+  --tt-spot: rgba(250, 196, 80, 0.18);
+  --tt-lift: rgba(184, 132, 40, 0.22);
+}
+
+.tt-beam::after,
+.tt-model-card.tt-beam::after {
+  content: none;
+}
+
+.tt-trace {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  pointer-events: none;
+  filter: drop-shadow(0 0 3px var(--tt-trace-glow)) drop-shadow(0 0 12px var(--tt-trace-glow));
+  transition: opacity 0.45s ease;
+}
+
+.tt-trace i {
+  position: absolute;
+  inset: 0;
+  padding: 2px;
+  border-radius: inherit;
+  background: conic-gradient(from var(--tt-angle),
+    transparent 0deg 220deg,
+    var(--tt-trace-0) 220deg,
+    var(--tt-trace) 326deg,
+    var(--tt-trace-head) 352deg,
+    transparent 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: tt-beam 6s linear infinite;
+}
+
+.tt-beam-hover .tt-trace {
+  opacity: 0;
+}
+
+.tt-beam-hover .tt-trace i {
+  animation-duration: 4.2s;
+  animation-play-state: paused;
+}
+
+.tt-beam-hover:hover .tt-trace,
+.tt-beam-hover:focus-visible .tt-trace,
+.tt-beam-hover:focus-within .tt-trace {
+  opacity: 1;
+}
+
+.tt-beam-hover:hover .tt-trace i,
+.tt-beam-hover:focus-visible .tt-trace i,
+.tt-beam-hover:focus-within .tt-trace i {
+  animation-play-state: running;
+}
+
+.tt-glow {
+  position: relative;
+  isolation: isolate;
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.tt-spot {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    radial-gradient(280px circle at var(--mx, 50%) var(--my, 0%), var(--tt-spot), transparent 70%),
+    radial-gradient(120% 90% at 100% 0%, var(--tt-spot), transparent 55%);
+  transition: opacity 0.4s ease;
+}
+
+.tt-glow:hover,
+.tt-glow:focus-within {
+  transform: translateY(-3px);
+  box-shadow: 0 24px 48px -24px var(--tt-lift), 0 0 0 1px var(--tt-trace-0);
+}
+
+.tt-glow:hover .tt-spot,
+.tt-glow:focus-within .tt-spot {
+  opacity: 1;
+}
+
+.tt-dark .tt-beam,
+.tt-dark .tt-glow {
+  --tt-trace: rgba(70, 201, 138, 0.9);
+  --tt-trace-0: rgba(70, 201, 138, 0);
+  --tt-trace-head: #d9fbe8;
+  --tt-spot: rgba(70, 201, 138, 0.14);
+}
+
+.tt-dark .tt-fx-gold {
+  --tt-trace: rgba(250, 196, 80, 0.95);
+  --tt-trace-0: rgba(250, 196, 80, 0);
+  --tt-trace-head: #fff6d6;
+}
+
+.tt-dark .tt-glow.tt-fx-gold {
+  --tt-spot: rgba(250, 196, 80, 0.12);
+}
+
+/* The model card lets its glow reach past the border; the figure keeps its own corners. */
+.tt-model-card {
+  overflow: visible;
+}
+
+.tt-model-card figure {
+  overflow: hidden;
+  border-top-left-radius: inherit;
+  border-top-right-radius: inherit;
+}
+
+.tt-model-card:hover,
+.tt-model-card:focus-visible {
+  border-color: rgba(214, 160, 60, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tt-trace i { animation: none; }
+  .tt-glow:hover,
+  .tt-glow:focus-within { transform: none; }
+}
+
+/* ---------- Hardware bento: photos fill their cells ----------
+   image-lightbox.js wraps each photo in .expandable-image-wrap, so the wrap fills the cell. */
+
+@media (min-width: 861px) and (min-height: 620px) {
+  .tt-bento .tt-photo .expandable-image-wrap {
+    position: absolute;
+    inset: 0;
+    display: block;
+  }
+
+  .tt-bento .tt-photo .expandable-image-wrap img,
+  .tt-bento .tt-photo > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .tt-bento .tt-photo img[src$=".png"] {
+    object-fit: contain;
+    padding: 18px;
+    background: radial-gradient(80% 70% at 50% 40%, #fff, var(--soft));
+  }
+}
+
+/* ---------- GUI windows (canvas charts drawn by tt-charts.js) ----------
+   Colours sampled from the Nexatom GUI: #2e2e2e panels, teal focus border,
+   teal-tinted title bar, blue "Live" / "Acquiring" state. */
+
+.tt-guiwin {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid #3c8b86;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #2e2e2e;
+  color: #e6e6e6;
+  font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  box-shadow:
+    0 34px 70px -34px rgba(8, 22, 26, 0.6),
+    0 0 0 4px rgba(60, 139, 134, 0.08),
+    0 0 44px -14px rgba(60, 139, 134, 0.45);
+}
+
+.tt-guiwin-bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 14px;
+  height: 40px;
+  padding: 0 14px;
+  border-bottom: 1px solid #3a3a3a;
+  background: linear-gradient(180deg, #2d4844, #263c39);
+  font-size: 13.5px;
+  white-space: nowrap;
+}
+
+.tt-guiwin-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #7fb6e6;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.tt-guiwin-bar strong {
+  overflow: hidden;
+  color: #f4f4f4;
+  font-weight: 600;
+  text-overflow: ellipsis;
+}
+
+.tt-guiwin-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  margin-left: auto;
+  color: #d9d9d9;
+}
+
+.tt-guiwin svg {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tt-guiwin svg .f {
+  fill: currentColor;
+  stroke: none;
+}
+
+.tt-guiwin-led {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #3fbf86;
+  box-shadow: 0 0 6px rgba(63, 191, 134, 0.9);
+}
+
+.tt-guiwin-sub {
+  flex: none;
+  padding: 8px 12px 0;
+}
+
+.tt-guiwin-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border: 1px solid #5c5c5c;
+  border-radius: 5px;
+  background: #343434;
+  color: #ececec;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.tt-guiwin-chip svg {
+  width: 13px;
+  height: 13px;
+}
+
+.tt-guiwin-plot,
+.tt-plotwin-plot {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 300px;
+}
+
+.tt-guiwin-plot canvas,
+.tt-plotwin-plot canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.tt-guiwin-foot {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 24px;
+  padding: 10px 16px;
+  border-top: 1px solid #454545;
+  background: #2a2a2a;
+  color: #b8b8b8;
+  font-size: 12px;
+}
+
+.tt-guiwin-foot b {
+  margin-left: 4px;
+  color: #f2f2f2;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.tt-guiwin-cur {
+  margin-right: auto;
+  color: #dedede;
+  font-weight: 600;
+}
+
+.tt-scrolltrack.is-scrolling .tt-gui .tt-tabpanel {
+  justify-content: stretch;
+  width: 100%;
+  height: 100%;
+}
+
+.tt-scrolltrack.is-scrolling .tt-guiwin {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.tt-scrolltrack.is-scrolling .tt-guiwin-plot,
+.tt-scrolltrack.is-scrolling .tt-plotwin-plot {
+  min-height: 0;
+}
+
+@media (max-width: 860px) {
+  .tt-guiwin-plot { min-height: 260px; }
+  .tt-guiwin-tools svg:nth-of-type(n+3) { display: none; }
+  .tt-guiwin-foot { gap: 4px 16px; font-size: 11.5px; }
+  .tt-guiwin-cur { flex-basis: 100%; }
+}
+
+/* ---------- Result windows (MATLAB results drawn by tt-charts.js) ---------- */
+
+.tt-plotwin {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+  border: 1px solid rgba(22, 32, 38, 0.12);
+  border-radius: 16px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow:
+    0 30px 60px -36px rgba(15, 30, 40, 0.5),
+    0 0 0 4px rgba(70, 201, 138, 0.05);
+}
+
+.tt-plotwin-bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 12px;
+  height: 38px;
+  padding: 0 14px;
+  background:
+    radial-gradient(60% 140% at 100% 0%, rgba(70, 201, 138, 0.16), transparent 60%),
+    linear-gradient(180deg, #1d2833, #16202a);
+  color: #c9d6de;
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+
+.tt-plotwin-bar .tt-dots {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.tt-plotwin-bar .tt-dots i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 95, 87, 0.85);
+}
+
+.tt-plotwin-bar .tt-dots i:nth-child(2) { background: rgba(254, 188, 46, 0.85); }
+.tt-plotwin-bar .tt-dots i:nth-child(3) { background: rgba(40, 200, 64, 0.85); }
+
+.tt-plotwin-app {
+  overflow: hidden;
+  color: #e8f0f3;
+  font-weight: 600;
+  text-overflow: ellipsis;
+}
+
+.tt-plotwin-bar em {
+  margin-left: auto;
+  padding: 3px 10px;
+  border: 1px solid rgba(143, 211, 200, 0.3);
+  border-radius: 999px;
+  background: rgba(143, 211, 200, 0.08);
+  color: #8fd3c8;
+  font-size: 11.5px;
+  font-style: normal;
+  font-weight: 600;
+}
+
+.tt-plotwin-title {
+  flex: none;
+  padding: 14px 20px 2px;
+  color: #18232b;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.tt-plotwin-plot {
+  background: linear-gradient(180deg, #fff 0%, #f8fbfa 100%);
+}
+
+.tt-plotwin-foot {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-top: 1px solid rgba(22, 32, 38, 0.08);
+  background: linear-gradient(90deg, rgba(70, 201, 138, 0.07), rgba(47, 169, 189, 0.04));
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.tt-plotwin-foot > span:last-child {
+  margin-left: auto;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.tt-plotwin-foot .tt-live-dot {
+  background: var(--green);
+  box-shadow: 0 0 0 3px rgba(45, 125, 86, 0.18);
+}
+
+.tt-exp .tt-experiment .tt-plotwin {
+  margin: 18px;
+}
+
+.tt-scrolltrack.is-scrolling .tt-exp .tt-experiment .tt-plotwin {
+  display: flex;
+  align-items: stretch;
+  justify-content: flex-start;
+  margin: 16px 0 14px;
+  padding: 0;
+  border: 1px solid rgba(22, 32, 38, 0.12);
+  background: #fff;
+}
+
+@media (max-width: 860px) {
+  .tt-plotwin-plot { min-height: 250px; }
+  .tt-plotwin-foot > span:last-child { display: none; }
+}
+
+/* ---------- MCP, screen one: prompt and the plotted result ---------- */
+
+.tt-mcp-section .tt-mcp {
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: 32px;
+}
+
+.tt-mcp-section .tt-prompt {
+  display: flex;
+  flex-direction: column;
+  padding: 30px 32px;
+}
+
+.tt-mcp-section .tt-prompt-text {
+  margin: 14px 0 22px;
+  font-size: clamp(21px, 1.8vw, 26px);
+  line-height: 1.35;
+}
+
+.tt-mcp-section .tt-steps {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  margin-top: auto;
+  padding-top: 22px;
+}
+
+.tt-mcp-section .tt-steps li {
+  padding: 0 0 0 34px;
+  font-size: 16px;
+}
+
+.tt-mcp-section .tt-steps li::before {
+  top: 2px;
+  width: 20px;
+  height: 20px;
+  font-size: 11px;
+}
+
+.tt-mcp-section .tt-steps li small {
+  margin-top: 3px;
+  font-size: 13.5px;
+}
+
+.tt-mcp-result {
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.7), 0 0 50px -20px rgba(70, 201, 138, 0.35);
+}
+
+.tt-mcp-result .tt-plotwin-plot {
+  min-height: 260px;
+}
+
+.tt-mcp-result-foot {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  padding: 14px 20px;
+}
+
+.tt-mcp-result-foot > span,
+.tt-mcp-result-foot > span:last-child {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  color: var(--ink);
+}
+
+.tt-mcp-result-foot small {
+  color: var(--muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.tt-mcp-result-foot strong {
+  font-size: 17px;
+}
+
+.tt-js .tt-prompt:not(.is-done) ~ .tt-mcp-result .tt-mcp-result-foot strong {
+  opacity: 0.25;
+}
+
+.tt-mcp-result-foot strong {
+  transition: opacity 0.6s ease;
+}
+
+/* ---------- MCP, screen two: how it works, capabilities, prompts ---------- */
+
+.tt-mcp-more {
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.tt-mcp-more-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 56px;
+  align-items: stretch;
+}
+
+.tt-mcp-chain {
+  position: relative;
+  display: grid;
+  align-content: space-between;
+  margin: 0;
+  padding: 4px 0;
+  list-style: none;
+  counter-reset: chain;
+}
+
+.tt-mcp-chain::before {
+  content: "";
+  position: absolute;
+  left: 19px;
+  top: 24px;
+  bottom: 24px;
+  width: 1px;
+  background: linear-gradient(180deg, rgba(70, 201, 138, 0.55), rgba(250, 196, 80, 0.45) 75%, rgba(70, 201, 138, 0.3));
+}
+
+.tt-mcp-chain::after {
+  content: "";
+  position: absolute;
+  left: 17px;
+  top: 24px;
+  width: 5px;
+  height: 34px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, transparent, #d9fbe8, transparent);
+  box-shadow: 0 0 12px rgba(70, 201, 138, 0.9);
+  animation: tt-chain 3.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+@keyframes tt-chain {
+  from { top: 24px; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  to { top: calc(100% - 58px); opacity: 0; }
+}
+
+.tt-mcp-chain li {
+  position: relative;
+  min-height: 40px;
+  padding: 0 0 14px 60px;
+  counter-increment: chain;
+}
+
+.tt-mcp-chain li::before {
+  content: counter(chain, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 39px;
+  height: 39px;
+  border: 1px solid rgba(70, 201, 138, 0.38);
+  border-radius: 12px;
+  background: #12201d;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.03), 0 0 18px -6px rgba(70, 201, 138, 0.6);
+  color: var(--tt-green-hi);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.tt-mcp-chain li:nth-child(4)::before {
+  border-color: rgba(250, 196, 80, 0.5);
+  background: #221c10;
+  box-shadow: 0 0 20px -6px rgba(250, 196, 80, 0.7);
+  color: #f6d38a;
+}
+
+.tt-mcp-chain b {
+  display: block;
+  color: #fff;
+  font-size: 17px;
+  line-height: 1.3;
+}
+
+.tt-mcp-chain span {
+  display: block;
+  margin-top: 3px;
+  color: var(--tt-panel-muted);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.tt-mcp-more .tt-mcp-caps {
+  gap: 14px;
+}
+
+.tt-mcp-more .tt-mcp-caps li {
+  padding: 18px 18px;
+  align-content: center;
+}
+
+.tt-mcp-asks {
+  display: grid;
+  grid-template-columns: auto repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  align-items: stretch;
+  margin-top: clamp(26px, 4.5vh, 48px);
+}
+
+.tt-mcp-asks-label {
+  align-self: center;
+  padding-right: 6px;
+  color: var(--tt-panel-muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.tt-mcp-asks p {
+  margin: 0;
+  padding: 14px 18px;
+  border: 1px dashed rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+  color: #dfe9ec;
+  font-size: 14.5px;
+  line-height: 1.45;
+}
+
+@media (max-width: 1080px) {
+  .tt-mcp-asks { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 860px) {
+  .tt-mcp-section .tt-mcp,
+  .tt-mcp-more-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .tt-mcp-result-foot { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tt-mcp-section .tt-prompt { padding: 24px 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tt-mcp-chain::after { animation: none; opacity: 0; }
+}
+
+@media (min-width: 861px) and (min-height: 620px) {
+  .tt-section.tt-mcp-section {
+    padding-top: clamp(32px, 5vh, 52px);
+    padding-bottom: clamp(32px, 5vh, 52px);
+  }
+
+  .tt-mcp-section .tt-mcp-head {
+    margin-bottom: clamp(20px, 3.2vh, 32px);
+  }
+}
+
+@media (min-width: 861px) and (min-height: 620px) {
+  /* Two GUI screenshots side by side: shown whole on the GUI's own dark background. */
+  .tt-bento .tt-photo img[src*="software-detail"] {
+    object-fit: contain;
+    padding: 12px;
+    background: #121619;
+  }
+
+  .tt-bento .tt-photo img[src*="family-lineup"] {
+    object-position: center 62%;
+  }
+}
