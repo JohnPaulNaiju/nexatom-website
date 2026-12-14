@@ -3410,8 +3410,22 @@ main.page.tt-main {
   height: 8px;
   border-radius: 50%;
   background: var(--tt-green-hi);
+  position: relative;
   box-shadow: 0 0 0 3px rgba(70, 201, 138, 0.22);
-  animation: tt-pulse 1.8s ease-in-out infinite;
+}
+
+.tt-live-dot::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid rgba(70, 201, 138, 0.55);
+  animation: tt-ring 1.8s ease-out infinite;
+}
+
+@keyframes tt-ring {
+  from { transform: scale(0.5); opacity: 1; }
+  to { transform: scale(1.5); opacity: 0; }
 }
 
 @keyframes tt-pulse {
@@ -3571,7 +3585,7 @@ main.page.tt-main {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tt-live-dot { animation: none; }
+  .tt-live-dot::after { animation: none; opacity: 0; }
 }
 
 /* ---------- Card light: moving line with its own glow, and a cursor glow ----------
@@ -3582,18 +3596,18 @@ main.page.tt-main {
 
 .tt-beam,
 .tt-glow {
-  --tt-trace: rgba(45, 160, 105, 0.95);
-  --tt-trace-0: rgba(45, 160, 105, 0);
-  --tt-trace-head: #46c98a;
-  --tt-trace-glow: rgba(70, 201, 138, 0.8);
+  --tt-trace: rgba(64, 205, 136, 0.95);
+  --tt-trace-0: rgba(64, 205, 136, 0);
+  --tt-trace-head: #8ff0bd;
+  --tt-trace-glow: rgba(70, 201, 138, 0.85);
   --tt-spot: rgba(70, 201, 138, 0.16);
   --tt-lift: rgba(45, 125, 86, 0.2);
 }
 
 .tt-fx-gold {
-  --tt-trace: rgba(232, 164, 40, 0.95);
-  --tt-trace-0: rgba(232, 164, 40, 0);
-  --tt-trace-head: rgb(250, 196, 80);
+  --tt-trace: rgba(250, 192, 66, 0.95);
+  --tt-trace-0: rgba(250, 192, 66, 0);
+  --tt-trace-head: #ffdd73;
   --tt-trace-glow: rgba(245, 190, 70, 0.95);
   --tt-spot: rgba(250, 196, 80, 0.18);
   --tt-lift: rgba(184, 132, 40, 0.22);
@@ -3610,7 +3624,7 @@ main.page.tt-main {
   z-index: 3;
   border-radius: inherit;
   pointer-events: none;
-  filter: drop-shadow(0 0 3px var(--tt-trace-glow)) drop-shadow(0 0 12px var(--tt-trace-glow));
+  filter: drop-shadow(0 0 1.5px var(--tt-trace-glow)) drop-shadow(0 0 6px var(--tt-trace-glow)) drop-shadow(0 0 14px var(--tt-trace-glow));
   transition: opacity 0.45s ease;
 }
 
@@ -4167,19 +4181,17 @@ main.page.tt-main {
   position: absolute;
   left: 17px;
   top: 24px;
+  bottom: 24px;
   width: 5px;
-  height: 34px;
-  border-radius: 3px;
-  background: linear-gradient(180deg, transparent, #d9fbe8, transparent);
-  box-shadow: 0 0 12px rgba(70, 201, 138, 0.9);
+  background: linear-gradient(180deg, transparent, #d9fbe8, transparent) no-repeat;
+  background-size: 100% 34px;
+  background-position: 0 -34px;
+  filter: drop-shadow(0 0 5px rgba(70, 201, 138, 0.95));
   animation: tt-chain 3.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
 }
 
 @keyframes tt-chain {
-  from { top: 24px; opacity: 0; }
-  10% { opacity: 1; }
-  90% { opacity: 1; }
-  to { top: calc(100% - 58px); opacity: 0; }
+  to { background-position: 0 calc(100% + 34px); }
 }
 
 .tt-mcp-chain li {
@@ -4307,4 +4319,159 @@ main.page.tt-main {
   .tt-bento .tt-photo img[src*="family-lineup"] {
     object-position: center 62%;
   }
+}
+
+/* ---------- Performance ----------
+   Section pulses ride on transforms (tt-page.js adds <span class="tt-pulses">), so they
+   run on the compositor instead of repainting whole sections; the section lines stay static.
+   Off-screen card lines pause (.is-offscreen). Reveals blur only headings. */
+
+.tt-section:not(.tt-dark)::after {
+  animation: none;
+  background: linear-gradient(90deg, transparent, rgba(22, 32, 38, 0.08) 20%, rgba(22, 32, 38, 0.08) 80%, transparent);
+}
+
+.tt-section.tt-dark::after {
+  animation: none;
+  background:
+    linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.06) 12%, rgba(255, 255, 255, 0.06) 88%, transparent) no-repeat,
+    linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05) 12%, rgba(255, 255, 255, 0.05) 88%, transparent) no-repeat,
+    linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05) 12%, rgba(255, 255, 255, 0.05) 88%, transparent) no-repeat;
+  background-size: 100% 1px, 100% 1px, 100% 1px;
+  background-position: 0 14%, 0 82%, 0 93%;
+}
+
+.tt-pulses {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.tt-pulses i {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 260px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(45, 125, 86, 0.6), transparent);
+  transform: translateX(-260px);
+  animation: tt-run 9s linear infinite;
+  will-change: transform;
+}
+
+.tt-dark .tt-pulses i:nth-child(1) {
+  top: 14%;
+  width: 180px;
+  background: linear-gradient(90deg, transparent, rgba(70, 201, 138, 0.95), transparent);
+  animation-duration: 11s;
+}
+
+.tt-dark .tt-pulses i:nth-child(2) {
+  top: 82%;
+  background: linear-gradient(90deg, transparent, rgba(70, 201, 138, 0.7), transparent);
+  animation-duration: 13s;
+  animation-delay: -5s;
+}
+
+.tt-dark .tt-pulses i:nth-child(3) {
+  top: 93%;
+  width: 140px;
+  background: linear-gradient(90deg, transparent, rgba(127, 208, 216, 0.7), transparent);
+  animation-duration: 12s;
+  animation-delay: -8s;
+}
+
+@keyframes tt-run {
+  to { transform: translateX(calc(100vw + 260px)); }
+}
+
+.tt-pulses.is-offscreen i,
+.tt-beam.is-offscreen .tt-trace i {
+  animation-play-state: paused;
+}
+
+.tt-js .tt-reveal {
+  filter: none;
+  transition: opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.tt-js .tt-section-head.tt-reveal:not(.is-visible),
+.tt-js .tt-mcp-head.tt-reveal:not(.is-visible) {
+  filter: blur(4px);
+}
+
+.tt-js .tt-section-head.tt-reveal,
+.tt-js .tt-mcp-head.tt-reveal {
+  transition: opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.8s ease;
+}
+
+.tt-js .tt-reveal:not(.is-visible) {
+  will-change: opacity, transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tt-pulses { display: none; }
+}
+
+/* ---------- GUI window: a little shorter than the stage ---------- */
+
+.tt-scrolltrack.is-scrolling .tt-gui .tt-tabpanel {
+  justify-content: center;
+}
+
+.tt-scrolltrack.is-scrolling .tt-guiwin {
+  flex: 0 1 auto;
+  height: min(100%, max(420px, 60vh));
+}
+
+/* ---------- MCP result: dark window ---------- */
+
+.tt-mcp-result.tt-plotwin {
+  border-color: rgba(255, 255, 255, 0.1);
+  background: #0e1519;
+}
+
+.tt-mcp-result .tt-plotwin-title {
+  color: #eaf2f4;
+}
+
+.tt-mcp-result .tt-plotwin-plot {
+  background:
+    radial-gradient(70% 80% at 50% 100%, rgba(70, 201, 138, 0.1), transparent 70%),
+    linear-gradient(180deg, #111b20, #0c1316);
+}
+
+.tt-mcp-result .tt-mcp-result-foot {
+  border-top-color: rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.tt-mcp-result .tt-mcp-result-foot small {
+  color: var(--tt-panel-muted);
+}
+
+.tt-mcp-result .tt-mcp-result-foot > span,
+.tt-mcp-result .tt-mcp-result-foot strong {
+  color: #f1f6f7;
+}
+
+.tt-mcp-result .tt-mcp-result-foot > span:first-child strong {
+  color: var(--tt-green-hi);
+}
+
+/* ---------- Measured timing: result window in the split ---------- */
+
+.tt-split .tt-plotwin .tt-plotwin-plot {
+  min-height: 320px;
+}
+
+.tt-plotwin-foot a {
+  color: var(--cyan);
+  font-weight: 600;
+}
+
+.tt-plotwin-foot > span:last-child:has(a) {
+  display: inline;
+  margin-left: auto;
 }

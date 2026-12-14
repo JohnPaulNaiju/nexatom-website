@@ -289,6 +289,26 @@
     s.setAttribute('aria-hidden', 'true');
     el.insertBefore(s, el.firstChild);
   });
+  // Light pulses along each section's lines (transform-only, see time-taggers.css).
+  document.querySelectorAll('.tt-section').forEach(function (sec) {
+    var p = document.createElement('span');
+    p.className = 'tt-pulses';
+    p.setAttribute('aria-hidden', 'true');
+    p.innerHTML = sec.classList.contains('tt-dark') ? '<i></i><i></i><i></i>' : '<i></i>';
+    sec.appendChild(p);
+  });
+
+  // Endless animations pause while their element is off screen.
+  if ('IntersectionObserver' in window) {
+    var idle = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { e.target.classList.toggle('is-offscreen', !e.isIntersecting); });
+    }, { rootMargin: '80px' });
+    document.querySelectorAll('.tt-beam, .tt-pulses').forEach(function (el) {
+      el.classList.add('is-offscreen');
+      idle.observe(el);
+    });
+  }
+
   var spotEl = null, spotX = 0, spotY = 0, spotQueued = false;
   document.addEventListener('pointermove', function (e) {
     spotEl = e.target.closest ? e.target.closest('.tt-glow') : null;

@@ -723,6 +723,155 @@
     };
   };
 
+  // Measured two-channel timing histogram (UTT810): 49 ps FWHM coincidence peak at
+  // 1388 ps, drawn as in the measurement plot with a zoomed view of the peak.
+  DEFS.accuracy = function () {
+    var r = seeded(17), MU = 1388, SIG = 20.81, bins = [];
+    function fit(x) { return Math.exp(-(x - MU) * (x - MU) / (2 * SIG * SIG)); }
+    for (var x = 1330; x < 1455; x += 2) bins.push([x, fit(x + 1) * (1 + normal(r) * 0.012), normal(r)]);
+    var BAR = 'rgba(112,112,236,0.8)', FIT = '#d62728';
+    function bars(g, sx, sy, frac, x0, x1) {
+      var bw = sx(2) - sx(0);
+      g.fillStyle = BAR;
+      bins.forEach(function (b) {
+        if (b[0] + 2 < x0 || b[0] > x1) return;
+        var v = b[1] * frac * (1 + b[2] * 0.2 * Math.pow(1 - frac, 2));
+        var y = sy(v);
+        g.fillRect(sx(b[0]) + (bw > 4 ? 0.5 : 0), y, Math.max(1, bw - (bw > 4 ? 1 : 0)), sy(0) - y);
+      });
+    }
+    function curve(g, sx, sy, frac, x0, x1) {
+      g.strokeStyle = FIT;
+      g.lineWidth = 2;
+      g.beginPath();
+      for (var p = x0; p <= x1; p += 0.5) {
+        var y = sy(fit(p) * frac);
+        if (p === x0) g.moveTo(sx(p), y); else g.lineTo(sx(p), y);
+      }
+      g.stroke();
+    }
+    return function (g, w, h, t) {
+      var frac = 1 - Math.exp(-t / 0.7);
+      var box = labBox(w, h);
+      var sx = lin(1330, 1455, box.l, box.r), sy = lin(0, 1.06, box.b, box.t);
+      axes(g, box, LIGHT, {
+        sx: sx, sy: sy,
+        xt: [[1350, '1350'], [1400, '1400'], [1450, '1450']],
+        yt: [[0, '0.0'], [0.5, '0.5'], [1, '1.0']],
+        xTitle: 'Time delay (ps)', yTitle: 'Counts (×10⁶)', yTitleX: 14
+      });
+      bars(g, sx, sy, frac, 1330, 1455);
+      var fa = ease((t - 0.9) / 0.9);
+      if (fa > 0) {
+        g.save();
+        g.beginPath(); g.rect(box.l, box.t, (box.r - box.l) * fa, box.b - box.t); g.clip();
+        curve(g, sx, sy, frac, 1332, 1454);
+        g.restore();
+      }
+      // Zoom on the peak
+      var za = ease((t - 1.7) / 0.7);
+      if (za <= 0) return;
+      g.globalAlpha = za;
+      var ex = sx(MU), ey = sy(0.82), rx = sx(MU + 15) - ex, ry = (sy(0.6) - sy(1.04)) / 2;
+      g.strokeStyle = 'rgba(112,112,236,0.75)';
+      g.lineWidth = 1.2;
+      g.beginPath(); g.ellipse(ex, ey, rx, ry, 0, 0, Math.PI * 2); g.stroke();
+      var ib = { l: box.l + (box.r - box.l) * 0.64, t: box.t + 10, r: box.r - 10, b: box.t + (box.b - box.t) * 0.46 };
+      g.beginPath(); g.moveTo(ex + rx, ey); g.lineTo(ib.l, (ib.t + ib.b) / 2); g.stroke();
+      g.fillStyle = '#fff';
+      g.fillRect(ib.l, ib.t, ib.r - ib.l, ib.b - ib.t);
+      g.save();
+      g.beginPath(); g.rect(ib.l, ib.t, ib.r - ib.l, ib.b - ib.t); g.clip();
+      var zx = lin(MU - 14, MU + 14, ib.l, ib.r), zy = lin(0.6, 1.02, ib.b, ib.t);
+      bars(g, zx, zy, frac * (0.6 + 0.4 * za), MU - 16, MU + 16);
+      curve(g, zx, zy, frac, MU - 14, MU + 14);
+      g.restore();
+      g.strokeStyle = '#2b3338';
+      g.lineWidth = 1;
+      g.strokeRect(Math.round(ib.l) + 0.5, Math.round(ib.t) + 0.5, Math.round(ib.r - ib.l), Math.round(ib.b - ib.t));
+      g.globalAlpha = 1;
+    };
+  };
+
+  // The MCP result: g2 between inputs 1 and 2 in the dark theme. It waits for the typed
+  // prompt to finish, plots in, then keeps refining as the acquisition continues.
+  DEFS.g2live = function (c) {
+    var r = seeded(5), xs = [], noise = [];
+    for (var x = -12; x <= 12.001; x += 0.25) {
+      xs.push(x);
+      var row = [];
+      for (var k = 0; k < 48; k++) row.push(normal(r));
+      noise.push(row);
+    }
+    function model(x) { return Math.abs(x) < 0.01 ? 0.14 : 1 - 0.86 * Math.exp(-Math.abs(x) / 1.55); }
+    var prompt = c.cv.closest('.tt-mcp');
+    prompt = prompt && prompt.querySelector('[data-typed]');
+    var start = -1;
+    var GREEN = '#46c98a', GOLD = '#fac450';
+    return function (g, w, h, t) {
+      var box = { l: 62, t: 16, r: w - 20, b: h - 50 };
+      var sx = lin(-13, 13, box.l, box.r), sy = lin(0, 1.3, box.b, box.t);
+      axes(g, box, DARK, {
+        sx: sx, sy: sy, gridX: false,
+        xt: [-12, -6, 0, 6, 12].map(function (v) { return [v, v < 0 ? '−' + (-v) : String(v)]; }),
+        yt: [[0, '0'], [0.5, '0.5'], [1, '1']],
+        xTitle: 'Detection-time difference (ns)', yTitle: 'g⁽²⁾(τ)', yTitleX: 12
+      });
+      g.strokeStyle = 'rgba(255,255,255,0.28)'; g.setLineDash([6, 4]); g.lineWidth = 1;
+      g.beginPath(); g.moveTo(box.l, Math.round(sy(1)) + 0.5); g.lineTo(box.r, Math.round(sy(1)) + 0.5); g.stroke();
+      g.setLineDash([]);
+      var waiting = prompt && !prompt.classList.contains('is-done');
+      if (waiting) {
+        start = -1;
+        g.fillStyle = 'rgba(214,228,232,0.55)';
+        g.font = '13px ' + FONT;
+        g.textAlign = 'center';
+        g.textBaseline = 'middle';
+        var dots = '...'.slice(0, 1 + Math.floor(t * 2.5) % 3);
+        g.fillText('Waiting for the agent' + dots, (box.l + box.r) / 2, (box.t + box.b) / 2);
+        return;
+      }
+      if (start < 0) start = t;
+      var tt = still ? 30 : t - start;
+      var amp = 0.05 / (1 + 0.45 * tt) + 0.01;
+      var slot = Math.floor(tt / 0.3), mix = tt / 0.3 - slot;
+      var pts = xs.map(function (x, i) {
+        var row = noise[i], n = row[slot % 48] * (1 - mix) + row[(slot + 1) % 48] * mix;
+        var v = Math.abs(x) < 0.01 ? 0.14 : model(x) + n * amp;
+        return [sx(x), sy(v)];
+      });
+      var n = pts.length * ease(tt / 1.6);
+      g.save();
+      g.shadowColor = 'rgba(70,201,138,0.8)';
+      g.shadowBlur = 8;
+      g.strokeStyle = GREEN;
+      g.lineWidth = 1.6;
+      g.lineJoin = 'round';
+      path(g, pts, n);
+      g.restore();
+      var k = Math.floor(n);
+      for (var i = 0; i < k && i < pts.length; i++) {
+        if (i === 48) continue;
+        dot(g, pts[i][0], pts[i][1], 1.9, '#a6f0c8');
+      }
+      if (k > 0 && k < pts.length) dot(g, pts[k - 1][0], pts[k - 1][1], 7, 'rgba(70,201,138,0.25)');
+      var ca = ease((tt - 0.9) / 0.5);
+      if (ca > 0 && k > 48) {
+        var p0 = pts[48];
+        g.globalAlpha = ca;
+        dot(g, p0[0], p0[1], 9 + 3 * Math.sin(tt * 3), 'rgba(250,196,80,0.18)');
+        g.strokeStyle = GOLD; g.lineWidth = 1.6;
+        dot(g, p0[0], p0[1], 4.5);
+        g.font = '600 12.5px ' + FONT;
+        g.fillStyle = '#ffe3a1';
+        g.textAlign = 'left';
+        g.textBaseline = 'middle';
+        g.fillText('g²(0) = 0.14', p0[0] + 12, p0[1] - 2);
+        g.globalAlpha = 1;
+      }
+    };
+  };
+
   // ---------- runner ----------
 
   var charts = [];
@@ -742,21 +891,33 @@
   });
   if (!charts.length) return;
 
+  // Experiment plots stop redrawing once plotted; GUI views and the MCP result stay live.
+  var SETTLE = { antibunching: 3.6, tof: 3.6, lifetime: 3.6, bell: 3.6, qkd: 3.6, hom: 3.6, accuracy: 3.6 };
+  charts.forEach(function (c) {
+    c.settle = SETTLE[c.cv.getAttribute('data-chart')] || 0;
+    c.inView = !('IntersectionObserver' in window);
+  });
+  if ('IntersectionObserver' in window) {
+    var seen = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        charts.forEach(function (c) { if (c.cv === e.target) c.inView = e.isIntersecting; });
+      });
+      wake();
+    });
+    charts.forEach(function (c) { seen.observe(c.cv); });
+  }
+
   var raf = 0;
   function visible(c) {
-    if (c.cv.closest('[hidden], .is-off')) return false;
-    var r = c.cv.getBoundingClientRect();
-    return r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < window.innerHeight;
+    return c.inView && c.cv.clientWidth > 0 && !c.cv.closest('[hidden], .is-off');
   }
 
   function frame(now) {
     raf = 0;
-    var any = false;
+    var busy = false;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
     charts.forEach(function (c) {
-      var on = visible(c);
-      if (!on) { c.on = false; return; }
-      any = true;
-      var dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+      if (!visible(c)) { c.on = false; return; }
       var w = c.cv.clientWidth, h = c.cv.clientHeight;
       var resized = false;
       if (Math.round(w * dpr) !== c.cv.width || Math.round(h * dpr) !== c.cv.height) {
@@ -764,14 +925,16 @@
         c.cv.height = Math.round(h * dpr);
         resized = true;
       }
-      if (!c.on) { c.on = true; c.t0 = now; resized = true; }
-      if (still && !resized) return;
+      if (!c.on) { c.on = true; c.t0 = now; c.final = false; resized = true; }
       var t = still ? 30 : (now - c.t0) / 1000;
+      if ((still || c.final) && !resized) return;
+      if (c.settle && t > c.settle) c.final = true;
+      if (!still && !c.final) busy = true;
       c.g.setTransform(dpr, 0, 0, dpr, 0, 0);
       c.g.clearRect(0, 0, w, h);
       c.draw(c.g, w, h, t);
     });
-    if (any && !still) { asked = Date.now(); raf = requestAnimationFrame(frame); }
+    if (busy) { asked = Date.now(); raf = requestAnimationFrame(frame); }
   }
 
   var asked = 0;

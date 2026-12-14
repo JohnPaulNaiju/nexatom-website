@@ -169,15 +169,11 @@ def main() -> None:
             "../../assets/images/laser-systems/new-controller-sas.png",
             "../../assets/images/laser-systems/ecdl-mount.png",
         },
-        "products/time-taggers/index.html": {
-            "../../assets/images/time-taggers/tt-accuracy-histogram.jpg",
-        },
         "products/time-taggers/utt810/index.html": {
             "../../../assets/images/time-taggers/utt810-product.jpg",
             "../../../assets/images/time-taggers/utt810-software-detail.jpg",
             "../../../assets/images/time-taggers/utt810-box.png",
             "../../../assets/images/time-taggers/utt810-packaging-detail.jpg",
-            "../../../assets/images/time-taggers/tt-accuracy-histogram.jpg",
             "../../../assets/images/time-taggers/utt810-working-setup.jpg",
         },
         "products/time-taggers/utt-16in-8out/index.html": {

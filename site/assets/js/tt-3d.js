@@ -195,8 +195,16 @@ export function mountViewer(el) {
     camera.updateProjectionMatrix();
   }
 
+  // One render loop at most: a quick hide-and-show must not start a second one.
+  let looping = false;
+  function start() {
+    if (looping || !visible || !ready) return;
+    looping = true;
+    requestAnimationFrame(frame);
+  }
+
   function frame(now) {
-    if (!visible) return;
+    if (!visible) { looping = false; return; }
     const sway = still ? 0 : Math.sin((now - t0) / 2400) * 0.35;
     pivot.rotation.y = Math.PI / 2 - 0.45 + sway + userYaw;
     renderer.render(scene, camera);
@@ -212,13 +220,13 @@ export function mountViewer(el) {
     resize();
     ready = true;
     el.classList.add('is-live');
-    if (visible) requestAnimationFrame(frame);
+    start();
   }).catch(() => canvas.remove());
 
   new IntersectionObserver((entries) => {
     const was = visible;
     visible = entries[0].isIntersecting;
-    if (visible && !was && ready) requestAnimationFrame(frame);
+    if (visible && !was) start();
   }, { rootMargin: '120px' }).observe(el);
 
   window.addEventListener('resize', () => { if (ready) resize(); });

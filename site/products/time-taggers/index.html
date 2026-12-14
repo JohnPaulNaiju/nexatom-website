@@ -233,7 +233,7 @@
           <figure class="tt-plotwin tt-mcp-result tt-reveal">
             <div class="tt-plotwin-bar"><span class="tt-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="tt-plotwin-app">MATLAB &middot; correlation_ch1_ch2</span><em>Simulated data</em></div>
             <div class="tt-plotwin-title">g&sup2;(&tau;) between inputs 1 and 2</div>
-            <div class="tt-plotwin-plot"><canvas data-chart="antibunching" role="img" aria-label="Plotted result: second-order correlation with a dip to 0.14 at zero delay"></canvas></div>
+            <div class="tt-plotwin-plot"><canvas data-chart="g2live" role="img" aria-label="Plotted result: second-order correlation with a dip to 0.14 at zero delay"></canvas></div>
             <figcaption class="tt-plotwin-foot tt-mcp-result-foot">
               <span><small>Result</small><strong>g&sup2;(0) = 0.14</strong></span>
               <span><small>Inputs</small><strong>1 &times; 2</strong></span>
@@ -424,15 +424,15 @@
         </div>
         <div class="tt-export-grid">
           <figure class="tt-reveal">
-            <img src="../../assets/images/time-taggers/export-ferrite.jpg" alt="Exported time tags in a table: row, event time in picoseconds and input number" loading="lazy">
+            <img src="../../assets/images/time-taggers/export-ferrite.jpg" alt="Exported time tags in a table: row, event time in picoseconds and input number" loading="lazy" decoding="async">
             <figcaption><strong>Read the raw events</strong>Each timestamp and its input, opened in Ferrite.</figcaption>
           </figure>
           <figure class="tt-reveal">
-            <img src="../../assets/images/time-taggers/export-jupyter.jpg" alt="Jupyter event timeline for inputs 1 to 3 over the first 4 milliseconds" loading="lazy">
+            <img src="../../assets/images/time-taggers/export-jupyter.jpg" alt="Jupyter event timeline for inputs 1 to 3 over the first 4 milliseconds" loading="lazy" decoding="async">
             <figcaption><strong>Plot event timing</strong>The first 4 ms of the same capture in Jupyter.</figcaption>
           </figure>
           <figure class="tt-reveal">
-            <img src="../../assets/images/time-taggers/export-spreadsheet.jpg" alt="Spreadsheet bar chart of events per input: 1,997, 3,992 and 9,979" loading="lazy">
+            <img src="../../assets/images/time-taggers/export-spreadsheet.jpg" alt="Spreadsheet bar chart of events per input: 1,997, 3,992 and 9,979" loading="lazy" decoding="async">
             <figcaption><strong>Compare input counts</strong>Every event counted in a spreadsheet.</figcaption>
           </figure>
         </div>
@@ -505,8 +505,11 @@ device.<span class="f">enable_system</span>(<span class="k">true</span>);</pre>
           <p>A two-channel timing measurement for UTT810 produced a combined coincidence peak of approximately 49 ps FWHM and an effective single-channel contribution of 24.5 ps FWHM / 10.5 ps RMS, including signal source and measurement-chain uncertainty.</p>
           <p>UTT810 is the 8-channel model with a Windows software installer; UTT160810 and UTT3210 extend the same timing core to 16 and 32 inputs.</p>
         </div>
-        <figure class="tt-photo tt-reveal">
-          <img src="../../assets/images/time-taggers/tt-accuracy-histogram.jpg" alt="Time tagger timing histogram from a two-channel measurement" data-expand-image>
+        <figure class="tt-plotwin tt-reveal">
+          <div class="tt-plotwin-bar"><span class="tt-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="tt-plotwin-app">UTT810 &middot; two-channel timing</span><em>Measured data</em></div>
+          <div class="tt-plotwin-title">Coincidence timing histogram</div>
+          <div class="tt-plotwin-plot"><canvas data-chart="accuracy" role="img" aria-label="Coincidence timing histogram from a two-channel UTT810 measurement: a Gaussian peak near 1388 picoseconds, 49 picoseconds FWHM, with a fit and a zoomed view of the peak"></canvas></div>
+          <figcaption class="tt-plotwin-foot"><span class="tt-live-dot" aria-hidden="true"></span>49 ps FWHM, Gaussian fit<span><a href="../../assets/images/time-taggers/tt-accuracy-histogram.jpg">Original plot</a></span></figcaption>
         </figure>
       </div>
     </section>

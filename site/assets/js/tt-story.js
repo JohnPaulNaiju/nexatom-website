@@ -251,8 +251,9 @@ function init() {
     ctx.closePath();
   }
 
+  let looping = false;
   function tick(now) {
-    if (!visible) return;
+    if (!visible) { looping = false; return; }
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
     const p = progress;
@@ -357,7 +358,8 @@ function init() {
   new IntersectionObserver((entries) => {
     const was = visible;
     visible = entries[0].isIntersecting;
-    if (visible && !was) {
+    if (visible && !was && !looping) {
+      looping = true;
       last = performance.now();
       requestAnimationFrame(tick);
     }

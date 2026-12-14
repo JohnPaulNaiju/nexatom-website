@@ -80,19 +80,19 @@
         </div>
         <div class="tt-photo-grid tt-bento">
           <figure class="tt-photo tt-reveal">
-            <img src="../../../assets/images/time-taggers/utt810-box.png" alt="Nexatom UTT810 enclosed 8-channel hardware" loading="lazy" data-expand-image>
+            <img src="../../../assets/images/time-taggers/utt810-box.png" alt="Nexatom UTT810 enclosed 8-channel hardware" loading="lazy" decoding="async" data-expand-image>
             <figcaption>Enclosed 8-channel time tagger hardware with front-panel connectors.</figcaption>
           </figure>
           <figure class="tt-photo tt-reveal">
-            <img src="../../../assets/images/time-taggers/utt810-product.jpg" alt="Nexatom UTT 810 time tagger hardware, packaging, and software screens" loading="lazy" data-expand-image>
+            <img src="../../../assets/images/time-taggers/utt810-product.jpg" alt="Nexatom UTT 810 time tagger hardware, packaging, and software screens" loading="lazy" decoding="async" data-expand-image>
             <figcaption>UTT810 hardware, packaging and software.</figcaption>
           </figure>
           <figure class="tt-photo tt-reveal">
-            <img src="../../../assets/images/time-taggers/utt810-packaging-detail.jpg" alt="Nexatom UTT810 packaging and product identity detail" loading="lazy" data-expand-image>
+            <img src="../../../assets/images/time-taggers/utt810-packaging-detail.jpg" alt="Nexatom UTT810 packaging and product identity detail" loading="lazy" decoding="async" data-expand-image>
             <figcaption>Standard UTT810 packaging and product presentation.</figcaption>
           </figure>
           <figure class="tt-photo tt-reveal">
-            <img src="../../../assets/images/time-taggers/utt810-software-detail.jpg" alt="Nexatom UTT810 software screens showing histogram, coincidence, and correlation views" loading="lazy" data-expand-image>
+            <img src="../../../assets/images/time-taggers/utt810-software-detail.jpg" alt="Nexatom UTT810 software screens showing histogram, coincidence, and correlation views" loading="lazy" decoding="async" data-expand-image>
             <figcaption>Measurement views for histogram, coincidence, and correlation workflows.</figcaption>
           </figure>
         </div>
@@ -177,7 +177,7 @@
           <figure class="tt-plotwin tt-mcp-result tt-reveal">
             <div class="tt-plotwin-bar"><span class="tt-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="tt-plotwin-app">MATLAB &middot; correlation_ch1_ch2</span><em>Simulated data</em></div>
             <div class="tt-plotwin-title">g&sup2;(&tau;) between inputs 1 and 2</div>
-            <div class="tt-plotwin-plot"><canvas data-chart="antibunching" role="img" aria-label="Plotted result: second-order correlation with a dip to 0.14 at zero delay"></canvas></div>
+            <div class="tt-plotwin-plot"><canvas data-chart="g2live" role="img" aria-label="Plotted result: second-order correlation with a dip to 0.14 at zero delay"></canvas></div>
             <figcaption class="tt-plotwin-foot tt-mcp-result-foot">
               <span><small>Result</small><strong>g&sup2;(0) = 0.14</strong></span>
               <span><small>Inputs</small><strong>1 &times; 2</strong></span>
@@ -365,15 +365,15 @@
         </div>
         <div class="tt-export-grid">
           <figure class="tt-reveal">
-            <img src="../../../assets/images/time-taggers/export-ferrite.jpg" alt="Exported time tags in a table: row, event time in picoseconds and input number" loading="lazy">
+            <img src="../../../assets/images/time-taggers/export-ferrite.jpg" alt="Exported time tags in a table: row, event time in picoseconds and input number" loading="lazy" decoding="async">
             <figcaption><strong>Read the raw events</strong>Each timestamp and its input, opened in Ferrite.</figcaption>
           </figure>
           <figure class="tt-reveal">
-            <img src="../../../assets/images/time-taggers/export-jupyter.jpg" alt="Jupyter event timeline for inputs 1 to 3 over the first 4 milliseconds" loading="lazy">
+            <img src="../../../assets/images/time-taggers/export-jupyter.jpg" alt="Jupyter event timeline for inputs 1 to 3 over the first 4 milliseconds" loading="lazy" decoding="async">
             <figcaption><strong>Plot event timing</strong>The first 4 ms of the same capture in Jupyter.</figcaption>
           </figure>
           <figure class="tt-reveal">
-            <img src="../../../assets/images/time-taggers/export-spreadsheet.jpg" alt="Spreadsheet bar chart of events per input: 1,997, 3,992 and 9,979" loading="lazy">
+            <img src="../../../assets/images/time-taggers/export-spreadsheet.jpg" alt="Spreadsheet bar chart of events per input: 1,997, 3,992 and 9,979" loading="lazy" decoding="async">
             <figcaption><strong>Compare input counts</strong>Every event counted in a spreadsheet.</figcaption>
           </figure>
         </div>
@@ -494,12 +494,14 @@ device.<span class="f">enable_system</span>(<span class="k">true</span>);</pre>
           <p>A two-channel coincidence measurement with UTT 810 produced a combined coincidence peak of approximately 49 ps FWHM / 20.81 ps RMS across two channels, with an effective single-channel contribution of approximately 24.5 ps FWHM / 10.5 ps RMS. These values include signal source and measurement-chain uncertainty.</p>
         </div>
         <div class="tt-photo-grid">
+          <figure class="tt-plotwin tt-reveal">
+          <div class="tt-plotwin-bar"><span class="tt-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="tt-plotwin-app">UTT810 &middot; two-channel timing</span><em>Measured data</em></div>
+          <div class="tt-plotwin-title">Coincidence timing histogram</div>
+          <div class="tt-plotwin-plot"><canvas data-chart="accuracy" role="img" aria-label="Coincidence timing histogram from a two-channel UTT810 measurement: a Gaussian peak near 1388 picoseconds, 49 picoseconds FWHM, with a fit and a zoomed view of the peak"></canvas></div>
+          <figcaption class="tt-plotwin-foot"><span class="tt-live-dot" aria-hidden="true"></span>49 ps FWHM, Gaussian fit<span><a href="../../../assets/images/time-taggers/tt-accuracy-histogram.jpg">Original plot</a></span></figcaption>
+        </figure>
           <figure class="tt-photo tt-reveal">
-            <img src="../../../assets/images/time-taggers/tt-accuracy-histogram.jpg" alt="Coincidence timing histogram with Gaussian fit and zoomed peak view" loading="lazy" data-expand-image>
-            <figcaption>Timing histogram from a two-channel measurement, displayed with Gaussian fit.</figcaption>
-          </figure>
-          <figure class="tt-photo tt-reveal">
-            <img src="../../../assets/images/time-taggers/utt810-working-setup.jpg" alt="Nexatom UTT 810 connected to a pulse source and laptop running time tagger software" loading="lazy" data-expand-image>
+            <img src="../../../assets/images/time-taggers/utt810-working-setup.jpg" alt="Nexatom UTT 810 connected to a pulse source and laptop running time tagger software" loading="lazy" decoding="async" data-expand-image>
             <figcaption>UTT810 connected to a pulse source and a laptop running the time tagger software.</figcaption>
           </figure>
         </div>
