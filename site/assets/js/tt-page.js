@@ -21,6 +21,22 @@
     reveals.forEach(function (el) { el.classList.add('is-visible'); });
   }
 
+  // Reading progress: a thin line under the header
+  var bar = document.createElement('div');
+  bar.className = 'tt-progress';
+  bar.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(bar);
+  var barQueued = false;
+  function drawBar() {
+    barQueued = false;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, window.scrollY / max) : 0).toFixed(4) + ')';
+  }
+  window.addEventListener('scroll', function () {
+    if (!barQueued) { barQueued = true; requestAnimationFrame(drawBar); }
+  }, { passive: true });
+  drawBar();
+
   // Muted loops play only while on screen
   function watchVideo(video) {
     if (!('IntersectionObserver' in window) || still) return;
@@ -175,7 +191,10 @@
     var text = box.getAttribute('data-typed');
     var out = box.querySelector('.tt-prompt-text');
     var steps = box.querySelectorAll('.tt-steps li');
-    if (still || !('IntersectionObserver' in window)) return;
+    if (still || !('IntersectionObserver' in window)) {
+      box.classList.add('is-done');
+      return;
+    }
     out.innerHTML = '<span></span><i class="tt-caret" aria-hidden="true"></i>';
     var span = out.firstChild;
     steps.forEach(function (s) { s.style.opacity = '0.25'; });
@@ -193,6 +212,7 @@
           steps.forEach(function (s, k) {
             setTimeout(function () { s.style.transition = 'opacity .4s'; s.style.opacity = '1'; }, 500 + k * 650);
           });
+          setTimeout(function () { box.classList.add('is-done'); }, 500 + steps.length * 650);
         }
       }, 38);
     }, { threshold: 0.5 }).observe(box);

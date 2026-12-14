@@ -2643,3 +2643,615 @@ main.page.tt-main {
   .tt-app,
   .tt-main .button { transition: none; }
 }
+
+/* =====================================================================
+   Full-screen sections, green accents and glass.
+   Each section fills one screen on desktop. Cards are frosted glass on
+   pale green and cyan light, with a green glow in one corner; a few
+   carry a moving green line (.tt-beam).
+   ===================================================================== */
+
+:root {
+  --tt-green: #2d7d56;
+  --tt-green-hi: #46c98a;
+  --tt-green-soft: rgba(45, 125, 86, 0.11);
+  --tt-green-dark-glow: rgba(70, 201, 138, 0.16);
+  --tt-glass: rgba(255, 255, 255, 0.66);
+  --tt-glass-edge: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --tt-corner: radial-gradient(90% 75% at 100% 0%, var(--tt-green-soft), transparent 58%);
+}
+
+@property --tt-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+/* ---------- Section canvases ---------- */
+
+.tt-section {
+  position: relative;
+  background:
+    radial-gradient(42% 55% at 0% 0%, rgba(45, 125, 86, 0.075), transparent 70%),
+    radial-gradient(38% 50% at 100% 100%, rgba(11, 111, 130, 0.05), transparent 70%),
+    #fff;
+}
+
+.tt-section.tt-soft {
+  background:
+    radial-gradient(45% 60% at 100% 0%, rgba(45, 125, 86, 0.1), transparent 70%),
+    radial-gradient(40% 50% at 0% 100%, rgba(47, 169, 189, 0.07), transparent 70%),
+    linear-gradient(180deg, #f2f8f5, #f4f7f8);
+}
+
+.tt-story {
+  background:
+    radial-gradient(55% 50% at 72% 62%, rgba(184, 132, 40, 0.07), transparent 70%),
+    radial-gradient(45% 45% at 12% 8%, rgba(45, 125, 86, 0.08), transparent 70%),
+    radial-gradient(40% 40% at 95% 5%, rgba(11, 111, 130, 0.06), transparent 70%),
+    linear-gradient(180deg, #fff 0%, #f3f8f6 55%, #fff 100%);
+}
+
+.tt-hero {
+  background:
+    radial-gradient(50% 70% at 78% 42%, rgba(47, 169, 189, 0.13), transparent 70%),
+    radial-gradient(40% 55% at 6% 6%, rgba(45, 125, 86, 0.1), transparent 70%),
+    radial-gradient(35% 40% at 50% 100%, rgba(45, 125, 86, 0.06), transparent 70%),
+    linear-gradient(180deg, #fff 0%, #f2f8f5 100%);
+}
+
+/* A hairline at the top of each light section with a green pulse running along it. */
+.tt-section:not(.tt-dark)::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, transparent, rgba(45, 125, 86, 0.6), transparent) no-repeat,
+    linear-gradient(90deg, transparent, rgba(22, 32, 38, 0.08) 20%, rgba(22, 32, 38, 0.08) 80%, transparent) no-repeat;
+  background-size: 260px 1px, 100% 1px;
+  background-position: -260px 0, 0 0;
+  animation: tt-hairline 9s linear infinite;
+}
+
+@keyframes tt-hairline {
+  to { background-position: calc(100% + 260px) 0, 0 0; }
+}
+
+/* Dark sections: faint traces with green pulses travelling along them. */
+.tt-section.tt-dark::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, transparent, rgba(70, 201, 138, 0.95), transparent) no-repeat,
+    linear-gradient(90deg, transparent, rgba(70, 201, 138, 0.7), transparent) no-repeat,
+    linear-gradient(90deg, transparent, rgba(127, 208, 216, 0.7), transparent) no-repeat,
+    linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.06) 12%, rgba(255, 255, 255, 0.06) 88%, transparent) no-repeat,
+    linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05) 12%, rgba(255, 255, 255, 0.05) 88%, transparent) no-repeat,
+    linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05) 12%, rgba(255, 255, 255, 0.05) 88%, transparent) no-repeat;
+  background-size: 180px 1px, 260px 1px, 140px 1px, 100% 1px, 100% 1px, 100% 1px;
+  background-position: -260px 14%, -1200px 82%, -700px 93%, 0 14%, 0 82%, 0 93%;
+  animation: tt-signal 11s linear infinite;
+}
+
+@keyframes tt-signal {
+  to {
+    background-position: calc(100% + 1200px) 14%, calc(100% + 260px) 82%, calc(100% + 700px) 93%, 0 14%, 0 82%, 0 93%;
+  }
+}
+
+.tt-section.tt-dark > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- One screen per section (desktop) ---------- */
+
+@media (min-width: 861px) and (min-height: 620px) {
+  .tt-section,
+  .tt-hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: calc(100vh - var(--tt-header));
+    min-height: calc(100svh - var(--tt-header));
+  }
+
+  .tt-section {
+    padding: clamp(48px, 7vh, 96px) 0;
+  }
+
+  .tt-section-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    column-gap: 64px;
+    align-items: end;
+    max-width: none;
+    margin-bottom: clamp(24px, 4vh, 44px);
+  }
+
+  .tt-section-head .tt-kicker {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+
+  .tt-section-head h2 {
+    margin-bottom: 0;
+  }
+
+  .tt-section-head p {
+    margin: 0;
+    padding-bottom: 4px;
+  }
+
+  .tt-video-section .tt-section-head {
+    display: block;
+    max-width: 760px;
+  }
+
+  .tt-video-section .tt-section-head h2 {
+    margin-bottom: 14px;
+  }
+
+  .tt-model-card figure {
+    padding: 22px 24px 8px;
+  }
+
+  .tt-model-card img {
+    height: clamp(130px, 19vh, 210px);
+  }
+
+  .tt-model-body {
+    padding: 18px 24px 22px;
+  }
+
+  .tt-model-body li {
+    padding: 5px 0;
+  }
+
+  .tt-compare th,
+  .tt-compare td {
+    padding: clamp(8px, 1.3vh, 16px) 22px;
+  }
+
+  .tt-hero {
+    padding: 36px 0 44px;
+  }
+
+  .tt-section > .tt-wrap,
+  .tt-hero > .tt-wrap,
+  .tt-section > .tt-scrolltrack {
+    width: 100%;
+  }
+
+  .tt-video-section .tt-video {
+    width: min(100%, max(600px, calc((100svh - var(--tt-header) - 340px) * 16 / 9)));
+    margin: 0 auto;
+  }
+
+  .tt-mcp {
+    gap: 64px;
+  }
+
+  .tt-prompt-text {
+    font-size: 27px;
+  }
+}
+
+/* ---------- Glass cards with a green corner glow ---------- */
+
+.tt-app,
+.tt-format,
+.tt-export-grid figure,
+.tt-table-wrap,
+.tt-experiment,
+.tt-story-spec,
+.tt-metrics,
+.tt-scrolltrack.is-scrolling .tt-gui .tt-tablist,
+.tt-photo img {
+  background: var(--tt-corner), var(--tt-glass);
+  box-shadow: var(--tt-shadow-sm), var(--tt-glass-edge);
+  -webkit-backdrop-filter: blur(16px) saturate(1.25);
+  backdrop-filter: blur(16px) saturate(1.25);
+}
+
+.tt-table-wrap,
+.tt-experiment,
+.tt-metrics {
+  box-shadow: var(--tt-shadow), var(--tt-glass-edge);
+}
+
+.tt-photo img {
+  background: #fff;
+}
+
+.tt-compare thead th {
+  background: transparent;
+}
+
+.tt-model-card {
+  background: rgba(255, 255, 255, 0.7);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+.tt-model-body {
+  background: radial-gradient(80% 70% at 100% 100%, var(--tt-green-soft), transparent 60%);
+}
+
+.tt-result {
+  border-color: rgba(45, 125, 86, 0.22);
+  background:
+    radial-gradient(90% 90% at 100% 0%, rgba(70, 201, 138, 0.16), transparent 60%),
+    linear-gradient(135deg, rgba(11, 111, 130, 0.08), rgba(45, 125, 86, 0.05));
+}
+
+.tt-result span {
+  color: var(--tt-green);
+}
+
+.tt-app::before {
+  color: var(--tt-green);
+}
+
+/* Live-indicator dots in green */
+.tt-kicker::before,
+.tt-badge::before {
+  background: var(--tt-green-hi);
+  box-shadow: 0 0 0 3px rgba(70, 201, 138, 0.2), 0 0 10px rgba(70, 201, 138, 0.55);
+}
+
+.tt-kicker {
+  background: rgba(255, 255, 255, 0.62);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.tt-dark .tt-kicker {
+  border-color: rgba(70, 201, 138, 0.3);
+  background: rgba(70, 201, 138, 0.07);
+}
+
+/* Dark cards get a brighter green corner */
+.tt-dark .tt-mcp-flow div {
+  background:
+    radial-gradient(100% 80% at 100% 0%, var(--tt-green-dark-glow), transparent 60%),
+    rgba(255, 255, 255, 0.035);
+}
+
+.tt-dark .tt-mcp-flow div::before {
+  color: var(--tt-green-hi);
+}
+
+.tt-dark .tt-prompt {
+  background:
+    radial-gradient(70% 50% at 100% 0%, rgba(70, 201, 138, 0.18), transparent 60%),
+    linear-gradient(160deg, rgba(34, 52, 61, 0.92), rgba(14, 24, 30, 0.96));
+}
+
+.tt-dark .tt-frame {
+  background:
+    radial-gradient(60% 40% at 100% 0%, rgba(70, 201, 138, 0.12), transparent 60%),
+    rgba(8, 14, 18, 0.88);
+}
+
+.tt-scrolltrack.is-scrolling .tt-exp-count {
+  background:
+    radial-gradient(110% 80% at 100% 0%, rgba(70, 201, 138, 0.26), transparent 60%),
+    radial-gradient(90% 70% at 0% 100%, rgba(47, 169, 189, 0.18), transparent 60%),
+    linear-gradient(160deg, #1b2c35, #0f1a20);
+}
+
+.tt-exp-count i::after {
+  background: linear-gradient(90deg, var(--tt-glow), var(--tt-green-hi));
+}
+
+.tt-panel-diagram {
+  position: relative;
+  background:
+    radial-gradient(70% 60% at 100% 0%, rgba(70, 201, 138, 0.14), transparent 60%),
+    radial-gradient(80% 80% at 50% 0%, rgba(201, 162, 77, 0.1), transparent 70%),
+    linear-gradient(160deg, #222a30, #14191d);
+}
+
+.tt-steps li::before {
+  background: var(--tt-green-hi);
+}
+
+/* ---------- Moving green line around a card ---------- */
+
+.tt-beam {
+  position: relative;
+}
+
+.tt-beam::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  padding: 1.5px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: conic-gradient(from var(--tt-angle),
+    transparent 0deg 240deg,
+    rgba(70, 201, 138, 0) 240deg,
+    rgba(70, 201, 138, 0.85) 320deg,
+    #c8f7dc 348deg,
+    transparent 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: tt-beam 6s linear infinite;
+}
+
+.tt-beam-hover::after {
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.tt-beam-hover:hover::after,
+.tt-beam-hover:focus-visible::after {
+  opacity: 1;
+}
+
+@keyframes tt-beam {
+  to { --tt-angle: 360deg; }
+}
+
+/* ---------- Reading progress ---------- */
+
+.tt-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  height: 2px;
+  background: linear-gradient(90deg, var(--cyan), var(--tt-green-hi));
+  box-shadow: 0 0 10px rgba(70, 201, 138, 0.5);
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+
+/* ---------- Product hero: the metrics close the first screen ---------- */
+
+.tt-hero .tt-metrics {
+  margin-top: 44px;
+}
+
+/* ---------- MCP: plotted result ---------- */
+
+.tt-prompt-plot {
+  margin: 18px 0 0;
+  padding: 14px 16px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.22);
+}
+
+.tt-prompt-plot figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  color: var(--tt-panel-muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+}
+
+.tt-prompt-plot figcaption strong {
+  color: var(--tt-green-hi);
+  transition: opacity 0.6s ease 1.2s;
+}
+
+.tt-prompt-plot svg {
+  display: block;
+  width: 100%;
+  height: 120px;
+  overflow: visible;
+}
+
+.tt-plot-grid {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.08);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.tt-plot-area {
+  fill: rgba(70, 201, 138, 0.1);
+  transition: opacity 0.8s ease 1s;
+}
+
+.tt-plot-line {
+  fill: none;
+  stroke: var(--tt-green-hi);
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  filter: drop-shadow(0 0 4px rgba(70, 201, 138, 0.6));
+  transition: stroke-dashoffset 1.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.tt-js .tt-prompt:not(.is-done) .tt-plot-line { stroke-dashoffset: 1; }
+.tt-js .tt-prompt:not(.is-done) .tt-plot-area,
+.tt-js .tt-prompt:not(.is-done) .tt-prompt-plot strong { opacity: 0; }
+
+/* ---------- Finale ---------- */
+
+.tt-finale .tt-cta {
+  display: block;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 72px 56px 40px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 32px;
+  background:
+    radial-gradient(60% 70% at 100% 0%, rgba(70, 201, 138, 0.2), transparent 60%),
+    radial-gradient(60% 70% at 0% 100%, rgba(47, 169, 189, 0.16), transparent 60%),
+    linear-gradient(160deg, rgba(34, 52, 61, 0.75), rgba(13, 23, 28, 0.85));
+  text-align: center;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.tt-finale .tt-cta h2 {
+  max-width: 780px;
+  margin: 20px auto 16px;
+  font-size: clamp(36px, 5.2vw, 72px);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.tt-main .tt-finale .tt-cta p {
+  max-width: 560px;
+  margin: 0 auto;
+  font-size: 19px;
+}
+
+.tt-finale .tt-cta .actions {
+  justify-content: center;
+  margin-top: 34px;
+}
+
+.tt-finale-facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 56px 0 0;
+  padding: 28px 0 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  list-style: none;
+}
+
+.tt-finale-facts strong {
+  display: block;
+  color: #fff;
+  font-size: 26px;
+  letter-spacing: -0.03em;
+}
+
+.tt-finale-facts span {
+  color: var(--tt-panel-muted);
+  font-size: 13px;
+}
+
+.tt-video-section .tt-section-head {
+  margin: 0 auto 36px;
+  text-align: center;
+}
+
+@media (max-width: 860px) {
+  .tt-finale .tt-cta { padding: 44px 22px 28px; border-radius: 24px; }
+  .tt-finale-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tt-hero .tt-metrics { margin-top: 32px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tt-section::after,
+  .tt-beam::after { animation: none; }
+  .tt-plot-line { transition: none; }
+}
+
+/* Product photos on white blend into the tinted card behind them. */
+.tt-model-card img,
+.tt-story-fallback,
+.tt-viewer-fallback {
+  mix-blend-mode: multiply;
+}
+
+/* ---------- Specifications in two columns ---------- */
+
+.tt-spec-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+
+/* ---------- Hardware bento (product pages) ---------- */
+
+.tt-bento .tt-photo {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  box-shadow: var(--tt-shadow);
+}
+
+.tt-bento .tt-photo img {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.tt-bento .tt-photo:hover img {
+  transform: scale(1.03);
+}
+
+.tt-bento .tt-photo figcaption {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  max-width: calc(100% - 24px);
+  margin: 0;
+  padding: 7px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  box-shadow: var(--tt-shadow-sm);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+@media (min-width: 861px) and (min-height: 620px) {
+  .tt-bento {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: repeat(2, clamp(170px, calc((100svh - var(--tt-header) - 330px) / 2), 330px));
+    gap: 16px;
+  }
+
+  .tt-bento .tt-photo:first-child { grid-row: span 2; }
+  .tt-bento .tt-photo:nth-child(4):last-child,
+  .tt-bento .tt-photo:nth-child(2):nth-last-child(2),
+  .tt-bento .tt-photo:nth-child(3):last-child { grid-column: span 2; }
+
+  .tt-bento .tt-photo img {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    object-fit: cover;
+  }
+
+  /* Product hero: wider headline column, one-line buttons. */
+  .tt-hero-grid {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    gap: 48px;
+  }
+
+  .tt-hero h1 {
+    font-size: clamp(36px, 3.7vw, 54px);
+  }
+
+  .tt-hero .tt-lead {
+    font-size: 18px;
+  }
+
+  .tt-hero .actions {
+    flex-wrap: nowrap;
+  }
+}
+
+@media (max-width: 860px) {
+  .tt-spec-cols { grid-template-columns: minmax(0, 1fr); }
+}

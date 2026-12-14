@@ -44,8 +44,6 @@
           <span class="tt-viewer-hint" aria-hidden="true">Drag to rotate</span>
         </div>
       </div>
-    </section>
-    <section class="tt-section tt-section-tight" aria-label="Key specifications">
       <div class="tt-wrap">
         <div class="tt-metrics tt-reveal">
           <div class="tt-metric"><strong>8</strong><span>input channels</span></div>
@@ -57,7 +55,7 @@
         </div>
       </div>
     </section>
-    <section class="tt-section tt-soft" id="connectors">
+    <section class="tt-section" id="connectors">
       <div class="tt-wrap tt-ports">
         <div class="tt-reveal">
           <div class="tt-kicker">Connectors</div>
@@ -65,7 +63,7 @@
           <p>The UTT810 top panel carries eight SMA inputs along two edges and four GPIO connectors. Each input has its own threshold, edge, delay and hysteresis.</p><p>Connect an external 10 MHz TTL clock signal to GPIO pin 2 to lock the time tagger to the rest of your lab. The GUI detects a valid clock when Use External Sync is enabled.</p>
         </div>
         <div class="tt-reveal">
-          <div class="tt-panel-diagram" role="img" aria-label="UTT810 connector layout: eight inputs and four GPIO">
+          <div class="tt-panel-diagram tt-beam" role="img" aria-label="UTT810 connector layout: eight inputs and four GPIO">
             <div class="tt-port-row"><b>IN</b><span class="tt-port">1</span><span class="tt-port">2</span><span class="tt-port">3</span><span class="tt-port">4</span><span class="tt-port">5</span><span class="tt-port">6</span><span class="tt-port">7</span><span class="tt-port">8</span></div>
             <div class="tt-port-row"><b>GPIO</b><span class="tt-port is-gpio">1</span><span class="tt-port is-gpio">2</span><span class="tt-port is-gpio">3</span><span class="tt-port is-gpio">4</span><span class="tt-port is-empty"></span><span class="tt-port is-empty"></span><span class="tt-port is-empty"></span><span class="tt-port is-empty"></span></div>
             <div class="tt-port-misc"><span class="usb">USB 3</span><span>10 MHz sync on GPIO 2</span><span class="usb">Power</span></div>
@@ -73,14 +71,14 @@
         </div>
       </div>
     </section>
-    <section class="tt-section" id="hardware">
+    <section class="tt-section tt-soft" id="hardware">
       <div class="tt-wrap">
         <div class="tt-section-head tt-reveal">
           <div class="tt-kicker">In the lab</div>
           <h2>Hardware and software views</h2>
           <p>UTT810 combines enclosed timing hardware, GUI/API software, and a packaged instrument workflow for laboratory use.</p>
         </div>
-        <div class="tt-photo-grid">
+        <div class="tt-photo-grid tt-bento">
           <figure class="tt-photo tt-reveal">
             <img src="../../../assets/images/time-taggers/utt810-product.jpg" alt="Nexatom UTT 810 time tagger hardware, packaging, and software screens" loading="lazy" data-expand-image>
             <figcaption>UTT810 hardware, packaging and software.</figcaption>
@@ -100,7 +98,7 @@
         </div>
       </div>
     </section>
-    <section class="tt-section tt-soft" id="gui">
+    <section class="tt-section" id="gui">
       <div class="tt-wrap">
         <div class="tt-section-head tt-reveal">
           <div class="tt-kicker">Native GUI</div>
@@ -186,7 +184,7 @@
               <div><strong>Analyse</strong><span>Results are computed and plotted in MATLAB or Jupyter.</span></div>
             </div>
           </div>
-          <div class="tt-prompt tt-reveal" data-typed="Measure the correlation between channels 1 and 2 and plot it in MATLAB.">
+          <div class="tt-prompt tt-beam tt-reveal" data-typed="Measure the correlation between channels 1 and 2 and plot it in MATLAB.">
             <div class="tt-prompt-label">Your prompt</div>
             <p class="tt-prompt-text">Measure the correlation between channels 1 and 2 and plot it in MATLAB.</p>
             <ul class="tt-steps">
@@ -194,6 +192,14 @@
               <li>Configure channels 1 &amp; 2</li>
               <li>Calculate correlation<small>Result: g&sup2;(0) = 0.14, plotted in MATLAB</small></li>
             </ul>
+            <figure class="tt-prompt-plot" aria-label="Plotted result: antibunching dip with g&sup2;(0) = 0.14">
+              <figcaption><span>MATLAB &middot; g&sup2;(&tau;)</span><strong>g&sup2;(0) = 0.14</strong></figcaption>
+              <svg viewBox="0 0 320 112" preserveAspectRatio="none" aria-hidden="true">
+                <path class="tt-plot-grid" d="M0 24 H320 M0 64 H320 M0 104 H320 M160 8 V108"/>
+                <path class="tt-plot-area" d="M0 24.0 L4 22.9 L8 24.4 L12 24.7 L16 24.5 L20 22.5 L24 25.0 L28 24.3 L32 24.8 L36 22.3 L40 25.5 L44 24.2 L48 25.0 L52 22.5 L56 25.8 L60 24.7 L64 25.1 L68 23.4 L72 26.2 L76 25.8 L80 25.4 L84 25.0 L88 27.0 L92 27.7 L96 26.5 L100 27.8 L104 29.2 L108 31.3 L112 29.8 L116 32.9 L120 34.4 L124 38.3 L128 37.6 L132 42.9 L136 46.2 L140 52.4 L144 54.7 L148 63.6 L152 71.4 L156 82.1 L160 91.3 L164 81.1 L168 71.9 L172 63.7 L176 55.5 L180 50.6 L184 47.5 L188 42.4 L192 38.9 L196 36.0 L200 36.3 L204 32.0 L208 31.1 L212 29.0 L216 31.0 L220 27.1 L224 27.4 L228 26.0 L232 28.3 L236 24.9 L240 25.4 L244 24.8 L248 26.7 L252 24.2 L256 24.2 L260 24.7 L264 25.5 L268 24.1 L272 23.2 L276 25.1 L280 24.7 L284 24.3 L288 22.6 L292 25.5 L296 24.1 L300 24.4 L304 22.3 L308 25.7 L312 23.8 L316 24.4 L320 22.4 L320 112 L0 112 Z"/>
+                <path class="tt-plot-line" pathLength="1" d="M0 24.0 L4 22.9 L8 24.4 L12 24.7 L16 24.5 L20 22.5 L24 25.0 L28 24.3 L32 24.8 L36 22.3 L40 25.5 L44 24.2 L48 25.0 L52 22.5 L56 25.8 L60 24.7 L64 25.1 L68 23.4 L72 26.2 L76 25.8 L80 25.4 L84 25.0 L88 27.0 L92 27.7 L96 26.5 L100 27.8 L104 29.2 L108 31.3 L112 29.8 L116 32.9 L120 34.4 L124 38.3 L128 37.6 L132 42.9 L136 46.2 L140 52.4 L144 54.7 L148 63.6 L152 71.4 L156 82.1 L160 91.3 L164 81.1 L168 71.9 L172 63.7 L176 55.5 L180 50.6 L184 47.5 L188 42.4 L192 38.9 L196 36.0 L200 36.3 L204 32.0 L208 31.1 L212 29.0 L216 31.0 L220 27.1 L224 27.4 L228 26.0 L232 28.3 L236 24.9 L240 25.4 L244 24.8 L248 26.7 L252 24.2 L256 24.2 L260 24.7 L264 25.5 L268 24.1 L272 23.2 L276 25.1 L280 24.7 L284 24.3 L288 22.6 L292 25.5 L296 24.1 L300 24.4 L304 22.3 L308 25.7 L312 23.8 L316 24.4 L320 22.4"/>
+              </svg>
+            </figure>
           </div>
         </div>
       </div>
@@ -219,7 +225,7 @@
                 <button class="tt-tab" role="tab" id="exp-tab-qkd" aria-controls="exp-qkd" aria-selected="false">Quantum key distribution<small>Quantum communication</small></button>
                 <button class="tt-tab" role="tab" id="exp-tab-hom" aria-controls="exp-hom" aria-selected="false">Two-photon interference<small>Photonic quantum computing</small></button>
               </div>
-              <div class="tt-exp-count" aria-hidden="true"><div><b data-track-count>01</b><span>/ 06</span></div><i></i><small>Scroll to step through each experiment</small></div>
+              <div class="tt-exp-count tt-beam" aria-hidden="true"><div><b data-track-count>01</b><span>/ 06</span></div><i></i><small>Scroll to step through each experiment</small></div>
               </div>
               <div class="tt-panels">
                 <article class="tt-experiment" role="tabpanel" id="exp-antibunching" aria-labelledby="exp-tab-antibunching">
@@ -350,7 +356,7 @@
               <a class="button secondary" href="https://downloads.nexatom.in/docs/">Read the SDK manual</a>
             </div>
           </div>
-          <div class="tt-frame tt-reveal" data-tabs>
+          <div class="tt-frame tt-beam tt-reveal" data-tabs>
             <div class="tt-langs" role="tablist" aria-label="Example language">
               <button class="tt-lang" role="tab" id="code-tab-c" aria-controls="code-c" aria-selected="true">C</button>
               <button class="tt-lang" role="tab" id="code-tab-cpp" aria-controls="code-cpp" aria-selected="false">C++</button>
@@ -413,21 +419,29 @@ device.<span class="f">enable_system</span>(<span class="k">true</span>);</pre>
           <div class="tt-kicker">Specifications</div>
           <h2>UTT810 specifications</h2>
         </div>
-        <div class="tt-table-wrap tt-reveal">
-          <table class="spec-table">
-            <tbody>
-              <tr><th scope="row">Model</th><td>Nexatom UTT810 Universal Time Tagger</td></tr>
-              <tr><th scope="row">Channels</th><td>8 input channels, 4 GPIO</td></tr>
-              <tr><th scope="row">Timing</th><td>1 ps time bin width, &lt;10 ps timing jitter, 4 ns dead time</td></tr>
-              <tr><th scope="row">Sampling rate</th><td>125 MSPS</td></tr>
-              <tr><th scope="row">Inputs</th><td>0 to 5 V input range, 0 to 2.5 V threshold in 1 mV steps, 1 mV to 100 mV hysteresis, 50 ohms impedance, 1 ps to 4 ns physical delay</td></tr>
-              <tr><th scope="row">Processing</th><td>Time histogram, coincidence histogram, and correlation measurement with Real-time FPGA processing</td></tr>
-              <tr><th scope="row">Correlation</th><td>Real-time linear and multi-tau auto/cross correlation modes with minimum 8 ns bin width</td></tr>
-              <tr><th scope="row">Interface</th><td>USB 3 data transfer &gt;300 MB/s</td></tr>
-              <tr><th scope="row">Software</th><td>GUI and API with absolute time-tag saving; Nexatom MCP; C, C++, Python and MATLAB</td></tr>
-              <tr><th scope="row">Synchronization</th><td>External 10 MHz TTL clock signal on GPIO pin 2. The GUI detects a valid clock when Use External Sync is enabled.</td></tr>
-            </tbody>
-          </table>
+        <div class="tt-spec-cols">
+          <div class="tt-table-wrap tt-reveal">
+            <table class="spec-table">
+              <tbody>
+                <tr><th scope="row">Model</th><td>Nexatom UTT810 Universal Time Tagger</td></tr>
+                <tr><th scope="row">Channels</th><td>8 input channels, 4 GPIO</td></tr>
+                <tr><th scope="row">Timing</th><td>1 ps time bin width, &lt;10 ps timing jitter, 4 ns dead time</td></tr>
+                <tr><th scope="row">Sampling rate</th><td>125 MSPS</td></tr>
+                <tr><th scope="row">Inputs</th><td>0 to 5 V input range, 0 to 2.5 V threshold in 1 mV steps, 1 mV to 100 mV hysteresis, 50 ohms impedance, 1 ps to 4 ns physical delay</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="tt-table-wrap tt-reveal">
+            <table class="spec-table">
+              <tbody>
+                <tr><th scope="row">Processing</th><td>Time histogram, coincidence histogram, and correlation measurement with Real-time FPGA processing</td></tr>
+                <tr><th scope="row">Correlation</th><td>Real-time linear and multi-tau auto/cross correlation modes with minimum 8 ns bin width</td></tr>
+                <tr><th scope="row">Interface</th><td>USB 3 data transfer &gt;300 MB/s</td></tr>
+                <tr><th scope="row">Software</th><td>GUI and API with absolute time-tag saving; Nexatom MCP; C, C++, Python and MATLAB</td></tr>
+                <tr><th scope="row">Synchronization</th><td>External 10 MHz TTL clock signal on GPIO pin 2. The GUI detects a valid clock when Use External Sync is enabled.</td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
     </section>
@@ -450,18 +464,23 @@ device.<span class="f">enable_system</span>(<span class="k">true</span>);</pre>
         </div>
       </div>
     </section>
-    <section class="tt-section tt-soft">
+    <section class="tt-section tt-dark tt-finale" id="get-started">
       <div class="tt-wrap">
-        <div class="tt-cta tt-reveal">
-          <div>
-            <h2>Get started with UTT810</h2>
-            <p>Install the Windows software, then future updates are available inside the app.</p>
-          </div>
+        <div class="tt-cta tt-beam tt-reveal">
+          <div class="tt-kicker">Get started</div>
+          <h2>Get started with UTT810</h2>
+          <p>Install the Windows software, then future updates are available inside the app.</p>
           <div class="actions">
             <a class="button" href="../../../downloads/utt810/">Download Windows software</a>
             <a class="button secondary" href="../../../downloads/utt810/sdk-preview/">SDK Preview</a>
             <a class="button secondary" href="../../../contact/">Contact Nexatom</a>
           </div>
+          <ul class="tt-finale-facts">
+            <li><strong>8</strong><span>input channels</span></li>
+            <li><strong>&lt;10 ps</strong><span>timing jitter</span></li>
+            <li><strong>1 ps</strong><span>time bin width</span></li>
+            <li><strong>GUI + SDK</strong><span>C, C++, Python, MATLAB</span></li>
+          </ul>
         </div>
       </div>
     </section>
