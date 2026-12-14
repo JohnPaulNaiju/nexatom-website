@@ -4890,3 +4890,973 @@ main.page.tt-main {
   .tt-exp .tt-experiment figure.is-hit .tt-plotwin,
   .tt-exp .tt-experiment figure.tt-plotwin.is-hit { animation: none; }
 }
+
+/* =====================================================================
+   MCP, screen one: the agent at work (tt-agent.js)
+   A big prompt field types and sends, docks into an agent window, the agent
+   thinks, calls MCP tools and writes MATLAB on the left; the view zooms onto
+   Run, and the code area turns into the live plot. Without JS (or with
+   reduced motion) the finished window shows as it is.
+   ===================================================================== */
+
+.tt-mcp-head.tt-mcp-hero {
+  display: block;
+  max-width: 980px;
+  margin: 0 auto clamp(18px, 2.8vh, 30px);
+  text-align: center;
+}
+
+.tt-mcp-hero .tt-kicker {
+  justify-self: center;
+}
+
+.tt-mcp-live .tt-mcp-hero h2 {
+  margin: 14px 0 0;
+  font-size: clamp(38px, min(4.4vw, 5.8vh), 66px);
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+}
+
+.tt-mcp-live .tt-mcp-hero h2 span {
+  padding-bottom: 0.08em;
+  background: linear-gradient(90deg, #8fd3c8 10%, var(--tt-green-hi) 55%, #f3d48a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.tt-mcp-live .tt-mcp-hero .tt-lead {
+  max-width: 1000px;
+  margin: 12px auto 0;
+  color: rgba(214, 228, 232, 0.74);
+  font-size: 17px;
+}
+
+.tt-agent {
+  --agent-h: clamp(430px, calc(100svh - var(--tt-header) - 380px), 640px);
+  position: relative;
+  height: var(--agent-h);
+  border-radius: 20px;
+  isolation: isolate;
+}
+
+/* Soft light behind the stage */
+.tt-agent::before {
+  content: "";
+  position: absolute;
+  inset: -8% 6% -10%;
+  z-index: -1;
+  background:
+    radial-gradient(45% 60% at 30% 50%, rgba(70, 201, 138, 0.16), transparent 70%),
+    radial-gradient(40% 55% at 75% 55%, rgba(127, 208, 216, 0.12), transparent 70%);
+  filter: blur(20px);
+  pointer-events: none;
+}
+
+/* While the view is zoomed, the stage clips like a screen recording. */
+.tt-agent.is-zoom {
+  clip-path: inset(0 round 18px);
+}
+
+.tt-agent-cam {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 0;
+  transition: transform 1s cubic-bezier(0.65, 0, 0.35, 1);
+  will-change: transform;
+}
+
+.tt-agent-win {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 18px;
+  background:
+    radial-gradient(60% 80% at 100% 0%, rgba(70, 201, 138, 0.07), transparent 60%),
+    linear-gradient(180deg, rgba(20, 31, 38, 0.96), rgba(11, 19, 24, 0.98));
+  box-shadow:
+    0 50px 100px -40px rgba(0, 0, 0, 0.85),
+    0 0 0 1px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+  transition: opacity 0.8s ease, transform 1s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.8s ease;
+}
+
+.tt-agent-bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 14px;
+  height: 42px;
+  padding: 0 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.tt-agent-bar .tt-dots {
+  display: inline-flex;
+  gap: 7px;
+}
+
+.tt-agent-bar .tt-dots i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: rgba(255, 95, 87, 0.85);
+}
+
+.tt-agent-bar .tt-dots i:nth-child(2) { background: rgba(254, 188, 46, 0.85); }
+.tt-agent-bar .tt-dots i:nth-child(3) { background: rgba(40, 200, 64, 0.85); }
+
+.tt-agent-title {
+  color: #e8f0f3;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.tt-agent-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  padding: 4px 11px;
+  border: 1px solid rgba(143, 211, 200, 0.24);
+  border-radius: 999px;
+  background: rgba(143, 211, 200, 0.07);
+  color: #8fd3c8;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.tt-agent-status i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--tt-green-hi);
+  box-shadow: 0 0 8px var(--tt-green-hi);
+}
+
+.tt-agent.is-busy .tt-agent-status {
+  border-color: rgba(250, 196, 80, 0.35);
+  background: rgba(250, 196, 80, 0.08);
+  color: #f3d48a;
+}
+
+.tt-agent.is-busy .tt-agent-status i {
+  background: #fac450;
+  box-shadow: 0 0 8px #fac450;
+  animation: tt-agent-blink 0.9s ease-in-out infinite;
+}
+
+@keyframes tt-agent-blink {
+  50% { opacity: 0.25; }
+}
+
+.tt-agent-body {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
+  min-height: 0;
+}
+
+/* ----- Editor (left) ----- */
+
+.tt-agent-editor {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  border-right: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(5, 11, 14, 0.35);
+}
+
+.tt-agent-tabs {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  height: 44px;
+  padding: 0 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.tt-agent-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 8px;
+  color: rgba(214, 228, 232, 0.5);
+  font-family: var(--mono);
+  font-size: 12px;
+  transition: background 0.3s ease, color 0.3s ease, opacity 0.4s ease;
+}
+
+.tt-agent-tab svg,
+.tt-agent-run svg,
+.tt-agent-send svg,
+.tt-agent-think-head svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tt-agent-tab.is-on {
+  background: rgba(255, 255, 255, 0.07);
+  color: #e8f0f3;
+}
+
+.tt-agent-run {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  margin-left: auto;
+  padding: 0 14px 0 11px;
+  border: 1px solid rgba(70, 201, 138, 0.45);
+  border-radius: 8px;
+  background: linear-gradient(180deg, rgba(70, 201, 138, 0.24), rgba(45, 125, 86, 0.2));
+  color: #c8f5dc;
+  font-size: 12.5px;
+  font-weight: 700;
+  transition: transform 0.15s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.tt-agent-run svg {
+  fill: currentColor;
+  stroke: none;
+}
+
+.tt-agent-run.is-hot {
+  box-shadow: 0 0 0 4px rgba(70, 201, 138, 0.15), 0 0 22px rgba(70, 201, 138, 0.55);
+}
+
+.tt-agent-run.is-press {
+  transform: scale(0.92);
+  background: linear-gradient(180deg, rgba(70, 201, 138, 0.5), rgba(45, 125, 86, 0.45));
+}
+
+.tt-agent-run::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  border: 2px solid rgba(70, 201, 138, 0.8);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.tt-agent-run.is-press::after {
+  animation: tt-agent-ripple 0.7s ease-out;
+}
+
+@keyframes tt-agent-ripple {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0; transform: scale(1.7, 2.2); }
+}
+
+.tt-agent-pane {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.tt-agent-code {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 14px 16px 14px 0;
+  overflow: hidden;
+  background: none;
+  border: 0;
+  color: #d6e4e8;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  line-height: 1.75;
+  white-space: pre;
+  counter-reset: ln;
+  transition: opacity 0.6s ease, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.6s ease;
+}
+
+.tt-agent-code code {
+  display: block;
+  font: inherit;
+  background: none;
+  padding: 0;
+  color: inherit;
+}
+
+.tt-agent-code .ln {
+  display: block;
+  min-height: 1.75em;
+}
+
+.tt-agent-code .ln::before {
+  counter-increment: ln;
+  content: counter(ln);
+  display: inline-block;
+  width: 42px;
+  margin-right: 14px;
+  color: rgba(214, 228, 232, 0.24);
+  text-align: right;
+}
+
+.tt-agent-code .c { color: #5f7a86; font-style: italic; }
+.tt-agent-code .f { color: #6fdca3; }
+.tt-agent-code .s { color: #f3d48a; }
+.tt-agent-code .n { color: #f0a77a; }
+
+.tt-agent-code .tt-caret,
+.tt-agent-hero-text .tt-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.15em;
+  margin-left: 1px;
+  vertical-align: -0.2em;
+  background: var(--tt-green-hi);
+  box-shadow: 0 0 8px var(--tt-green-hi);
+  animation: tt-agent-caret 1s steps(1) infinite;
+}
+
+@keyframes tt-agent-caret {
+  50% { opacity: 0; }
+}
+
+.tt-agent-fig {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 12px 14px 6px;
+  background:
+    radial-gradient(60% 70% at 50% 40%, rgba(70, 201, 138, 0.06), transparent 70%),
+    #0b1418;
+  opacity: 0;
+  transform: scale(0.97);
+  transition: opacity 0.6s ease 0.15s, transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.15s;
+  pointer-events: none;
+}
+
+.tt-agent-fig figcaption {
+  color: #e8f0f3;
+  font-size: 13.5px;
+  font-weight: 650;
+  text-align: center;
+}
+
+.tt-agent-plot {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.tt-agent-plot canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.tt-agent.is-fig .tt-agent-code {
+  opacity: 0;
+  transform: scale(1.03);
+  filter: blur(4px);
+}
+
+.tt-agent.is-fig .tt-agent-fig {
+  opacity: 1;
+  transform: none;
+}
+
+.tt-agent-console {
+  flex: none;
+  padding: 9px 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  color: rgba(214, 228, 232, 0.55);
+  font-family: var(--mono);
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tt-agent-console > span:first-child {
+  color: var(--tt-green-hi);
+}
+
+/* ----- Chat (right) ----- */
+
+.tt-agent-chat {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.tt-agent-log {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+  padding: 16px 16px 12px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 22px);
+  mask-image: linear-gradient(180deg, transparent, #000 22px);
+}
+
+.tt-agent-msg {
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.tt-agent-user {
+  align-self: flex-end;
+  max-width: 88%;
+  padding: 10px 14px;
+  border: 1px solid rgba(70, 201, 138, 0.28);
+  border-radius: 14px 14px 4px 14px;
+  background: linear-gradient(180deg, rgba(70, 201, 138, 0.16), rgba(45, 125, 86, 0.12));
+  color: #eef7f2;
+}
+
+.tt-agent-think {
+  color: rgba(214, 228, 232, 0.6);
+  font-size: 12.5px;
+}
+
+.tt-agent-think-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: rgba(214, 228, 232, 0.72);
+  font-weight: 600;
+}
+
+.tt-agent-think p {
+  margin: 6px 0 0 6px;
+  padding-left: 14px;
+  border-left: 1px solid rgba(255, 255, 255, 0.12);
+  font-style: italic;
+  line-height: 1.55;
+}
+
+.tt-agent.is-thinking .tt-agent-think-head span {
+  background: linear-gradient(90deg, rgba(214, 228, 232, 0.45) 30%, #fff 50%, rgba(214, 228, 232, 0.45) 70%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: tt-agent-shimmer 1.4s linear infinite;
+}
+
+@keyframes tt-agent-shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: -150% 0; }
+}
+
+.tt-agent-tool {
+  padding: 9px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.03);
+  font-size: 12px;
+  transition: border-color 0.4s ease, background 0.4s ease, box-shadow 0.4s ease;
+}
+
+.tt-agent-tool-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #e8f0f3;
+}
+
+.tt-agent-tool-head em {
+  padding: 1px 7px;
+  border-radius: 5px;
+  background: rgba(127, 208, 216, 0.12);
+  color: #8fd3c8;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-style: normal;
+  font-weight: 600;
+}
+
+.tt-agent-tool-head code {
+  padding: 0;
+  background: none;
+  color: #e8f0f3;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.tt-agent-tool-state {
+  position: relative;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--tt-green-hi);
+}
+
+.tt-agent-tool-state::after {
+  content: "";
+  position: absolute;
+  left: 4.5px;
+  top: 2.5px;
+  width: 3.5px;
+  height: 6.5px;
+  border: solid #0b1418;
+  border-width: 0 1.8px 1.8px 0;
+  transform: rotate(45deg);
+}
+
+.tt-agent-tool.is-run .tt-agent-tool-state {
+  border: 2px solid rgba(250, 196, 80, 0.25);
+  border-top-color: #fac450;
+  background: none;
+  animation: tt-agent-spin 0.8s linear infinite;
+}
+
+.tt-agent-tool.is-run .tt-agent-tool-state::after { content: none; }
+
+.tt-agent-tool.is-run {
+  border-color: rgba(250, 196, 80, 0.35);
+  background: rgba(250, 196, 80, 0.05);
+  box-shadow: 0 0 18px -6px rgba(250, 196, 80, 0.4);
+}
+
+@keyframes tt-agent-spin {
+  to { transform: rotate(360deg); }
+}
+
+.tt-agent-tool-args {
+  margin: 5px 0 0 22px;
+  color: rgba(214, 228, 232, 0.5);
+  font-family: var(--mono);
+  font-size: 11px;
+}
+
+.tt-agent-tool-args b {
+  color: #f3d48a;
+  font-weight: 500;
+}
+
+.tt-agent-tool-out {
+  margin: 4px 0 0 22px;
+  color: rgba(166, 240, 200, 0.85);
+  font-size: 11.5px;
+}
+
+.tt-agent-tool-bar {
+  height: 3px;
+  margin: 7px 0 2px 22px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.tt-agent-tool-bar i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #46c98a, #fac450);
+  box-shadow: 0 0 10px rgba(250, 196, 80, 0.6);
+  transform-origin: 0 50%;
+}
+
+.tt-agent-reply {
+  padding: 12px 14px;
+  border: 1px solid rgba(250, 196, 80, 0.3);
+  border-radius: 14px 14px 14px 4px;
+  background:
+    radial-gradient(80% 120% at 0% 0%, rgba(250, 196, 80, 0.1), transparent 60%),
+    rgba(255, 255, 255, 0.03);
+  color: rgba(232, 240, 243, 0.86);
+}
+
+.tt-agent-reply p { margin: 0; }
+
+.tt-agent-reply strong {
+  color: #ffe3a1;
+}
+
+.tt-agent-reply ul {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tt-agent-reply li {
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #e8f0f3;
+  font-size: 12.5px;
+  font-weight: 650;
+}
+
+.tt-agent-reply li small {
+  display: block;
+  color: rgba(214, 228, 232, 0.5);
+  font-size: 10.5px;
+  font-weight: 500;
+}
+
+.tt-agent-input {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+  height: 50px;
+  margin: 0 14px 14px;
+  padding: 0 8px 0 16px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(214, 228, 232, 0.4);
+  font-size: 13.5px;
+}
+
+.tt-agent-input .tt-agent-send {
+  margin-left: auto;
+}
+
+.tt-agent-send {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(232, 240, 243, 0.7);
+}
+
+/* ----- The big prompt field ----- */
+
+.tt-agent-hero {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 3;
+  display: none;
+  flex-direction: column;
+  width: min(880px, 92%);
+  padding: 26px 30px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 26px;
+  background:
+    radial-gradient(70% 120% at 0% 0%, rgba(70, 201, 138, 0.12), transparent 60%),
+    linear-gradient(180deg, rgba(24, 36, 44, 0.92), rgba(13, 22, 28, 0.94));
+  box-shadow:
+    0 40px 90px -40px rgba(0, 0, 0, 0.9),
+    0 0 0 6px rgba(70, 201, 138, 0.05),
+    0 0 60px -12px rgba(70, 201, 138, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transform: translate(-50%, -50%);
+  overflow: hidden;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.tt-agent-hero-label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #8fd3c8;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.tt-agent-hero-text {
+  min-height: 2.7em;
+  margin: 14px 0 18px;
+  color: #f2f7f8;
+  font-size: clamp(22px, 2.3vw, 30px);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+}
+
+.tt-agent-ph {
+  color: rgba(214, 228, 232, 0.35);
+}
+
+.tt-agent-hero-foot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.tt-agent-hero-hint {
+  margin-right: auto;
+  color: rgba(214, 228, 232, 0.45);
+  font-size: 13px;
+}
+
+.tt-agent-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-bottom-width: 3px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(232, 240, 243, 0.75);
+  font-family: var(--mono);
+  font-size: 12px;
+  transition: transform 0.12s ease, border-bottom-width 0.12s ease, box-shadow 0.3s ease, color 0.3s ease;
+}
+
+.tt-agent-hero .tt-agent-send {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  transition: background 0.3s ease, color 0.3s ease, box-shadow 0.3s ease, transform 0.15s ease;
+}
+
+.tt-agent-hero .tt-agent-send svg {
+  width: 18px;
+  height: 18px;
+}
+
+.tt-agent-hero.is-ready .tt-agent-send {
+  background: linear-gradient(180deg, #5fd89c, #2d9d66);
+  color: #06140d;
+  box-shadow: 0 0 22px rgba(70, 201, 138, 0.5);
+}
+
+.tt-agent-hero.is-press .tt-agent-key {
+  transform: translateY(2px);
+  border-bottom-width: 1px;
+  color: #c8f5dc;
+  box-shadow: 0 0 18px rgba(70, 201, 138, 0.45);
+}
+
+.tt-agent-hero.is-press .tt-agent-send {
+  transform: scale(0.9);
+}
+
+.tt-agent-hero > * {
+  transition: opacity 0.3s ease;
+}
+
+.tt-agent-hero.is-morph > * {
+  opacity: 0;
+}
+
+/* ----- Agent cursor ----- */
+
+.tt-agent-cursor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 4;
+  display: none;
+  align-items: flex-start;
+  gap: 2px;
+  pointer-events: none;
+  transition: transform 0.9s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.4s ease;
+}
+
+.tt-agent-cursor svg {
+  width: 22px;
+  height: 22px;
+  fill: #fff;
+  stroke: #0b1418;
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.5));
+}
+
+.tt-agent-cursor span {
+  margin-top: 16px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--tt-green-hi);
+  color: #06140d;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* ----- Track below the stage ----- */
+
+.tt-agent-track {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 14px;
+}
+
+.tt-agent-track ol {
+  display: flex;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: st;
+}
+
+.tt-agent-track li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px 5px 6px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  color: rgba(214, 228, 232, 0.42);
+  font-size: 12px;
+  font-weight: 600;
+  transition: color 0.4s ease, border-color 0.4s ease, background 0.4s ease;
+}
+
+.tt-agent-track li::before {
+  counter-increment: st;
+  content: counter(st);
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.07);
+  font-family: var(--mono);
+  font-size: 10px;
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+.tt-agent-track li.is-on {
+  border-color: rgba(70, 201, 138, 0.35);
+  background: rgba(70, 201, 138, 0.08);
+  color: #e8f0f3;
+}
+
+.tt-agent-track li.is-on::before {
+  background: var(--tt-green-hi);
+  color: #06140d;
+}
+
+.tt-agent-replay {
+  display: none;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 13px;
+  border: 1px solid rgba(250, 196, 80, 0.35);
+  border-radius: 999px;
+  background: rgba(250, 196, 80, 0.08);
+  color: #f3d48a;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tt-agent-replay svg {
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tt-agent-replay:hover {
+  background: rgba(250, 196, 80, 0.16);
+}
+
+/* ----- States set by tt-agent.js ----- */
+
+.tt-agent.is-live .tt-agent-hero { display: flex; }
+.tt-agent.is-live .tt-agent-cursor { display: flex; opacity: 0; }
+.tt-agent.is-live .tt-agent-cursor.is-on { opacity: 1; }
+.tt-agent.is-live ~ .tt-agent-track .tt-agent-replay { display: inline-flex; opacity: 0; pointer-events: none; transition: opacity 0.4s ease; }
+.tt-agent.is-live.is-end ~ .tt-agent-track .tt-agent-replay { opacity: 1; pointer-events: auto; }
+
+.tt-agent.is-live:not(.is-win) .tt-agent-win {
+  opacity: 0;
+  transform: scale(0.94) translateY(16px);
+  filter: blur(6px);
+}
+
+.tt-agent.is-live.is-docked .tt-agent-hero { display: none; }
+.tt-agent.is-live:not(.is-docked) .tt-agent-input { opacity: 0; }
+
+.tt-agent.is-live [data-agent-step]:not(.is-in) { display: none; }
+
+.tt-agent.is-live [data-agent-step].is-in {
+  animation: tt-agent-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes tt-agent-in {
+  from { opacity: 0; transform: translateY(10px); filter: blur(3px); }
+}
+
+.tt-agent.is-live .tt-agent-tool:not(.is-done) .tt-agent-tool-out { display: none; }
+.tt-agent.is-live .tt-agent-tool .tt-agent-tool-out { animation: tt-agent-in 0.4s ease both; }
+.tt-agent.is-live .tt-agent-tool.is-done .tt-agent-tool-bar { display: none; }
+.tt-agent.is-live .tt-agent-think:not(.is-open) p { display: none; }
+.tt-agent.is-live:not(.is-ran) [data-agent-tab="fig"] { opacity: 0; }
+.tt-agent.is-live:not(.is-ran) .tt-agent-console [data-agent-console] { opacity: 0; }
+.tt-agent.is-live .tt-agent-console [data-agent-console] { transition: opacity 0.4s ease; }
+
+/* ----- Phones and narrow windows ----- */
+
+@media (max-width: 860px) {
+  .tt-mcp-live .tt-mcp-hero h2 { font-size: clamp(34px, 9vw, 44px); }
+  .tt-mcp-live .tt-mcp-hero .tt-lead { font-size: 15.5px; }
+
+  .tt-agent { --agent-h: 720px; }
+
+  .tt-agent-body {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 280px minmax(0, 1fr);
+  }
+
+  .tt-agent-editor {
+    border-right: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  }
+
+  .tt-agent-code { font-size: 11px; }
+  .tt-agent-tab { padding: 0 9px; font-size: 11px; white-space: nowrap; }
+  .tt-agent-tab svg { display: none; }
+  .tt-agent-code .ln::before { width: 26px; margin-right: 10px; }
+  .tt-agent-title { display: none; }
+  .tt-agent-reply ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .tt-agent-hero { padding: 20px 20px 16px; }
+  .tt-agent-hero-text { font-size: 20px; min-height: 4.1em; }
+  .tt-agent-hero-hint { display: none; }
+
+  .tt-agent-track { flex-wrap: wrap; gap: 10px; }
+  .tt-agent-track ol { flex-wrap: wrap; justify-content: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tt-agent-cam,
+  .tt-agent-win,
+  .tt-agent-code,
+  .tt-agent-fig { transition: none; }
+}

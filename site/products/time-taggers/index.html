@@ -216,35 +216,119 @@
       </div>
     </section>
 
-    <section class="tt-section tt-dark tt-mcp-section" id="mcp">
+    <section class="tt-section tt-dark tt-mcp-section tt-mcp-live" id="mcp">
       <div class="tt-wrap">
-        <div class="tt-mcp-head tt-reveal">
+        <div class="tt-mcp-head tt-mcp-hero tt-reveal">
           <div class="tt-kicker">Nexatom MCP</div>
           <h2>Ask for an experiment. <span>The AI runs your time tagger.</span></h2>
-          <p class="tt-lead">The Nexatom MCP server connects an AI assistant to your time tagger. Describe the measurement in plain language and the agent finds the device, sets up the inputs, runs the acquisition and plots the result in MATLAB or Jupyter.</p>
+          <p class="tt-lead">Describe a measurement in plain language. An AI agent runs the time tagger through Nexatom MCP and plots it in MATLAB.</p>
         </div>
-        <div class="tt-mcp">
-          <div class="tt-prompt tt-beam tt-reveal" data-typed="Measure the second-order correlation between channels 1 and 2 with 1 ns bin width and plot it in MATLAB.">
-            <div class="tt-prompt-label"><span class="tt-live-dot"></span>Your prompt</div>
-            <p class="tt-prompt-text">Measure the second-order correlation between channels 1 and 2 with 1 ns bin width and plot it in MATLAB.</p>
-            <ol class="tt-steps">
-              <li><b>Discover the time tagger</b><small>Finds the UTT over USB and opens a session through MCP</small></li>
-              <li><b>Configure inputs 1 &amp; 2</b><small>Sets threshold, edge and delay on each input</small></li>
-              <li><b>Acquire and correlate</b><small>Streams time tags and computes g&sup2;(&tau;) with 1 ns bins</small></li>
-              <li><b>Plot the result in MATLAB</b><small>Fits the dip and reports g&sup2;(0) = 0.14</small></li>
-            </ol>
+
+        <div class="tt-agent tt-reveal" data-agent>
+          <div class="tt-agent-hero" aria-hidden="true">
+            <div class="tt-agent-hero-label"><span class="tt-live-dot"></span>Ask the agent</div>
+            <p class="tt-agent-hero-text"><span class="tt-agent-ph">Describe an experiment&hellip;</span></p>
+            <div class="tt-agent-hero-foot">
+              <span class="tt-agent-hero-hint">Nexatom MCP &middot; UTT810 connected</span>
+              <kbd class="tt-agent-key">Enter <b>&#8629;</b></kbd>
+              <span class="tt-agent-send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span>
+            </div>
           </div>
-          <figure class="tt-plotwin tt-mcp-result tt-reveal">
-            <div class="tt-plotwin-bar"><span class="tt-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="tt-plotwin-app">MATLAB &middot; correlation_ch1_ch2</span><em>Simulated data</em></div>
-            <div class="tt-plotwin-title">g&sup2;(&tau;) between inputs 1 and 2 &middot; 1 ns bins</div>
-            <div class="tt-plotwin-plot"><canvas data-chart="g2live" role="img" aria-label="Plotted result: second-order correlation between inputs 1 and 2 in 1 nanosecond bins, with a dip to 0.14 at zero delay"></canvas></div>
-            <figcaption class="tt-plotwin-foot tt-mcp-result-foot">
-              <span><small>Result</small><strong>g&sup2;(0) = 0.14</strong></span>
-              <span><small>Inputs</small><strong>1 &times; 2</strong></span>
-              <span><small>Tool calls</small><strong>4</strong></span>
-              <span><small>Your effort</small><strong>1 sentence</strong></span>
-            </figcaption>
-          </figure>
+
+          <div class="tt-agent-cam">
+            <div class="tt-agent-win">
+              <div class="tt-agent-bar">
+                <span class="tt-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="tt-agent-title">AI agent &middot; Nexatom MCP</span>
+                <span class="tt-agent-status"><i></i><span data-agent-status>Done</span></span>
+              </div>
+              <div class="tt-agent-body">
+                <div class="tt-agent-editor">
+                  <div class="tt-agent-tabs">
+                    <span class="tt-agent-tab is-on" data-agent-tab="code"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>g2_ch1_ch2.m</span>
+                    <span class="tt-agent-tab" data-agent-tab="fig"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 16l4-5 4 3 6-8"/></svg>Figure 1</span>
+                    <span class="tt-agent-run" data-agent-run><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Run</span>
+                  </div>
+                  <div class="tt-agent-pane">
+<pre class="tt-agent-code" aria-label="MATLAB script written by the agent"><code><span class="ln"><span class="c">% g2(tau) between inputs 1 and 2, 1 ns bins</span></span>
+<span class="ln">data = <span class="f">load</span>(<span class="s">"g2_ch1_ch2.mat"</span>);   <span class="c">% saved by Nexatom MCP</span></span>
+<span class="ln">tau  = data.tau_ns;               <span class="c">% -30 ... 30 ns</span></span>
+<span class="ln">g2   = data.counts / data.norm;</span>
+<span class="ln"></span>
+<span class="ln"><span class="f">figure</span>(<span class="s">"Color"</span>, <span class="s">"k"</span>);</span>
+<span class="ln"><span class="f">plot</span>(tau, g2, <span class="s">".-"</span>, <span class="s">"Color"</span>, [<span class="n">0.27</span> <span class="n">0.79</span> <span class="n">0.54</span>]);</span>
+<span class="ln"><span class="f">xlabel</span>(<span class="s">"Detection-time difference (ns)"</span>);</span>
+<span class="ln"><span class="f">ylabel</span>(<span class="s">"g^{(2)}(\tau)"</span>);</span>
+<span class="ln"><span class="f">fprintf</span>(<span class="s">"g2(0) = %.2f\n"</span>, g2(tau == <span class="n">0</span>));</span></code></pre>
+                    <figure class="tt-agent-fig">
+                      <figcaption>g&sup2;(&tau;) between inputs 1 and 2 &middot; 1 ns bins</figcaption>
+                      <div class="tt-agent-plot"><canvas data-chart="g2live" role="img" aria-label="Plotted result: second-order correlation between inputs 1 and 2 in 1 nanosecond bins, with a dip to 0.14 at zero delay"></canvas></div>
+                    </figure>
+                  </div>
+                  <div class="tt-agent-console"><span>&gt;&gt;</span> <span data-agent-console>g2_ch1_ch2 &nbsp; g2(0) = 0.14</span></div>
+                </div>
+
+                <div class="tt-agent-chat">
+                  <div class="tt-agent-log">
+                    <div class="tt-agent-msg tt-agent-user" data-agent-step="user">Measure the second-order correlation between channels 1 and 2 with 1 ns bin width and plot it in MATLAB.</div>
+                    <div class="tt-agent-think" data-agent-step="think">
+                      <div class="tt-agent-think-head"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0-3.5 10.9V17h7v-3.1A6 6 0 0 0 12 3zM9.5 20h5"/></svg><span data-agent-think-label>Thought for 2 s</span></div>
+                      <p>The user wants g&sup2;(&tau;) for inputs 1 and 2 in 1 ns bins. Find the time tagger, set both inputs, record the correlation over &plusmn;30 ns, then plot it in MATLAB.</p>
+                    </div>
+                    <div class="tt-agent-tool" data-agent-step="tool">
+                      <div class="tt-agent-tool-head"><span class="tt-agent-tool-state"></span><em>nexatom</em><code>find_devices</code></div>
+                      <div class="tt-agent-tool-out">UTT810 found on USB 3, session open</div>
+                    </div>
+                    <div class="tt-agent-tool" data-agent-step="tool">
+                      <div class="tt-agent-tool-head"><span class="tt-agent-tool-state"></span><em>nexatom</em><code>configure_inputs</code></div>
+                      <div class="tt-agent-tool-args">inputs <b>[1, 2]</b> &middot; threshold <b>0.5 V</b> &middot; edge <b>rising</b></div>
+                      <div class="tt-agent-tool-out">Inputs 1 and 2 ready</div>
+                    </div>
+                    <div class="tt-agent-tool" data-agent-step="tool" data-agent-progress>
+                      <div class="tt-agent-tool-head"><span class="tt-agent-tool-state"></span><em>nexatom</em><code>measure_correlation</code></div>
+                      <div class="tt-agent-tool-args">start <b>1</b> &middot; stop <b>2</b> &middot; bin <b>1 ns</b> &middot; range <b>&plusmn;30 ns</b> &middot; <b>10 s</b></div>
+                      <div class="tt-agent-tool-bar"><i></i></div>
+                      <div class="tt-agent-tool-out">61 bins saved to g2_ch1_ch2.mat</div>
+                    </div>
+                    <div class="tt-agent-tool" data-agent-step="tool" data-agent-code>
+                      <div class="tt-agent-tool-head"><span class="tt-agent-tool-state"></span><em>matlab</em><code>write_script</code></div>
+                      <div class="tt-agent-tool-out">g2_ch1_ch2.m, 10 lines</div>
+                    </div>
+                    <div class="tt-agent-tool" data-agent-step="tool" data-agent-runstep>
+                      <div class="tt-agent-tool-head"><span class="tt-agent-tool-state"></span><em>matlab</em><code>run_script</code></div>
+                      <div class="tt-agent-tool-out">Figure 1 plotted</div>
+                    </div>
+                    <div class="tt-agent-msg tt-agent-reply" data-agent-step="reply">
+                      <p><strong>g&sup2;(0) = 0.14</strong> at zero delay, well below 0.5, so the source is emitting single photons. The plot is open in MATLAB.</p>
+                      <ul>
+                        <li><small>Inputs</small>1 &times; 2</li>
+                        <li><small>Bins</small>1 ns</li>
+                        <li><small>Tool calls</small>5</li>
+                        <li><small>Your effort</small>1 sentence</li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="tt-agent-input">
+                    <span class="tt-agent-ph">Ask a follow-up&hellip;</span>
+                    <span class="tt-agent-send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="tt-agent-cursor" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6.2 1.6L10 19z"/></svg><span>AI agent</span></div>
+          </div>
+        </div>
+
+        <div class="tt-agent-track" aria-hidden="true">
+          <ol>
+            <li>Prompt</li>
+            <li>Thinking</li>
+            <li>MCP tools</li>
+            <li>Code</li>
+            <li>Run</li>
+            <li>Plot</li>
+          </ol>
+          <button type="button" class="tt-agent-replay" data-agent-replay tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v5h5"/></svg>Replay</button>
         </div>
       </div>
     </section>
@@ -594,6 +678,7 @@ device.<span class="f">enable_system</span>(<span class="k">true</span>);</pre>
   <script src="../../assets/js/tt-charts.js"></script>
   <script src="../../assets/js/image-lightbox.js"></script>
   <script type="module" src="../../assets/js/tt-story.js"></script>
+  <script src="../../assets/js/tt-agent.js"></script>
   <script type="module" src="../../assets/js/tt-setup.js"></script>
 </body>
 </html>
