@@ -86,13 +86,18 @@ def main(site):
              '    <div class="tt-trusted-viewport">\n      <div class="tt-trusted-track">\n'
              + col(False) + col(True) +
              '      </div>\n    </div>\n  </aside>\n')
-    # The family page and the three model pages (build_product_pages.py copies it too).
+    # Inside the first screen of the family page (its sticky story stage) and of the three
+    # model pages (their hero), so it stays with that screen and scrolls away with it.
     tt = site / 'products/time-taggers'
     for page in [tt / 'index.html'] + sorted(tt.glob('*/index.html')):
         s = page.read_text()
-        s = re.sub(r'  <aside class="tt-trusted".*?</aside>\n', '', s, flags=re.S)
-        assert s.count('  </main>\n') == 1, page
-        s = s.replace('  </main>\n', '  </main>\n' + aside)
+        s = re.sub(r' *<aside class="tt-trusted".*?</aside>\n', '', s, flags=re.S)
+        for anchor, pad in (('      <div class="tt-story-sticky">\n', '        '), ('    <section class="tt-hero">\n', '      ')):
+            if anchor in s:
+                s = s.replace(anchor, anchor + ''.join(pad[:-2] + l + '\n' if l else '\n' for l in aside.rstrip('\n').split('\n')), 1)
+                break
+        else:
+            raise SystemExit('no hero found in %s' % page)
         page.write_text(s)
     print('trusted: %d users' % len(USERS))
 

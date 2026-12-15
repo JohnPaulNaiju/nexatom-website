@@ -373,10 +373,6 @@ def build(slug, m):
     </section>
 ''' % (h, p, actions(acts, '            '), m['channels']))
     s.append('  </main>\n')
-    # The vertical Trusted by strip, shared with the family page (written by make_trusted.py).
-    trusted = re.search(r'  <aside class="tt-trusted".*?</aside>\n', FAMILY, re.S)
-    if trusted:
-        s.append(trusted.group(0))
     s.append(FOOTER)
     s.append('</body>\n</html>\n')
     html = ''.join(s)
@@ -401,5 +397,7 @@ for slug, m in MODELS.items():
 
 # Shared header/footer from apply_chrome.py (keeps generated pages in step with the rest of the site).
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import make_trusted
+make_trusted.main(SITE)  # the Trusted by strip in each hero
 import apply_chrome
 apply_chrome.main(SITE)

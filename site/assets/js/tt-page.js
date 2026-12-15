@@ -81,7 +81,6 @@
     var railFill = rail.querySelector('.tt-rail-track i');
     var railPct = rail.querySelector('.tt-rail-pct');
     var tops = [], railIdx = -1, railQueued = false;
-    var trusted = document.querySelector('.tt-trusted');
     var measureRail = function () {
       tops = railSecs.map(function (sec) { return sec.getBoundingClientRect().top + window.scrollY; });
       drawRail();
@@ -105,7 +104,6 @@
         if (i === idx) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
       });
       rail.classList.toggle('is-dark', railSecs[idx].classList.contains('tt-dark'));
-      if (trusted) trusted.classList.toggle('is-dark', railSecs[idx].classList.contains('tt-dark'));
     };
     window.addEventListener('scroll', function () {
       if (!railQueued) { railQueued = true; requestAnimationFrame(drawRail); }
