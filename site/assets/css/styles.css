@@ -2305,18 +2305,39 @@ html:not(.js) .has-menu:hover .nav-menu {
   list-style: none;
 }
 
-.home-trusted-row img {
-  display: block;
-  width: auto;
-  height: 38px;
-  opacity: 0.62;
-  filter: grayscale(1);
-  transition: opacity 0.25s ease, filter 0.25s ease;
+/* Each user: the logo in grey ink, then its name. */
+.home-trusted-row li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  opacity: 0.85;
+  transition: opacity 0.25s ease;
 }
 
-.home-trusted-row img:hover {
-  opacity: 0.9;
-  filter: none;
+.home-trusted-row li:hover { opacity: 1; }
+
+.home-trusted-row img {
+  display: block;
+  flex: none;
+  width: auto;
+  height: 42px;
+}
+
+.home-trusted-row span {
+  max-width: 17ch;
+  color: #4f5d64;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.005em;
+}
+
+/* Short names (the time tagger pages on phones and tablets). */
+.home-trusted-row.is-short span {
+  max-width: none;
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
 }
 
 @keyframes home-trusted {
@@ -2331,7 +2352,9 @@ html:not(.js) .has-menu:hover .nav-menu {
 
 @media (max-width: 860px) {
   .page:not(.tt-main) .home-hero { min-height: 0; }
-  .home-trusted-row img { height: 28px; }
+  .home-trusted-row img { height: 32px; }
+  .home-trusted-row span { font-size: 12px; }
+  .home-trusted-row.is-short span { font-size: 13.5px; }
   .home-trusted-label { font-size: 10.5px; letter-spacing: 0.08em; }
 }
 

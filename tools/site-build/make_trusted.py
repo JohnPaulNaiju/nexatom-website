@@ -1,19 +1,29 @@
-"""Write the "Trusted by" name marks and the two strips that show them.
+"""Write the two "Trusted by" strips: logo + full name on the home page, logo + short name on
+the time tagger pages.
 
     python3 tools/site-build/make_trusted.py "$PWD/site"
     python3 tools/site-build/apply_chrome.py "$PWD/site"   # refresh the ?v= fingerprints
 
-Edit USERS to add or reorder a user. The SVGs in assets/images/trusted/ are typeset name
-marks; to use an official logo instead, replace that user's SVG with the logo file (keep the
-name, or change `file` here) and run this again so the width/height attributes are right.
-Widths are measured Helvetica widths at the sizes used below.
+Edit USERS to add or reorder a user. Each user's logo is assets/images/trusted/logos/<stem>.png:
+the official logo in one grey ink (#5b6870) on a transparent background, 160px tall, cropped
+to its edges. Each was drawn on white, then every pixel became that grey with alpha
+min(1, (1 - luminance - 0.04) * 1.7), so white goes transparent and dark parts solid.
+Sources (December 2026):
+  rri           www.rri.res.in/sites/default/files/rrilogo2.png
+  iisc          www.iisc.ac.in/wp-content/uploads/2019/08/IISc_Logo-1.jpg (2019 brand logo)
+  iit-madras    commons.wikimedia.org/wiki/File:IIT_Madras_Logo_(Black_and_White).svg
+  igcar         www.igcar.gov.in/images/igcarnew.png
+  csir-npl      en.wikipedia.org/wiki/File:Logo_NPL_india.svg
+  quanfluence   quanfluence.com/wp-content/uploads/2024/12/favicon-1.png (symbol)
+  iit-kharagpur en.wikipedia.org/wiki/File:IIT_Kharagpur_Logo.svg The home page shows logo + full name; the time tagger pages show logo +
+short name. Run this again after changing a logo so the width/height attributes are right.
 """
 import re
+import struct
 import sys
 from pathlib import Path
 
-# short name, lines of the full name, file stem, alt text, short name width (26px bold),
-# widest full-name line (11.5px)
+# short name, lines of the full name, file stem, full name, (unused) widths
 USERS = [
     ('RRI', ['Raman Research', 'Institute'], 'rri', 'Raman Research Institute', 45, 90),
     ('IISc', ['Indian Institute', 'of Science'], 'iisc', 'Indian Institute of Science', 47, 75),
@@ -24,46 +34,38 @@ USERS = [
     ('IIT', ['Indian Institute of', 'Technology Kharagpur'], 'iit-kharagpur', 'IIT Kharagpur', 31, 116),
 ]
 
-# Names in the narrow time tagger strip that replace short name + full name.
+# Short names on the time tagger pages, where they differ from the first column.
 SIDE = {'iit-madras': 'IIT Madras', 'iit-kharagpur': 'IIT Kharagpur', 'csir-npl': 'CSIR&#8209;NPL'}  # non-breaking hyphen
 
-INK = '#1c2a31'
-FONT = 'Helvetica, Arial, sans-serif'
-H = 48
+LOGO_H = 80   # px, the height every logo file is rendered at
 
 
-def svg(abbr, lines, alt, aw, nw):
-    if not lines:
-        w = aw + 2
-        body = '<text x="0" y="33" font-family="%s" font-size="26" font-weight="700" letter-spacing="-0.3" fill="%s">%s</text>' % (FONT, INK, abbr)
-    else:
-        x = aw + 13
-        w = x + 12 + nw + 2
-        body = ('<text x="0" y="33" font-family="%s" font-size="26" font-weight="700" letter-spacing="-0.3" fill="%s">%s</text>'
-                '<rect x="%d" y="11" width="1.2" height="27" fill="%s" opacity="0.35"/>' % (FONT, INK, abbr, x, INK))
-        for i, line in enumerate(lines):
-            body += '<text x="%d" y="%d" font-family="%s" font-size="11.5" fill="%s" opacity="0.78">%s</text>' % (
-                x + 12, 22 + i * 14, FONT, INK, line)
-    return w, '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" width="%d" height="%d"><title>%s</title>%s</svg>\n' % (
-        w, H, w, H, alt, body)
+def logo(site, stem):
+    """The logo's served path below assets/ and its width at LOGO_H."""
+    rel = 'assets/images/trusted/logos/%s.png' % stem
+    with open(Path(site) / rel, 'rb') as f:
+        w, h = struct.unpack('>II', f.read(24)[16:24])
+    return rel, round(w * LOGO_H / h)
+
+
+def full_name(lines, alt):
+    return ' '.join(lines) if lines else alt
 
 
 def main(site):
     site = Path(site)
-    out = site / 'assets/images/trusted'
-    out.mkdir(parents=True, exist_ok=True)
-    sizes = {}
-    for abbr, lines, stem, alt, aw, nw in USERS:
-        w, text = svg(abbr, lines, alt, aw, nw)
-        (out / (stem + '.svg')).write_text(text)
-        sizes[stem] = w
 
-    # Home: a horizontal marquee in the hero (two copies of the row for a seamless loop).
-    def row(hidden, prefix=''):
-        items = ''.join(
-            '            <li><img src="%sassets/images/trusted/%s.svg" alt="%s" width="%d" height="%d" loading="lazy" decoding="async"></li>\n'
-            % (prefix, stem, '' if hidden else alt, sizes[stem], H) for _, _, stem, alt, _, _ in USERS)
-        return '          <ul class="home-trusted-row"%s>\n%s          </ul>\n' % (' aria-hidden="true"' if hidden else '', items)
+    # Home: a horizontal marquee in the hero (two copies of the row for a seamless loop),
+    # logo + full name. The time tagger phone strip uses the same row with short names.
+    def row(hidden, prefix='', short=False):
+        items = ''
+        for abbr, lines, stem, alt, _, _ in USERS:
+            rel, w = logo(site, stem)
+            name = SIDE.get(stem, abbr) if short else full_name(lines, alt)
+            items += ('            <li><img src="%s%s" alt="" width="%d" height="%d" loading="lazy" decoding="async">'
+                      '<span>%s</span></li>\n' % (prefix, rel, w, LOGO_H, name))
+        return '          <ul class="home-trusted-row%s"%s>\n%s          </ul>\n' % (
+            ' is-short' if short else '', ' aria-hidden="true"' if hidden else '', items)
 
     home = site / 'index.html'
     s = home.read_text()
@@ -77,20 +79,23 @@ def main(site):
     def col(hidden):
         items = ''
         for abbr, lines, stem, alt, _, _ in USERS:
-            name = '' if not lines or stem in SIDE and stem != 'csir-npl' else '<span class="tt-trusted-name">%s</span>' % ' '.join(lines)
-            items += '          <li><span class="tt-trusted-abbr">%s</span>%s</li>\n' % (SIDE.get(stem, abbr), name)
+            rel, w = logo(site, stem)
+            items += ('          <li title="%s"><img src="%s%s" alt="" width="%d" height="%d" loading="lazy" decoding="async">'
+                      '<span class="tt-trusted-abbr">%s</span></li>\n' % (alt, PREFIX, rel, w, LOGO_H, SIDE.get(stem, abbr)))
         return '        <ul class="tt-trusted-list"%s>\n%s        </ul>\n' % (' aria-hidden="true"' if hidden else '', items)
 
-    aside = ('  <aside class="tt-trusted" aria-label="Trusted by">\n'
-             '    <p class="tt-trusted-label">Trusted by</p>\n'
-             '    <div class="tt-trusted-viewport">\n      <div class="tt-trusted-track">\n'
-             + col(False) + col(True) +
-             '      </div>\n    </div>\n  </aside>\n')
     # Pinned to the left edge of the window on the family page and the three model pages
     # (build_product_pages.py runs this too). It sits at body level, after </main>, so no
     # scrolling container or transform can carry it along.
     tt = site / 'products/time-taggers'
     for page in [tt / 'index.html'] + sorted(tt.glob('*/index.html')):
+        global PREFIX
+        PREFIX = '../' * (len(page.relative_to(site).parts) - 1)
+        aside = ('  <aside class="tt-trusted" aria-label="Trusted by">\n'
+                 '    <p class="tt-trusted-label">Trusted by</p>\n'
+                 '    <div class="tt-trusted-viewport">\n      <div class="tt-trusted-track">\n'
+                 + col(False) + col(True) +
+                 '      </div>\n    </div>\n  </aside>\n')
         s = page.read_text()
         s = re.sub(r' *<aside class="tt-trusted".*?</aside>\n', '', s, flags=re.S)
         assert s.count('  </main>\n') == 1, page
@@ -103,7 +108,7 @@ def main(site):
                  '        <div class="tt-wrap home-trusted">\n'
                  '        <p class="home-trusted-label">Trusted by research groups and industry teams</p>\n'
                  '        <div class="home-trusted-viewport">\n        <div class="home-trusted-track">\n'
-                 + row(False, prefix) + row(True, prefix) +
+                 + row(False, prefix, True) + row(True, prefix, True) +
                  '        </div>\n        </div>\n        </div>\n      </aside>\n')
         s = re.sub(r' *<aside class="tt-trusted-strip".*?</aside>\n', '', s, flags=re.S)
         start = s.index('<main')
