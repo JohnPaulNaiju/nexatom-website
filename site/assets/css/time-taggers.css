@@ -5998,6 +5998,22 @@ main.page.tt-main {
   }
 }
 
+/* Phones and tablets: the home page's horizontal strip, right after the first section. */
+.tt-trusted-strip {
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(180deg, var(--soft), #fff);
+}
+
+.tt-trusted-strip .home-trusted {
+  border-top: 0;
+  padding-top: 22px;
+  padding-bottom: 22px;
+}
+
+@media (min-width: 1024px) and (min-height: 600px) {
+  .tt-trusted-strip { display: none; }
+}
+
 /* Over dark sections */
 .tt-trusted { transition: color 0.35s ease; }
 .tt-trusted.is-dark::after { background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.14) 25%, rgba(255, 255, 255, 0.14) 75%, transparent); }

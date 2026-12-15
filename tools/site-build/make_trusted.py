@@ -59,10 +59,10 @@ def main(site):
         sizes[stem] = w
 
     # Home: a horizontal marquee in the hero (two copies of the row for a seamless loop).
-    def row(hidden):
+    def row(hidden, prefix=''):
         items = ''.join(
-            '            <li><img src="assets/images/trusted/%s.svg" alt="%s" width="%d" height="%d" loading="lazy" decoding="async"></li>\n'
-            % (stem, '' if hidden else alt, sizes[stem], H) for _, _, stem, alt, _, _ in USERS)
+            '            <li><img src="%sassets/images/trusted/%s.svg" alt="%s" width="%d" height="%d" loading="lazy" decoding="async"></li>\n'
+            % (prefix, stem, '' if hidden else alt, sizes[stem], H) for _, _, stem, alt, _, _ in USERS)
         return '          <ul class="home-trusted-row"%s>\n%s          </ul>\n' % (' aria-hidden="true"' if hidden else '', items)
 
     home = site / 'index.html'
@@ -95,6 +95,19 @@ def main(site):
         s = re.sub(r' *<aside class="tt-trusted".*?</aside>\n', '', s, flags=re.S)
         assert s.count('  </main>\n') == 1, page
         s = s.replace('  </main>\n', '  </main>\n' + aside, 1)
+
+        # Phones and tablets: the home page's horizontal strip, right after the first section.
+        prefix = '../' * (len(page.relative_to(site).parts) - 1)
+        strip = ('    <aside class="tt-trusted-strip" aria-label="Trusted by">\n'
+                 '      <div class="tt-wrap home-trusted">\n'
+                 '        <p class="home-trusted-label">Trusted by research groups and industry teams</p>\n'
+                 '        <div class="home-trusted-viewport">\n        <div class="home-trusted-track">\n'
+                 + row(False, prefix) + row(True, prefix) +
+                 '        </div>\n        </div>\n      </div>\n    </aside>\n')
+        s = re.sub(r'    <aside class="tt-trusted-strip".*?</aside>\n', '', s, flags=re.S)
+        start = s.index('<main')
+        end = s.index('    </section>\n', start) + len('    </section>\n')
+        s = s[:end] + strip + s[end:]
         page.write_text(s)
     print('trusted: %d users' % len(USERS))
 
