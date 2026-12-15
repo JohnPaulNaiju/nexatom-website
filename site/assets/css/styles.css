@@ -2480,16 +2480,16 @@ main.page :is(h1, h2) {
   .bhd-soon { flex-direction: column; align-items: flex-start; padding: 24px; }
 }
 
-/* Footer: the NEXΛTOM wordmark, redrawn from the logo, set huge across the bottom in a
-   faint white that fades downward. It sits behind the footer content, which is drawn
-   on top of it. */
+/* Footer: the NEXΛTOM wordmark, redrawn from the logo, set huge in the middle of the
+   footer in a faint white that fades downward. It sits behind the footer content,
+   which is drawn on top of it. */
 .footer-wordmark {
   position: absolute;
+  top: 50%;
   left: 50%;
-  bottom: clamp(10px, 2vw, 24px);
   z-index: 0;
   width: min(1160px, calc(100% - 48px));
-  transform: translateX(-50%);
+  transform: translate(-50%, -50%);
   pointer-events: none;
   user-select: none;
 }
