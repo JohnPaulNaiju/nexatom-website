@@ -1,6 +1,6 @@
 // Nexatom MCP, screen one: the agent at work.
-// A big prompt field types the request and presses Enter, then docks into the
-// composer of an agent window. The agent thinks, calls the MCP tools and writes
+// A big prompt field types the request and presses Enter; the words fly into the
+// agent window's chat as the user's message while the field dissolves into its composer. The agent thinks, calls the MCP tools and writes
 // the MATLAB script on the left; the view zooms onto Run, the agent clicks it,
 // zooms back out and the code area turns into the live plot (DEFS.g2live in
 // tt-charts.js, held with .is-held until Run). The markup is the finished state,
@@ -136,6 +136,9 @@
     hero.classList.remove('is-ready', 'is-press', 'is-morph');
     hero.getAnimations().forEach(function (a) { a.cancel(); });
     hero.removeAttribute('style');
+    heroText.removeAttribute('style');
+    user.removeAttribute('style');
+    root.querySelectorAll('.tt-agent-ghost').forEach(function (g) { g.remove(); });
     heroText.innerHTML = '<span class="tt-agent-ph">Describe an experiment&hellip;</span>';
     root.querySelectorAll('[data-agent-step]').forEach(function (el) {
       el.classList.remove('is-in', 'is-run', 'is-done', 'is-open');
@@ -179,26 +182,43 @@
     hero.classList.remove('is-press');
     setStatus('Working', true);
 
-    // 2. The field shrinks into the composer as the window comes in.
+    // 2. Send: the typed words lift out of the field and fly into the chat as the user's
+    //    message; the field itself fades away and the window's composer settles in below.
     var stage = root.getBoundingClientRect();
-    var h = hero.getBoundingClientRect();
-    var t = place(input);
-    hero.style.left = (h.left - stage.left) + 'px';
-    hero.style.top = (h.top - stage.top) + 'px';
-    hero.style.width = h.width + 'px';
-    hero.style.height = h.height + 'px';
-    hero.style.transform = 'none';
-    hero.classList.add('is-morph');
+    heroText.innerHTML = esc(PROMPT);
+    var src = heroText.getBoundingClientRect();
     root.classList.add('is-win');
-    var morph = hero.animate([
-      { left: (h.left - stage.left) + 'px', top: (h.top - stage.top) + 'px', width: h.width + 'px', height: h.height + 'px', borderRadius: '26px' },
-      { left: t.x + 'px', top: t.y + 'px', width: t.w + 'px', height: t.h + 'px', borderRadius: '14px' }
-    ], { duration: 950, easing: 'cubic-bezier(0.65, 0, 0.35, 1)', fill: 'forwards' });
-    await wait(950);
-    morph.cancel();
-    root.classList.add('is-docked');
+    user.style.animation = 'none';
+    user.style.opacity = '0';
     user.classList.add('is-in');
-    await wait(700);
+    var dst = place(user);
+    var ghost = heroText.cloneNode(true);
+    ghost.className = 'tt-agent-hero-text tt-agent-ghost';
+    ghost.style.left = (src.left - stage.left) + 'px';
+    ghost.style.top = (src.top - stage.top) + 'px';
+    ghost.style.width = src.width + 'px';
+    root.appendChild(ghost);
+    heroText.style.visibility = 'hidden';
+    // Land on the bubble's text box (inside its 10px x 14px padding and 1px border).
+    var k = (dst.w - 30) / src.width;
+    var dx = dst.x + 15 - (src.left - stage.left), dy = dst.y + 11 - (src.top - stage.top);
+    ghost.animate([
+      { transform: 'none', opacity: 1 },
+      { opacity: 1, offset: 0.62 },
+      { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + k + ')', opacity: 0 }
+    ], { duration: 900, easing: 'cubic-bezier(0.65, 0, 0.35, 1)', fill: 'forwards' });
+    hero.classList.add('is-morph');
+    hero.animate([
+      { opacity: 1, transform: 'translate(-50%, -50%)', filter: 'blur(0)' },
+      { opacity: 0, transform: 'translate(-50%, calc(-50% + 28px)) scale(0.97)', filter: 'blur(6px)' }
+    ], { duration: 520, easing: 'ease-in', fill: 'forwards' });
+    await wait(540);
+    root.classList.add('is-docked');
+    user.style.transition = 'opacity 0.35s ease';
+    user.style.opacity = '';
+    await wait(380);
+    ghost.remove();
+    await wait(600);
 
     // 3. Thinking.
     setTrack(1);

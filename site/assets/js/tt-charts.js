@@ -794,7 +794,7 @@
   };
 
   // The MCP result: g2 between inputs 1 and 2 with 1 ns bins, in the dark theme. It waits for the typed
-  // prompt to finish, plots in, then keeps refining as the acquisition continues.
+  // prompt to finish, draws in once and then holds still (SETTLE stops the redraws).
   DEFS.g2live = function (c) {
     var r = seeded(5), xs = [], noise = [];
     for (var x = -30; x <= 30; x += 1) {
@@ -833,11 +833,9 @@
       }
       if (start < 0) start = t;
       var tt = still ? 30 : t - start;
-      var amp = 0.05 / (1 + 0.45 * tt) + 0.01;
-      var slot = Math.floor(tt / 0.3), mix = tt / 0.3 - slot;
+      // One fixed set of measured points: the curve draws in and stays put, no shimmer.
       var pts = xs.map(function (x, i) {
-        var row = noise[i], n = row[slot % 48] * (1 - mix) + row[(slot + 1) % 48] * mix;
-        var v = Math.abs(x) < 0.01 ? 0.14 : model(x) + n * amp;
+        var v = Math.abs(x) < 0.01 ? 0.14 : model(x) + noise[i][0] * 0.018;
         return [sx(x), sy(v)];
       });
       var n = pts.length * ease(tt / 1.6);
@@ -859,7 +857,7 @@
       if (ca > 0 && k > MID) {
         var p0 = pts[MID];
         g.globalAlpha = ca;
-        dot(g, p0[0], p0[1], 9 + 3 * Math.sin(tt * 3), 'rgba(250,196,80,0.18)');
+        dot(g, p0[0], p0[1], 10, 'rgba(250,196,80,0.18)');
         g.strokeStyle = GOLD; g.lineWidth = 1.6;
         dot(g, p0[0], p0[1], 4.5);
         g.font = '600 12.5px ' + FONT;
@@ -892,7 +890,7 @@
   if (!charts.length) return;
 
   // Experiment plots stop redrawing once plotted; GUI views and the MCP result stay live.
-  var SETTLE = { antibunching: 3.6, tof: 3.6, lifetime: 3.6, bell: 3.6, qkd: 3.6, hom: 3.6, accuracy: 3.6 };
+  var SETTLE = { g2live: 2.8, antibunching: 3.6, tof: 3.6, lifetime: 3.6, bell: 3.6, qkd: 3.6, hom: 3.6, accuracy: 3.6 };
   charts.forEach(function (c) {
     c.settle = SETTLE[c.cv.getAttribute('data-chart')] || 0;
     c.inView = !('IntersectionObserver' in window);

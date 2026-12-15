@@ -21,10 +21,16 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         super().end_headers()
 
 
+class Server(http.server.ThreadingHTTPServer):
+    # The default backlog of 5 drops connections when a page asks for many files at once.
+    request_queue_size = 128
+    daemon_threads = True
+
+
 def main():
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 8000
     handler = functools.partial(Handler, directory=str(SITE))
-    with http.server.ThreadingHTTPServer(('', port), handler) as httpd:
+    with Server(('', port), handler) as httpd:
         print('Serving %s at http://localhost:%d (Ctrl+C to stop)' % (SITE, port))
         try:
             httpd.serve_forever()

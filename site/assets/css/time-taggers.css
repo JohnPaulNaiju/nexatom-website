@@ -6112,3 +6112,15 @@ main.page .tt-dark :is(h1, h2) {
   margin-left: auto;
   margin-right: auto;
 }
+
+/* The typed prompt on its way from the big field into the chat (tt-agent.js). */
+.tt-agent-ghost {
+  position: absolute;
+  z-index: 4;
+  min-height: 0;
+  margin: 0;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+
+.tt-agent.is-live .tt-agent-input { transition: opacity 0.5s ease; }
