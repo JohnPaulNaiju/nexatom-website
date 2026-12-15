@@ -7,6 +7,22 @@
   root.classList.add('js');
   var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // ---------- Arriving on a #section link: go straight there ----------
+  // With smooth scrolling on, the browser would otherwise glide down from the top through
+  // every scroll animation. Jump instantly, again once the page has finished laying out
+  // (scroll stages size themselves on load), then restore smooth scrolling for clicks.
+  var arrive = location.hash && location.hash.length > 1 &&
+    document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (arrive) {
+    var go = function () { arrive.scrollIntoView({ behavior: 'instant', block: 'start' }); };
+    root.style.scrollBehavior = 'auto';
+    go();
+    window.addEventListener('load', function () {
+      go();
+      setTimeout(function () { go(); root.style.scrollBehavior = ''; }, 300);
+    });
+  }
+
   // ---------- Header: solid once scrolled, menu toggle on small screens ----------
   var header = document.querySelector('.site-header');
   if (header) {
@@ -142,7 +158,7 @@
     ['.page:not(.tt-main) .media-card', 'gold', 'hover'],
     ['.page:not(.tt-main) .card:not(.media-card), .page:not(.tt-main) .metric', 'green', 'hover'],
     ['.page:not(.tt-main) .image-tile, .page:not(.tt-main) .product-visual', 'green', 'hover'],
-    ['.download-panel, .contact-form-panel, .cta-section', 'gold', 'line']
+    ['.download-panel, .cta-section', 'gold', 'line']
   ];
   FX.forEach(function (fx) {
     document.querySelectorAll(fx[0]).forEach(function (el) {

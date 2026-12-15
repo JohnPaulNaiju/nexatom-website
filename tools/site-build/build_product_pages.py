@@ -172,7 +172,7 @@ MODELS = {
         ],
         'performance': False,
         'cta': ('Plan a UTT160810 system', 'Discuss channel mapping, outputs, synchronisation and integration with the Nexatom team.',
-                [('contact/', 'Discuss your experiment', ''), ('downloads/utt810/sdk-preview/', 'SDK Preview', ' secondary'), ('products/time-taggers/', 'Compare models', ' secondary')]),
+                [('contact/', 'Discuss your experiment', ''), ('downloads/utt810/sdk-preview/', 'SDK Preview', ' secondary'), ('products/time-taggers/#compare', 'Compare models', ' secondary')]),
     },
     'utt32': {
         'model': 'utt3210', 'name': 'UTT3210', 'channels': 32,
@@ -205,7 +205,7 @@ MODELS = {
         ],
         'performance': False,
         'cta': ('Plan a UTT3210 system', 'Discuss channel count, synchronisation and integration with the Nexatom team.',
-                [('contact/', 'Discuss your experiment', ''), ('downloads/utt810/sdk-preview/', 'SDK Preview', ' secondary'), ('products/time-taggers/', 'Compare models', ' secondary')]),
+                [('contact/', 'Discuss your experiment', ''), ('downloads/utt810/sdk-preview/', 'SDK Preview', ' secondary'), ('products/time-taggers/#compare', 'Compare models', ' secondary')]),
     },
 }
 
