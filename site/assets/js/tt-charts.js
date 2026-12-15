@@ -298,7 +298,8 @@
     var norm = shape.reduce(function (a, b) { return a + b; }, 0);
     function fit(x) { return TOTAL / (SIG * Math.sqrt(2 * Math.PI)) * Math.exp(-(x - MU) * (x - MU) / (2 * SIG * SIG)); }
     return function (g, w, h, t) {
-      var frac = (1 - Math.exp(-t / 1.05)) * (1 + 0.012 * t);
+      // Fills to the full bell curve (peak about 16.5M) and holds there; SETTLE stops the redraws.
+      var frac = 1 - Math.exp(-t / 1.05);
       var total = TOTAL * frac;
       var box = { l: 58, t: 34, r: w - 18, b: h - 40 };
       var sx = lin(0, 200, box.l, box.r), sy = lin(-1e6, 20e6, box.b, box.t);
@@ -890,8 +891,8 @@
   });
   if (!charts.length) return;
 
-  // Experiment plots stop redrawing once plotted; GUI views and the MCP result stay live.
-  var SETTLE = { g2live: 2.8, antibunching: 3.6, tof: 3.6, lifetime: 3.6, bell: 3.6, qkd: 3.6, hom: 3.6, accuracy: 3.6 };
+  // Experiment plots, the MCP result and the histogram stop redrawing once plotted; the other GUI views stay live.
+  var SETTLE = { tihi: 6, g2live: 2.8, antibunching: 3.6, tof: 3.6, lifetime: 3.6, bell: 3.6, qkd: 3.6, hom: 3.6, accuracy: 3.6 };
   charts.forEach(function (c) {
     c.settle = SETTLE[c.cv.getAttribute('data-chart')] || 0;
     c.inView = !('IntersectionObserver' in window);
