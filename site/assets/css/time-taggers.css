@@ -5998,16 +5998,16 @@ main.page.tt-main {
   }
 }
 
-/* Phones and tablets: the home page's horizontal strip, right after the first section. */
+/* Phones and tablets: the home page's horizontal strip at the top of the second section,
+   on that section's own background, with no rules above or below. */
 .tt-trusted-strip {
-  border-bottom: 1px solid var(--line);
-  background: linear-gradient(180deg, var(--soft), #fff);
+  margin: -36px 0 40px;
 }
 
 .tt-trusted-strip .home-trusted {
   border-top: 0;
-  padding-top: 22px;
-  padding-bottom: 22px;
+  padding-top: 0;
+  padding-bottom: 0;
 }
 
 @media (min-width: 1024px) and (min-height: 600px) {

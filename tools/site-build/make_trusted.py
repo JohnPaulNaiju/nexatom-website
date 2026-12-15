@@ -96,18 +96,21 @@ def main(site):
         assert s.count('  </main>\n') == 1, page
         s = s.replace('  </main>\n', '  </main>\n' + aside, 1)
 
-        # Phones and tablets: the home page's horizontal strip, right after the first section.
+        # Phones and tablets: the home page's horizontal strip at the top of the second
+        # section, inside it, so it shares that section's background.
         prefix = '../' * (len(page.relative_to(site).parts) - 1)
-        strip = ('    <aside class="tt-trusted-strip" aria-label="Trusted by">\n'
-                 '      <div class="tt-wrap home-trusted">\n'
+        strip = ('      <aside class="tt-trusted-strip" aria-label="Trusted by">\n'
+                 '        <div class="tt-wrap home-trusted">\n'
                  '        <p class="home-trusted-label">Trusted by research groups and industry teams</p>\n'
                  '        <div class="home-trusted-viewport">\n        <div class="home-trusted-track">\n'
                  + row(False, prefix) + row(True, prefix) +
-                 '        </div>\n        </div>\n      </div>\n    </aside>\n')
-        s = re.sub(r'    <aside class="tt-trusted-strip".*?</aside>\n', '', s, flags=re.S)
+                 '        </div>\n        </div>\n        </div>\n      </aside>\n')
+        s = re.sub(r' *<aside class="tt-trusted-strip".*?</aside>\n', '', s, flags=re.S)
         start = s.index('<main')
         end = s.index('    </section>\n', start) + len('    </section>\n')
-        s = s[:end] + strip + s[end:]
+        second = re.compile(r'\s*<section[^>]*>\n').match(s, end)
+        assert second, page
+        s = s[:second.end()] + strip + s[second.end():]
         page.write_text(s)
     print('trusted: %d users' % len(USERS))
 
