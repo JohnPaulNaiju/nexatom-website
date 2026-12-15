@@ -133,10 +133,9 @@ MODELS = {
         'multi': 'Eight input channels support multi-channel event timing and analysis.',
         'gallery_head': ('In the lab', 'Hardware and software views', 'UTT810 combines enclosed timing hardware, GUI/API software, and a packaged instrument workflow for laboratory use.'),
         'gallery': [
-            ('utt810-box.png', 'Nexatom UTT810 enclosed 8-channel hardware', 'Enclosed 8-channel time tagger hardware with front-panel connectors.'),
-            ('utt810-product.jpg', 'Nexatom UTT 810 time tagger hardware, packaging, and software screens', 'UTT810 hardware, packaging and software.'),
+            ('utt810-3d-tall.jpg', 'Nexatom UTT810 enclosed 8-channel time tagger with eight SMA inputs on the top panel', 'Enclosed 8-channel time tagger with SMA inputs on the top panel.'),
             ('utt810-packaging-detail.jpg', 'Nexatom UTT810 packaging and product identity detail', 'Standard UTT810 packaging and product presentation.'),
-            ('utt810-software-detail.jpg', 'Nexatom UTT810 software screens showing histogram, coincidence, and correlation views', 'Measurement views for histogram, coincidence, and correlation workflows.'),
+            ('utt810-gui.jpg', 'Nexatom Time Tagger software with live count rate, time histogram, coincidence patterns and intensity correlator views', 'Live count rate, histogram, coincidence and correlation views in the Nexatom GUI.'),
         ],
         'performance': True,
         'cta': ('Get started with UTT810', 'Install the Windows software, then future updates are available inside the app.',

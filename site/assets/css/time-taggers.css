@@ -6124,3 +6124,12 @@ main.page .tt-dark :is(h1, h2) {
 }
 
 .tt-agent.is-live .tt-agent-input { transition: opacity 0.5s ease; }
+
+/* UTT810 "Hardware and software views": the GUI screenshot shows from its top (title bar,
+   menu and the first row of views) in wide tiles; the portrait render stays portrait on
+   phones instead of being cut to a 16:10 band. */
+.tt-photo-grid .tt-photo img[src*="utt810-gui"] { object-position: 50% 0; }
+
+@media (max-width: 860px), (max-height: 619px) {
+  .tt-photo-grid .tt-photo img[src*="-3d-tall"] { aspect-ratio: 4 / 5; }
+}
