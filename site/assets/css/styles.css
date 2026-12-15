@@ -2379,3 +2379,10 @@ main.page :is(h1, h2) {
 .button:focus-visible::before {
   opacity: 1;
 }
+
+/* Contact form: hints inside the fields read as soft grey text. */
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+  color: var(--muted);
+  opacity: 0.75;
+}
