@@ -21,6 +21,9 @@ python3 tools/site-build/build_product_pages.py "$PWD/site"
 - `build_product_pages.py` copies the shared sections (GUI, MCP, MCP agent, experiments,
   export, APIs) from the family page into each product page, with that model's specs, photos
   and 3D model. It then runs `apply_chrome.py`.
+- `make_trusted.py` writes the "Trusted by" name marks (`site/assets/images/trusted/`), the
+  scrolling strip on the home page and the vertical strip on the time tagger page, from its
+  `USERS` list. Run `apply_chrome.py` after it. To use an official logo, replace that user's SVG.
 - `apply_chrome.py` writes the shared header and footer into every page of the site. It can
   also run on its own: `python3 tools/site-build/apply_chrome.py "$PWD/site"`
   It also stamps every local CSS and JS link with a fingerprint of the file (`styles.css?v=…`),

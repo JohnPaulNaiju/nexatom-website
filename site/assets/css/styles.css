@@ -2054,8 +2054,8 @@ html:not(.js) .has-menu:hover .nav-menu {
 .home-trusted-row img {
   display: block;
   width: auto;
-  height: 34px;
-  opacity: 0.58;
+  height: 38px;
+  opacity: 0.62;
   filter: grayscale(1);
   transition: opacity 0.25s ease, filter 0.25s ease;
 }
