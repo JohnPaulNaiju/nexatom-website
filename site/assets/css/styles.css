@@ -374,8 +374,8 @@ a { color: var(--cyan); }
 .site-footer-base { align-items: center; }
 .site-footer-base > span:first-child { color: #b2c4ca; }
 
-/* The lion stands on the Indian tricolour, laid diagonally (green at the bottom left,
-   saffron at the top right) as a soft glow that fades into the footer on every side. */
+/* The lion stands on the Indian tricolour, laid diagonally (saffron at the top left,
+   green at the bottom right) as a soft glow that fades into the footer on every side. */
 .footer-mii {
   position: relative;
   display: block;
@@ -389,10 +389,10 @@ a { color: var(--cyan); }
   position: absolute;
   inset: -2px 4px;
   z-index: -1;
-  background: linear-gradient(45deg,
-    rgba(19, 136, 8, 0.55) 22%,
+  background: linear-gradient(135deg,
+    rgba(255, 153, 51, 0.55) 22%,
     rgba(255, 255, 255, 0.18) 50%,
-    rgba(255, 153, 51, 0.55) 78%);
+    rgba(19, 136, 8, 0.55) 78%);
   filter: blur(8px);
   -webkit-mask-image: radial-gradient(closest-side, #000 45%, transparent 100%);
   mask-image: radial-gradient(closest-side, #000 45%, transparent 100%);
