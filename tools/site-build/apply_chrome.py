@@ -155,10 +155,10 @@ def main(site):
         text = text[:m.start()] + header(P, cur.group(1) if cur else None) + text[m.end():]
         m = re.search(r'  <footer class="site-footer">.*?</footer>', text, re.S)
         text = text[:m.start()] + footer(P) + text[m.end():]
+        # Exactly one site.js, right after the footer (any old copy, fingerprinted or not, goes).
         tag = '<script src="%sassets/js/site.js"></script>' % P
-        text = re.sub(r'  <script src="[^"]*assets/js/site\.js"></script>\n', '', text)
-        if tag not in text:
-            text = text.replace('</footer>\n', '</footer>\n  ' + tag + '\n', 1)
+        text = re.sub(r'  <script src="[^"]*assets/js/site\.js(?:\?v=[0-9a-f]+)?"></script>\n', '', text)
+        text = text.replace('</footer>\n', '</footer>\n  ' + tag + '\n', 1)
         hook = "<script>document.documentElement.classList.add('js')</script>"
         if hook not in text:
             text = re.sub(r'(<meta name="viewport"[^>]*>)', r'\1\n  ' + hook, text, count=1)
