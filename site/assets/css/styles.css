@@ -1179,13 +1179,13 @@ main.page .home-hero-head h1 {
 .home-app-status b { flex: 1; font-weight: 600; text-align: center; }
 .home-app-status svg { width: 12px; height: 12px; opacity: 0.6; }
 
-/* The UTT810 sits beside the window, its near side over the window's corner. */
+/* The UTT810 sits beside the window, just above the laser screen. */
 .home-tagger.tt-viewer {
   position: absolute;
-  right: -1%;
-  bottom: -2%;
+  right: 2%;
+  bottom: calc(var(--stage) * 0.12);
   z-index: 2;
-  width: 33%;
+  width: 31%;
   border: 0;
   border-radius: 0;
   background: none;
@@ -1220,13 +1220,14 @@ main.page .home-hero-head h1 {
   opacity: 1;
 }
 
-/* The laser control screen sits at the right, above the UTT810, over the window's edge. */
+/* The laser control screen sits at the lower right, over the window's corner, with the
+   UTT810 just above it. Offsets are in stage widths (--stage) so the pair keeps its shape. */
 .home-laser {
   position: absolute;
-  top: 9%;
-  right: 0;
-  z-index: 1;
-  width: 31%;
+  right: -1%;
+  bottom: calc(var(--stage) * 0.02);
+  z-index: 3;
+  width: calc(var(--stage) * 0.4);
   height: auto;
   border: 1px solid rgba(255, 255, 255, 0.8);
   border-radius: 14px;
@@ -1237,15 +1238,15 @@ main.page .home-hero-head h1 {
 /* Phones and small tablets: the window shows the two top views, stacked, and the
    UTT810 sits over its lower edge. */
 @media (max-width: 760px) {
-  .home-stage { --stage: calc(100vw - 32px); padding-bottom: 40%; }
+  .home-stage { --stage: calc(100vw - 32px); padding-bottom: calc(var(--stage) * 0.52); }
   .home-app-fit { width: 100%; }
   .home-app { width: 680px; height: 880px; }
   .home-app-grid { grid-template-columns: minmax(0, 1fr); }
   .home-app-grid > .tt-guiwin:nth-child(n + 3),
   .home-app-status > span:nth-child(n + 6),
   .home-app-menu > span:nth-child(-n + 3) { display: none; }
-  .home-tagger.tt-viewer { right: -2%; bottom: 0; width: 58%; }
-  .home-laser { top: auto; right: auto; bottom: 15%; left: 0; width: 46%; border-radius: 10px; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.65), var(--shadow-lg); }
+  .home-tagger.tt-viewer { right: 8%; bottom: calc(var(--stage) * 0.2); width: 60%; }
+  .home-laser { right: 0; bottom: 0; width: 82%; border-radius: 10px; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.65), var(--shadow-lg); }
 }
 
 /* Cards */
