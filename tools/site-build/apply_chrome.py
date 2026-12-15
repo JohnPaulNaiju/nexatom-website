@@ -121,6 +121,15 @@ def footer(P):
       <span>&copy; <span data-year>2026</span> Nexatom Research &amp; Instruments Pvt. Ltd.</span>
       <span class="footer-mii"><img src="{P}assets/images/make-in-india.png" alt="Make in India" width="289" height="132" loading="lazy" decoding="async"></span>
     </div>
+    <div class="footer-wordmark" aria-hidden="true">
+      <svg viewBox="166 47 264 48" preserveAspectRatio="xMidYMid meet" focusable="false">
+        <defs><linearGradient id="footer-wordmark-ink" x1="0" y1="50" x2="0" y2="93" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity="0.13"/><stop offset="1" stop-color="#fff" stop-opacity="0.035"/></linearGradient></defs>
+        <g fill="none" stroke="url(#footer-wordmark-ink)" stroke-width="3.6">
+          <path d="M170.5 91V66L189.5 91V66M220 67.8H207.8V89.2H220M207.8 78.5H219M236.5 66L255.5 91M255.5 66L236.5 91M272 91L290 53L308 91M325 67.8H340M332.5 67.8V91M399.5 91L404 65.5L412.5 90L421 65.5L425.5 91"/>
+          <circle cx="368.5" cy="78.5" r="11.8"/>
+        </g>
+      </svg>
+    </div>
   </footer>'''.format(P=P, home=home)
 
 

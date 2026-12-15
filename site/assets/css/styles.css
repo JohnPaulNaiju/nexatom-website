@@ -2479,3 +2479,21 @@ main.page :is(h1, h2) {
 @media (max-width: 760px) {
   .bhd-soon { flex-direction: column; align-items: flex-start; padding: 24px; }
 }
+
+/* Footer: the NEXΛTOM wordmark, redrawn from the logo, set huge across the bottom in a
+   faint white that fades downward into the footer background. */
+.footer-wordmark {
+  position: relative;
+  max-width: 1160px;
+  margin: 8px auto 0;
+  padding-bottom: clamp(18px, 3vw, 36px);
+  pointer-events: none;
+  user-select: none;
+}
+
+.footer-wordmark svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
