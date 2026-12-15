@@ -196,15 +196,6 @@ a { color: var(--cyan); }
   box-shadow: 0 1px 2px rgba(22, 32, 38, 0.06), 0 6px 16px -8px rgba(45, 125, 86, 0.45);
 }
 
-.site-nav .nav-link[aria-current="page"]::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--green-hi);
-  box-shadow: 0 0 0 3px rgba(70, 201, 138, 0.18), 0 0 8px rgba(70, 201, 138, 0.6);
-}
-
 .site-nav .nav-link.nav-cta {
   margin-left: 4px;
   color: #fff;
@@ -957,8 +948,8 @@ body.lightbox-open {
 .home-hero-inner {
   width: 100%;
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  gap: 56px;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 40px;
   align-items: center;
   padding: 64px 0 72px;
 }
@@ -989,14 +980,14 @@ body.lightbox-open {
 }
 
 .home-hero-tagger {
-  width: 86%;
+  width: 100%;
   justify-self: end;
 }
 
 .home-hero-laser {
   position: relative;
   z-index: 1;
-  width: 58%;
+  width: 56%;
   margin-top: -18%;
   box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.7), var(--shadow-lg);
   order: 2;
@@ -1621,6 +1612,12 @@ body.lightbox-open {
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+/* On wide screens the menu opens on hover and on keyboard focus, so the chevron is not
+   shown; on phones it is the button that expands Products inside the menu. */
+@media (min-width: 861px) {
+  .nav-sub { display: none; }
 }
 
 .nav-sub svg { transition: transform 0.25s ease; }

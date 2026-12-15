@@ -82,6 +82,13 @@
     var railPct = rail.querySelector('.tt-rail-pct');
     var tops = [], railIdx = -1, railQueued = false;
     var trusted = document.querySelector('.tt-trusted');
+    // The pinned Trusted by column steps aside once the footer comes into view.
+    var footer = document.querySelector('.site-footer');
+    if (trusted && footer && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        trusted.classList.toggle('is-away', entries[0].isIntersecting);
+      }, { rootMargin: '0px 0px -12% 0px' }).observe(footer);
+    }
     var measureRail = function () {
       tops = railSecs.map(function (sec) { return sec.getBoundingClientRect().top + window.scrollY; });
       drawRail();

@@ -126,21 +126,21 @@
   document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
   // ---------- Card light ----------
-  // A moving line that glows where it is (.tt-beam) and a glow that follows the cursor
-  // (.tt-glow). Gold is the photon gold, used on hardware; green on software and data.
-  // 'hover' shows the line only on hover, 'line' keeps it running.
+  // A moving line that glows where it is (.tt-beam). Gold is the photon gold, used on
+  // hardware; green on software and data. 'hover' shows the line only on hover, 'line' keeps
+  // it running. ('glow' would add a hover lift and a cursor spotlight, .tt-glow; unused.)
   var FX = [
     // Time tagger pages
-    ['.tt-model-card', 'gold', 'hover glow'],
+    ['.tt-model-card', 'gold', 'hover'],
     ['.tt-bento .tt-photo', 'gold', 'hover'],
-    ['.tt-metric', 'gold', 'hover glow'],
+    ['.tt-metric', 'gold', 'hover'],
     ['.tt-cta, .tt-panel-diagram', 'gold', 'line'],
-    ['.tt-format, .tt-export-grid figure, .tt-file', 'green', 'hover glow'],
-    ['.tt-mcp-caps li', 'green', 'hover glow'],
-    ['.tt-app', 'green', 'hover glow'],
+    ['.tt-format, .tt-export-grid figure, .tt-file', 'green', 'hover'],
+    ['.tt-mcp-caps li', 'green', 'hover'],
+    ['.tt-app', 'green', 'hover'],
     // Rest of the site
-    ['.page:not(.tt-main) .media-card', 'gold', 'hover glow'],
-    ['.page:not(.tt-main) .card:not(.media-card), .page:not(.tt-main) .metric', 'green', 'hover glow'],
+    ['.page:not(.tt-main) .media-card', 'gold', 'hover'],
+    ['.page:not(.tt-main) .card:not(.media-card), .page:not(.tt-main) .metric', 'green', 'hover'],
     ['.page:not(.tt-main) .image-tile, .page:not(.tt-main) .product-visual', 'green', 'hover'],
     ['.download-panel, .contact-form-panel, .cta-section', 'gold', 'line']
   ];
