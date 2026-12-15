@@ -368,7 +368,8 @@
       tri.forEach(function (v) { counts.push(v * Math.max(0, L - 7)); });
 
       // Pattern list
-      var rowH = 20, top = 10;
+      // Rows tighten in short windows (the home page app) so the rate plot below keeps room.
+      var rowH = clamp(Math.round((h - 150) / 7.5), 13, 20), top = 10;
       g.font = '11.5px ' + FONT;
       g.textBaseline = 'middle';
       var barL = 64, barR = w - 84;

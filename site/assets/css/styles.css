@@ -947,60 +947,290 @@ body.lightbox-open {
 
 .home-hero-inner {
   width: 100%;
-  display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-  gap: 40px;
-  align-items: center;
   padding: 64px 0 72px;
 }
 
-.page:not(.tt-main) .home-hero h1 {
-  font-size: clamp(38px, 4.8vw, 62px);
+/* Full-width title and description on top, centred over the product. */
+.home-hero-head {
+  max-width: 1160px;
+  margin: 0 auto;
+  text-align: center;
 }
 
-.home-hero-copy p:first-of-type {
+.page:not(.tt-main) .home-hero-head h1 {
+  max-width: 1160px;
+  margin: 0 auto 20px;
+  font-size: clamp(38px, 4.2vw, 60px);
+  letter-spacing: -0.02em;
+}
+
+/* Centred over several lines, the title tints the end of each line rather than one sweep
+   across the whole box (which would split words in the middle). */
+main.page .home-hero-head h1 {
+  background: none;
   color: var(--ink);
-  font-size: 19px;
 }
 
-.home-hero-visuals {
+.home-hero-head h1 span {
+  background: linear-gradient(100deg, var(--ink) 0%, var(--ink) 55%, #0b6f82 88%, #2d7d56 100%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.home-hero-head p {
+  max-width: 720px;
+  margin: 0 auto;
+  color: var(--ink);
+  font-size: 18.5px;
+}
+
+.home-hero-head .actions {
+  justify-content: center;
+}
+
+/* The live software window, with the UTT810 (3D) beside it, overlapping a little.
+   The stage runs a little wider than the text column. */
+.home-stage {
+  --stage: min(1320px, calc(100vw - 48px));
   position: relative;
+  width: var(--stage);
+  margin: clamp(40px, 6vh, 64px) 0 0 calc(50% - var(--stage) / 2);
+  padding-bottom: 5%;
+}
+
+.home-app-fit {
+  position: relative;
+  width: 79%;
+  height: 560px; /* replaced by home-app.js with the scaled height */
+}
+
+.home-app {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  width: 1280px;
+  height: 800px;
+  overflow: hidden;
+  border: 1px solid #050505;
+  border-radius: 10px;
+  background: #1b1b1b;
+  color: #dcdcdc;
+  font: 13px/1.3 "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
+    0 60px 110px -50px rgba(8, 22, 26, 0.6),
+    0 28px 50px -30px rgba(8, 22, 26, 0.4);
+  transform: scale(var(--k, 0.8));
+  transform-origin: 0 0;
+}
+
+.home-app svg {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.home-app svg .f { fill: currentColor; stroke: none; }
+
+.home-app em {
+  margin-left: 4px;
+  font-size: 10px;
+  font-style: normal;
+  opacity: 0.8;
+}
+
+.home-app-title,
+.home-app-menu,
+.home-app-bar,
+.home-app-status {
+  display: flex;
+  flex: none;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.home-app-title {
+  gap: 8px;
+  height: 30px;
+  padding: 0 12px;
+  background: #0b0b0b;
+  color: #e8e8e8;
+  font-size: 12.5px;
+}
+
+.home-app-winctl {
+  display: inline-flex;
+  gap: 30px;
+  margin-left: auto;
+  color: #bdbdbd;
+}
+
+.home-app-winctl svg { width: 12px; height: 12px; }
+
+.home-app-menu {
+  gap: 22px;
+  height: 40px;
+  padding: 0 16px;
+  border-bottom: 1px solid #262626;
+  background: #161616;
+  font-weight: 600;
+}
+
+.home-app-menu > span,
+.home-app-bar > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.home-app-device {
+  padding: 4px 10px;
+  border: 1px solid rgba(95, 211, 154, 0.45);
+  border-radius: 6px;
+  background: rgba(95, 211, 154, 0.08);
+  color: #6fd9a4;
+}
+
+.home-app-push { margin-left: auto; }
+
+.home-app-bar {
+  gap: 20px;
+  height: 38px;
+  padding: 0 16px;
+  font-size: 13px;
+}
+
+.home-app-bar b { font-weight: 600; }
+.home-app-add { color: #73d2c4; }
+
+.home-app-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  flex: 1;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 12px;
+  min-height: 0;
+  padding: 2px 12px 10px;
 }
 
-.home-hero-laser,
-.home-hero-tagger {
-  display: block;
-  height: auto;
-  border: 1px solid rgba(255, 255, 255, 0.8);
-  border-radius: 18px;
-  background: #fff;
-  box-shadow: var(--shadow-lg);
+.home-app .tt-guiwin {
+  min-height: 0;
+  border: 1px solid #2b2b2b;
+  border-radius: 6px;
+  background: #222;
+  box-shadow: none;
 }
 
-.home-hero-tagger {
-  width: 100%;
-  justify-self: end;
+.home-app .tt-guiwin-bar {
+  height: 36px;
+  border-bottom-color: #2b2b2b;
+  background: #1f1f1f;
 }
 
-/* The product image is the hero: it runs past the content edge towards the window edge,
-   and the laser screen only tucks under its lower-left corner. */
-@media (min-width: 1081px) {
-  .home-hero-visuals {
-    margin-right: max(-150px, calc((1160px - 100vw) / 2));
-  }
+.home-app .tt-guiwin-plot { min-height: 0; }
 
-  .home-hero-laser { margin-left: -28px; }
+.home-app .tt-guiwin-foot {
+  flex-wrap: nowrap;
+  overflow: hidden;
+  padding: 8px 14px;
+  border-top-color: #2b2b2b;
+  background: #1f1f1f;
+  white-space: nowrap;
 }
 
-.home-hero-laser {
-  position: relative;
-  z-index: 1;
-  width: 44%;
-  margin-top: -5%;
-  box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.7), var(--shadow-lg);
-  order: 2;
+.home-app-status {
+  gap: 3px;
+  height: 24px;
+  padding-right: 3px;
+  background: #0e0e0e;
+  font-size: 11.5px;
+}
+
+.home-app-rate { padding: 0 10px; color: #cfcfcf; }
+
+.home-app-status > span:not(.home-app-rate) {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  height: 100%;
+  padding: 0 8px;
+  border-top: 2px solid #3f57c6;
+  background: linear-gradient(180deg, #1a2557, #121a40);
+  color: #e9ecff;
+}
+
+.home-app-status > span.is-hi {
+  border-top-color: #c63c3c;
+  background: linear-gradient(180deg, #5c1616, #3f0f0f);
+  color: #ffe9e9;
+}
+
+.home-app-status i { font-style: normal; opacity: 0.75; }
+.home-app-status b { flex: 1; font-weight: 600; text-align: center; }
+.home-app-status svg { width: 12px; height: 12px; opacity: 0.6; }
+
+/* The UTT810 sits beside the window, its near side over the window's corner. */
+.home-tagger.tt-viewer {
+  position: absolute;
+  right: -1%;
+  bottom: -2%;
+  z-index: 2;
+  width: 33%;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  overflow: visible;
+}
+
+.home-tagger::after { content: none; }
+
+.home-tagger::before {
+  content: "";
+  position: absolute;
+  left: 12%;
+  right: 10%;
+  bottom: 14%;
+  height: 16%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(8, 22, 26, 0.32), transparent);
+  filter: blur(8px);
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.home-tagger canvas {
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.home-tagger.is-live::before,
+.home-tagger.is-live canvas {
+  opacity: 1;
+}
+
+/* Phones and small tablets: the window shows the two top views, stacked, and the
+   UTT810 sits over its lower edge. */
+@media (max-width: 760px) {
+  .home-stage { --stage: calc(100vw - 32px); padding-bottom: 40%; }
+  .home-app-fit { width: 100%; }
+  .home-app { width: 680px; height: 880px; }
+  .home-app-grid { grid-template-columns: minmax(0, 1fr); }
+  .home-app-grid > .tt-guiwin:nth-child(n + 3),
+  .home-app-status > span:nth-child(n + 6),
+  .home-app-menu > span:nth-child(-n + 3) { display: none; }
+  .home-tagger.tt-viewer { right: 2%; bottom: 0; width: 64%; }
 }
 
 /* Cards */
