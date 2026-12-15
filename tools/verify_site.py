@@ -309,11 +309,11 @@ def main() -> None:
         "Laser control interface showing input and error signal plots",
         "View laser systems",
         "Universal time taggers",
-        "Closer look at Nexatom instrumentation and laboratory work",
+        "Balanced homodyne detector",
+        "Explore BHD",
         "Nexatom Universal Time Taggers",
         "16-in / 8-out custom board",
         "32-channel time tagger board",
-        "View time taggers",
     ]:
         if phrase not in products:
             fail(f"products index missing phrase: {phrase}")
