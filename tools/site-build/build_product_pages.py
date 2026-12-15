@@ -131,12 +131,6 @@ MODELS = {
         ],
         'coinc': 'Multi-fold coincidence histograms up to 8 channels.',
         'multi': 'Eight input channels support multi-channel event timing and analysis.',
-        'gallery_head': ('In the lab', 'Hardware and software views', 'UTT810 combines enclosed timing hardware, GUI/API software, and a packaged instrument workflow for laboratory use.'),
-        'gallery': [
-            ('utt810-3d-tall.jpg', 'Nexatom UTT810 enclosed 8-channel time tagger with eight SMA inputs on the top panel', 'Enclosed 8-channel time tagger with SMA inputs on the top panel.'),
-            ('utt810-packaging-detail.jpg', 'Nexatom UTT810 packaging and product identity detail', 'Standard UTT810 packaging and product presentation.'),
-            ('utt810-gui.jpg', 'Nexatom Time Tagger software with live count rate, time histogram, coincidence patterns and intensity correlator views', 'Live count rate, histogram, coincidence and correlation views in the Nexatom GUI.'),
-        ],
         'performance': True,
         'cta': ('Get started with UTT810', 'Install the Windows software, then future updates are available inside the app.',
                 [('downloads/utt810/', 'Download Windows software', ''), ('downloads/utt810/sdk-preview/', 'SDK Preview', ' secondary'), ('contact/', 'Contact Nexatom', ' secondary')]),
@@ -163,13 +157,6 @@ MODELS = {
         ],
         'coinc': 'Multi-fold coincidence histograms across the 16 inputs.',
         'multi': 'Sixteen inputs and eight outputs for timing systems that measure and drive events.',
-        'gallery_head': ('Hardware overview', 'Board inside the enclosure', 'The UTT160810 is built on a custom Nexatom time-tagging board for multi-channel input and synchronized output systems, with top-side signal-conditioning electronics and a connector-side RF interface.'),
-        'gallery': [
-            ('utt160810-enclosure.jpg', 'Nexatom UTT160810 enclosure with eight SMA outputs, sixteen SMA inputs, external clock and GPIO', 'UTT160810 enclosure: 8 outputs, 16 inputs.'),
-            ('tt-16-8-top.jpg', 'Top view of Nexatom 16 input 8 output time tagger PCB', 'Top-side view with Nexatom PCB silkscreen.'),
-            ('tt-16-8-bottom.jpg', 'Bottom view of Nexatom 16 input 8 output time tagger PCB connectors', 'Connector-side view of the custom board.'),
-            ('family-desk.jpg', 'Nexatom UTT160810, UTT3210 and UTT810 time taggers on a desk in front of their packaging', 'The UTT family with its packaging.'),
-        ],
         'performance': False,
         'cta': ('Plan a UTT160810 system', 'Discuss channel mapping, outputs, synchronisation and integration with the Nexatom team.',
                 [('contact/', 'Discuss your experiment', ''), ('downloads/utt810/sdk-preview/', 'SDK Preview', ' secondary'), ('products/time-taggers/#compare', 'Compare models', ' secondary')]),
@@ -196,13 +183,6 @@ MODELS = {
         ],
         'coinc': 'Multi-fold coincidence histograms across the 32 inputs.',
         'multi': 'Thirty-two input channels for detector arrays and high-channel-count event timing.',
-        'gallery_head': ('Hardware overview', 'Board inside the enclosure', 'The UTT3210 is built on a high-channel-count Nexatom time-tagging board that combines repeated channel electronics with a dense SMA connector interface.'),
-        'gallery': [
-            ('utt3210-enclosure.jpg', 'Nexatom UTT3210 enclosure with thirty-two SMA inputs, external clock and GPIO', 'UTT3210 enclosure with 32 SMA inputs.'),
-            ('tt-32-top.jpg', 'Top view of Nexatom 32-channel time tagger PCB', 'Top-side view with Nexatom PCB silkscreen.'),
-            ('tt-32-bottom.jpg', 'Bottom view of Nexatom 32-channel time tagger PCB connectors', 'Connector-side view of the 32-channel board.'),
-            ('family-lineup.jpg', 'Nexatom UTT3210 and UTT1610 boxes either side of the UTT810 and both multi-channel time taggers', 'The UTT family with its packaging.'),
-        ],
         'performance': False,
         'cta': ('Plan a UTT3210 system', 'Discuss channel count, synchronisation and integration with the Nexatom team.',
                 [('contact/', 'Discuss your experiment', ''), ('downloads/utt810/sdk-preview/', 'SDK Preview', ' secondary'), ('products/time-taggers/#compare', 'Compare models', ' secondary')]),
@@ -279,21 +259,6 @@ def build(slug, m):
       </div>
     </section>
 ''' % (head, body, m['ports']))
-    # Gallery
-    kicker, h2, intro = m['gallery_head']
-    s.append('''    <section class="tt-section" id="hardware">
-      <div class="tt-wrap">
-        <div class="tt-section-head tt-reveal">
-          <div class="tt-kicker">%s</div>
-          <h2>%s</h2>
-          <p>%s</p>
-        </div>
-        <div class="tt-photo-grid tt-bento">
-%s
-        </div>
-      </div>
-    </section>
-''' % (kicker, h2, intro, '\n'.join(figure(*g) for g in m['gallery'])))
     # Shared software sections
     for sec in ('gui', 'mcp', 'mcp-agent', 'experiments', 'export', 'api'):
         s.append(family_section(sec))

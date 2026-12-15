@@ -172,22 +172,7 @@ def main() -> None:
             "../../assets/images/laser-systems/ecdl-mount.png",
         },
         "products/time-taggers/utt810/index.html": {
-            "../../../assets/images/time-taggers/utt810-3d-tall.jpg",
-            "../../../assets/images/time-taggers/utt810-gui.jpg",
-            "../../../assets/images/time-taggers/utt810-packaging-detail.jpg",
             "../../../assets/images/time-taggers/utt810-working-setup.jpg",
-        },
-        "products/time-taggers/utt-16in-8out/index.html": {
-            "../../../assets/images/time-taggers/utt160810-enclosure.jpg",
-            "../../../assets/images/time-taggers/tt-16-8-top.jpg",
-            "../../../assets/images/time-taggers/tt-16-8-bottom.jpg",
-            "../../../assets/images/time-taggers/family-desk.jpg",
-        },
-        "products/time-taggers/utt32/index.html": {
-            "../../../assets/images/time-taggers/utt3210-enclosure.jpg",
-            "../../../assets/images/time-taggers/family-lineup.jpg",
-            "../../../assets/images/time-taggers/tt-32-top.jpg",
-            "../../../assets/images/time-taggers/tt-32-bottom.jpg",
         },
         "achievements/index.html": {
             "../assets/images/current-site/license-agreement-group.jpg",
@@ -405,7 +390,6 @@ def main() -> None:
         "16 input / 8 output time tagger",
         "pulse outputs (DTC)",
         "&lt;10 ps",
-        "Hardware overview",
         "Custom board for 16-input, 8-output timing systems",
         "assets/models/utt160810.glb",
     ]:
@@ -418,7 +402,6 @@ def main() -> None:
         "32-channel, 10 ps class",
         "32 input channels",
         "&lt;10 ps",
-        "Hardware overview",
         "Custom board for high-channel-count timing systems",
         "assets/models/utt3210.glb",
     ]:
