@@ -1774,7 +1774,7 @@ html:not(.js) .has-menu:hover .nav-menu {
 
 .nav-cat.is-on > .nav-pane {
   opacity: 1;
-  visibility: visible;
+  visibility: inherit; /* hidden with the menu while it is closed */
   transform: none;
   transition: opacity 0.18s ease, transform 0.25s ease;
 }

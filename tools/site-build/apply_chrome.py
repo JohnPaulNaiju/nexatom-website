@@ -2,8 +2,10 @@
 
 Usage: python3 apply_chrome.py <abs path to site/>
 Idempotent: replaces the existing <header class="site-header"> and <footer class="site-footer"> blocks,
-keeps the page's current nav item, adds site.js and the js class hook.
+keeps the page's current nav item, adds site.js and the js class hook, and fingerprints local
+CSS/JS links (?v=<hash>). Run it after changing any stylesheet or script.
 """
+import hashlib
 import re
 import sys
 from pathlib import Path
@@ -122,6 +124,23 @@ def footer(P):
   </footer>'''.format(P=P, home=home)
 
 
+ASSET_REF = re.compile(r'((?:href|src)="[^"]*?assets/((?:css|js)/[^"?#]+\.(?:css|js)))(?:\?v=[0-9a-f]+)?"')
+
+
+def fingerprint(text, site):
+    """Add ?v=<content hash> to local CSS and JS links, so browsers fetch a file again
+    whenever it changes instead of pairing a new page with an old cached stylesheet.
+    tt-3d.js is skipped: the 3D scripts import it by plain path, and a versioned preload
+    link would load it twice."""
+    def sub(m):
+        rel = m.group(2)
+        f = site / 'assets' / rel
+        if rel.startswith('js/vendor/') or rel == 'js/tt-3d.js' or not f.exists():
+            return m.group(1) + '"'
+        return '%s?v=%s"' % (m.group(1), hashlib.md5(f.read_bytes()).hexdigest()[:10])
+    return ASSET_REF.sub(sub, text)
+
+
 def main(site):
     site = Path(site)
     for page in sorted(site.rglob('*.html')):
@@ -143,6 +162,7 @@ def main(site):
         hook = "<script>document.documentElement.classList.add('js')</script>"
         if hook not in text:
             text = re.sub(r'(<meta name="viewport"[^>]*>)', r'\1\n  ' + hook, text, count=1)
+        text = fingerprint(text, site)
         page.write_text(text, encoding='utf-8')
         print('chrome', rel)
 

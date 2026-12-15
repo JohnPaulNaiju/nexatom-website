@@ -23,6 +23,9 @@ python3 tools/site-build/build_product_pages.py "$PWD/site"
   and 3D model. It then runs `apply_chrome.py`.
 - `apply_chrome.py` writes the shared header and footer into every page of the site. It can
   also run on its own: `python3 tools/site-build/apply_chrome.py "$PWD/site"`
+  It also stamps every local CSS and JS link with a fingerprint of the file (`styles.css?v=…`),
+  so visitors never get a new page with an old cached stylesheet. **Run it after editing any
+  file in `site/assets/css/` or `site/assets/js/`.**
 
 Run `verify_site.py` afterwards.
 
