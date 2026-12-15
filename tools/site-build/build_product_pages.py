@@ -373,6 +373,10 @@ def build(slug, m):
     </section>
 ''' % (h, p, actions(acts, '            '), m['channels']))
     s.append('  </main>\n')
+    # The vertical Trusted by strip, shared with the family page (written by make_trusted.py).
+    trusted = re.search(r'  <aside class="tt-trusted".*?</aside>\n', FAMILY, re.S)
+    if trusted:
+        s.append(trusted.group(0))
     s.append(FOOTER)
     s.append('</body>\n</html>\n')
     html = ''.join(s)

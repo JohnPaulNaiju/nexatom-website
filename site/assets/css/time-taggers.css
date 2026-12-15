@@ -5980,3 +5980,12 @@ main.page.tt-main {
   .tt-trusted-viewport { overflow-y: auto; }
   .tt-trusted-list[aria-hidden="true"] { display: none; }
 }
+
+/* Narrower laptops (kept last so it overrides the rules above): a slimmer strip with short names only, still clear of the content. */
+@media (min-width: 1300px) and (max-width: 1379.98px) and (min-height: 600px) {
+  .tt-trusted { display: flex; left: 8px; width: 80px; }
+  .tt-trusted-label { font-size: 8px; letter-spacing: 0.04em; }
+  .tt-trusted-list { gap: 20px; padding: 0 4px 20px; }
+  .tt-trusted-abbr { font-size: 10.5px; letter-spacing: -0.01em; }
+  .tt-trusted-name { display: none; }
+}

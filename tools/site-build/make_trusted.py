@@ -25,7 +25,7 @@ USERS = [
 ]
 
 # Names in the narrow time tagger strip that replace short name + full name.
-SIDE = {'iit-madras': 'IIT Madras', 'iit-kharagpur': 'IIT Kharagpur'}
+SIDE = {'iit-madras': 'IIT Madras', 'iit-kharagpur': 'IIT Kharagpur', 'csir-npl': 'CSIR&#8209;NPL'}  # non-breaking hyphen
 
 INK = '#1c2a31'
 FONT = 'Helvetica, Arial, sans-serif'
@@ -77,7 +77,7 @@ def main(site):
     def col(hidden):
         items = ''
         for abbr, lines, stem, alt, _, _ in USERS:
-            name = '' if not lines or stem in SIDE else '<span class="tt-trusted-name">%s</span>' % ' '.join(lines)
+            name = '' if not lines or stem in SIDE and stem != 'csir-npl' else '<span class="tt-trusted-name">%s</span>' % ' '.join(lines)
             items += '          <li><span class="tt-trusted-abbr">%s</span>%s</li>\n' % (SIDE.get(stem, abbr), name)
         return '        <ul class="tt-trusted-list"%s>\n%s        </ul>\n' % (' aria-hidden="true"' if hidden else '', items)
 
@@ -86,12 +86,14 @@ def main(site):
              '    <div class="tt-trusted-viewport">\n      <div class="tt-trusted-track">\n'
              + col(False) + col(True) +
              '      </div>\n    </div>\n  </aside>\n')
-    fam = site / 'products/time-taggers/index.html'
-    s = fam.read_text()
-    s = re.sub(r'  <aside class="tt-trusted".*?</aside>\n', '', s, flags=re.S)
-    assert s.count('  </main>\n') == 1
-    s = s.replace('  </main>\n', '  </main>\n' + aside)
-    fam.write_text(s)
+    # The family page and the three model pages (build_product_pages.py copies it too).
+    tt = site / 'products/time-taggers'
+    for page in [tt / 'index.html'] + sorted(tt.glob('*/index.html')):
+        s = page.read_text()
+        s = re.sub(r'  <aside class="tt-trusted".*?</aside>\n', '', s, flags=re.S)
+        assert s.count('  </main>\n') == 1, page
+        s = s.replace('  </main>\n', '  </main>\n' + aside)
+        page.write_text(s)
     print('trusted: %d users' % len(USERS))
 
 
