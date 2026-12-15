@@ -370,10 +370,38 @@ a { color: var(--cyan); }
   font-size: 13px;
 }
 
-.footer-tag {
-  font-family: var(--mono);
-  font-size: 12px;
-  letter-spacing: 0.06em;
+/* Footer base: the copyright and the Make in India lion share one light grey-blue. */
+.site-footer-base { align-items: center; }
+.site-footer-base > span:first-child { color: #b2c4ca; }
+
+/* The lion stands on the Indian tricolour, spread out into a soft glow that fades into
+   the footer background on every side. */
+.footer-mii {
+  position: relative;
+  display: block;
+  flex: none;
+  padding: 10px 26px;
+  isolation: isolate;
+}
+
+.footer-mii::before {
+  content: "";
+  position: absolute;
+  inset: -14px -30px;
+  z-index: -1;
+  background: linear-gradient(180deg,
+    rgba(255, 153, 51, 0.5) 14%,
+    rgba(255, 255, 255, 0.16) 50%,
+    rgba(19, 136, 8, 0.5) 86%);
+  filter: blur(10px);
+  -webkit-mask-image: radial-gradient(closest-side, #000 45%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 45%, transparent 100%);
+}
+
+.footer-mii img {
+  display: block;
+  width: auto;
+  height: 50px;
 }
 
 /* ====================================================================

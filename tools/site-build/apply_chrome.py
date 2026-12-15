@@ -119,7 +119,7 @@ def footer(P):
     </div>
     <div class="site-footer-base">
       <span>&copy; <span data-year>2026</span> Nexatom Research &amp; Instruments Pvt. Ltd.</span>
-      <span class="footer-tag">Precision light &middot; Timing &middot; Measurement</span>
+      <span class="footer-mii"><img src="{P}assets/images/make-in-india.png" alt="Make in India" width="289" height="132" loading="lazy" decoding="async"></span>
     </div>
   </footer>'''.format(P=P, home=home)
 
