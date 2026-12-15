@@ -2481,15 +2481,21 @@ main.page :is(h1, h2) {
 }
 
 /* Footer: the NEXΛTOM wordmark, redrawn from the logo, set huge across the bottom in a
-   faint white that fades downward into the footer background. */
+   faint white that fades downward. It sits behind the footer content, which is drawn
+   on top of it. */
 .footer-wordmark {
-  position: relative;
-  max-width: 1160px;
-  margin: 8px auto 0;
-  padding-bottom: clamp(18px, 3vw, 36px);
+  position: absolute;
+  left: 50%;
+  bottom: clamp(10px, 2vw, 24px);
+  z-index: 0;
+  width: min(1160px, calc(100% - 48px));
+  transform: translateX(-50%);
   pointer-events: none;
   user-select: none;
 }
+
+.site-footer-inner,
+.site-footer-base { z-index: 1; }
 
 .footer-wordmark svg {
   display: block;
