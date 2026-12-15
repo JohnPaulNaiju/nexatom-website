@@ -5861,22 +5861,23 @@ main.page.tt-main {
   .tt-agent-fig { transition: none; }
 }
 
-/* ---------- Trusted by (left edge of the first screen) ----------
-   The users of the time taggers drift slowly upward down the left side of the hero, set
-   straight onto the page like the home page strip: no card, muted names that light up on
-   hover, faded at both ends. It lives inside the hero, so it stays with the first screen
-   (through the sticky story on the family page) and scrolls away with it. */
+/* ---------- Trusted by (left edge of the window) ----------
+   The users of the time taggers drift slowly upward in a column pinned to the left edge of
+   the window, centred vertically, for the whole page: no card, muted names straight on the
+   page like the home page strip, lit on hover, faded at both ends. Light text over the dark
+   sections (tt-page.js sets is-dark along with the section rail). */
 
 .tt-trusted {
-  position: absolute;
+  position: fixed;
   top: 50%;
-  left: max(16px, calc((100vw - 1160px) / 2 - 116px));
-  z-index: 3;
+  left: 20px;
+  z-index: 40;
   display: none;
   flex-direction: column;
   align-items: center;
   width: 116px;
-  height: min(460px, 78%);
+  height: min(460px, calc(100svh - var(--tt-header, 72px) - 120px));
+  margin-top: calc(var(--tt-header, 72px) / 2);
   transform: translateY(-50%);
   font-family: var(--sans);
 }
@@ -5967,19 +5968,43 @@ main.page.tt-main {
 
 .tt-trusted-list li:hover .tt-trusted-name { opacity: 1; }
 
-/* Shown on laptop and desktop screens; the hero copy moves right to make room when the
+/* Shown on laptop and desktop screens; page content moves right to make room when the
    page margin is narrower than the strip. */
 @media (min-width: 1024px) and (min-height: 600px) {
   .tt-trusted { display: flex; }
 
-  .tt-story-copy {
+  .tt-story-copy,
+  .tt-event-log-wrap {
     left: max(160px, calc((100vw - 1160px) / 2 + 24px));
   }
 
-  .tt-hero > .tt-wrap {
+  .tt-main .tt-wrap {
     padding-left: max(24px, min(160px, calc(160px - (100vw - 1160px) / 2)));
   }
+
+  /* Full-width scroll stages (GUI, experiments) start right of the strip too. */
+  .tt-scrolltrack.is-scrolling .tt-scrolltrack-sticky > .tt-wrap {
+    max-width: none;
+    margin-left: max(136px, calc((100vw - 1400px) / 2));
+    margin-right: max(0px, calc((100vw - 1400px) / 2));
+    padding-left: 24px;
+  }
 }
+
+@media (min-width: 1340px) and (min-height: 600px) {
+  /* ...and stay clear of the section rail on the right. */
+  .tt-scrolltrack.is-scrolling .tt-scrolltrack-sticky > .tt-wrap {
+    margin-right: max(64px, calc((100vw - 1400px) / 2));
+  }
+}
+
+/* Over dark sections */
+.tt-trusted { transition: color 0.35s ease; }
+.tt-trusted.is-dark::after { background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.14) 25%, rgba(255, 255, 255, 0.14) 75%, transparent); }
+.tt-trusted.is-dark .tt-trusted-label,
+.tt-trusted.is-dark .tt-trusted-name { color: #9fb2ba; }
+.tt-trusted.is-dark .tt-trusted-abbr { color: #eef4f6; opacity: 0.6; }
+.tt-trusted.is-dark .tt-trusted-list li:hover .tt-trusted-abbr { color: #8fe0b8; opacity: 1; }
 
 @media (prefers-reduced-motion: reduce) {
   .tt-trusted-track { animation: none; }
