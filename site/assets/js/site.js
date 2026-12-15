@@ -35,6 +35,94 @@
     }
   }
 
+  // ---------- Products menu: opens on hover (closes after a short delay), click or keyboard ----------
+  var wide = function () { return window.innerWidth > 860; };
+  document.querySelectorAll('.has-menu').forEach(function (item) {
+    var btn = item.querySelector('.nav-sub');
+    var timer = 0;
+    var set = function (open) {
+      clearTimeout(timer);
+      item.classList.toggle('is-open', open);
+      if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+    item.addEventListener('pointerenter', function (e) {
+      if (e.pointerType === 'mouse' && wide()) set(true);
+    });
+    item.addEventListener('pointerleave', function (e) {
+      if (e.pointerType !== 'mouse' || !wide()) return;
+      clearTimeout(timer);
+      timer = setTimeout(function () { set(false); }, 240);
+    });
+    if (btn) btn.addEventListener('click', function () { set(!item.classList.contains('is-open')); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && item.classList.contains('is-open')) { set(false); if (btn) btn.focus(); }
+    });
+    document.addEventListener('click', function (e) {
+      if (wide() && item.classList.contains('is-open') && !item.contains(e.target)) set(false);
+    });
+    // Hovering a category shows its products; a short pause stops diagonal moves from flicking it.
+    var cats = Array.prototype.slice.call(item.querySelectorAll('.nav-cat'));
+    var pickTimer = 0;
+    var pick = function (cat) {
+      cats.forEach(function (c) { c.classList.toggle('is-on', c === cat); });
+    };
+    cats.forEach(function (cat) {
+      cat.addEventListener('pointerenter', function () {
+        if (!wide()) return;
+        clearTimeout(pickTimer);
+        pickTimer = setTimeout(function () { pick(cat); }, 90);
+      });
+      cat.addEventListener('pointerleave', function () { clearTimeout(pickTimer); });
+      cat.addEventListener('focusin', function () { if (wide()) pick(cat); });
+    });
+  });
+
+  // ---------- Gentle section snap ----------
+  // After the reader stops scrolling, if a section edge sits just below the header (the last
+  // bit of the previous section still showing) or just above it, ease it into place. Only
+  // after wheel, touch or keyboard scrolling, only in the direction they were going, and only
+  // within a small distance, so it never fights a deliberate position.
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main > section'));
+  if (!still && sections.length > 1) {
+    var lastInput = 0, snapAt = 0, lastY = window.scrollY, dir = 0, idle = 0;
+    var mark = function () { lastInput = performance.now(); };
+    window.addEventListener('wheel', mark, { passive: true });
+    window.addEventListener('touchmove', mark, { passive: true });
+    window.addEventListener('keydown', function (e) {
+      if (/^(ArrowUp|ArrowDown|PageUp|PageDown| |Spacebar|Home|End)$/.test(e.key)) mark();
+    });
+    var settle = function () {
+      var now = performance.now();
+      if (now - snapAt < 1000 || now - lastInput > 1200) return;
+      if (header && header.classList.contains('is-open')) return;
+      if (document.querySelector('.has-menu.is-open')) return;
+      var H = header ? header.offsetHeight : 0;
+      var room = window.innerHeight - H;
+      var reach = Math.min(170, room * 0.2);
+      var maxY = document.documentElement.scrollHeight - window.innerHeight;
+      if (window.scrollY <= 2 || window.scrollY >= maxY - 2) return;
+      var best = null;
+      sections.forEach(function (sec) {
+        var t = sec.getBoundingClientRect().top - H;
+        var near = dir > 0 ? t > 2 && t <= reach : dir < 0 ? t < -2 && t >= -reach : false;
+        if (near && (best === null || Math.abs(t) < Math.abs(best))) best = t;
+      });
+      if (best === null) return;
+      snapAt = now;
+      window.scrollTo({ top: Math.min(maxY, Math.round(window.scrollY + best)), behavior: 'smooth' });
+    };
+    window.addEventListener('scroll', function () {
+      var y = window.scrollY;
+      if (y !== lastY) dir = y > lastY ? 1 : -1;
+      lastY = y;
+      if (!('onscrollend' in window)) {
+        clearTimeout(idle);
+        idle = setTimeout(settle, 180);
+      }
+    }, { passive: true });
+    if ('onscrollend' in window) window.addEventListener('scrollend', settle);
+  }
+
   document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
   // ---------- Card light ----------

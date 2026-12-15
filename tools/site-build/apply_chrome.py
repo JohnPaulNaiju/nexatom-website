@@ -12,13 +12,64 @@ NAV = [('Home', ''), ('Products', 'products/'), ('Downloads', 'downloads/'),
        ('Achievements', 'achievements/'), ('Press', 'press/'), ('Team', 'team/'), ('Contact', 'contact/')]
 
 
+CHEVRON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>'
+
+
+def products_menu(P):
+    """The Products dropdown: categories on the left, each with a flyout of its products."""
+    def prod(href, img, name, spec):
+        return ('                    <a class="nav-prod" href="{P}{href}"><img src="{P}assets/images/nav/{img}" alt="" width="320" height="240" loading="lazy" decoding="async">'
+                '<span><b>{name}</b><small>{spec}</small></span></a>').format(P=P, href=href, img=img, name=name, spec=spec)
+    return '''          <div class="nav-menu" id="nav-products">
+            <p class="nav-menu-kicker">Products</p>
+            <ul class="nav-cats">
+              <li class="nav-cat is-on">
+                <a class="nav-cat-link" href="{P}products/time-taggers/"><span class="nav-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h3l2-6 3 12 2-8 2 4h6"/></svg></span><span class="nav-cat-text"><b>Time taggers</b><small>Picosecond event timing, 8 to 32 inputs</small></span>{chev}</a>
+                <div class="nav-pane">
+                  <p class="nav-pane-title">Universal time taggers</p>
+                  <div class="nav-prods">
+{p1}
+{p2}
+{p3}
+                  </div>
+                  <a class="nav-pane-all" href="{P}products/time-taggers/">Compare the family {chev}</a>
+                </div>
+              </li>
+              <li class="nav-cat">
+                <a class="nav-cat-link" href="{P}products/laser-systems/"><span class="nav-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h10v6H3zM13 12h8M18 9.5l3 2.5-3 2.5"/></svg></span><span class="nav-cat-text"><b>Tunable laser systems</b><small>CW lasers and laser control</small></span>{chev}</a>
+                <div class="nav-pane">
+                  <p class="nav-pane-title">Tunable laser systems</p>
+                  <a class="nav-feature" href="{P}products/laser-systems/"><img src="{P}assets/images/nav/laser.jpg" alt="" width="420" height="315" loading="lazy" decoding="async"><span><b>Precision laser systems</b><small>Continuously tunable CW lasers and control interfaces for quantum optics and spectroscopy.</small></span></a>
+                  <a class="nav-pane-all" href="{P}products/laser-systems/">View laser systems {chev}</a>
+                </div>
+              </li>
+              <li class="nav-cat">
+                <a class="nav-cat-link" href="{P}contact/"><span class="nav-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a4 4 0 0 1 8 0a4 4 0 0 0 8 0M4 6v12M20 6v12"/></svg></span><span class="nav-cat-text"><b>Balanced homodyne detector</b><small>BHD &middot; coming soon</small></span>{chev}</a>
+                <div class="nav-pane">
+                  <p class="nav-pane-title">Balanced homodyne detector</p>
+                  <div class="nav-soon"><span class="nav-badge">Coming soon</span><p>A balanced homodyne detector (BHD) is on the way. Tell us about your measurement and we will keep you posted.</p><a class="nav-pane-all" href="{P}contact/">Talk to us {chev}</a></div>
+                </div>
+              </li>
+            </ul>
+          </div>'''.format(P=P, chev=CHEVRON,
+                       p1=prod('products/time-taggers/utt810/', 'utt810.jpg', 'UTT810', '8 inputs'),
+                       p2=prod('products/time-taggers/utt-16in-8out/', 'utt160810.jpg', 'UTT160810', '16 inputs, 8 outputs'),
+                       p3=prod('products/time-taggers/utt32/', 'utt3210.jpg', 'UTT3210', '32 inputs'))
+
+
 def header(P, current):
     links = []
     for label, href in NAV:
         h = (P + href) or './'
-        attrs = ' class="nav-cta"' if label == 'Contact' else ''
+        cls = 'nav-link nav-cta' if label == 'Contact' else 'nav-link'
         cur = ' aria-current="page"' if label == current else ''
-        links.append('        <a%s href="%s"%s>%s</a>' % (attrs, h, cur, label))
+        link = '<a class="%s" href="%s"%s>%s</a>' % (cls, h, cur, label)
+        if label == 'Products':
+            links.append('        <div class="nav-item has-menu">\n          %s\n'
+                         '          <button class="nav-sub" type="button" aria-expanded="false" aria-controls="nav-products"><span class="sr-only">Show products</span>'
+                         '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>\n%s\n        </div>' % (link, products_menu(P)))
+        else:
+            links.append('        ' + link)
     home = P or './'
     return '''  <header class="site-header">
     <div class="site-header-inner">

@@ -15,13 +15,48 @@
       <a class="brand" href="../" aria-label="Nexatom Research &amp; Instruments home"><img class="brand-logo" src="../assets/images/nexatom-lockup.png" alt="Nexatom Research &amp; Instruments" width="451" height="158"></a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="sr-only">Menu</span><i></i><i></i></button>
       <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
-        <a href="../">Home</a>
-        <a href="../products/">Products</a>
-        <a href="../downloads/" aria-current="page">Downloads</a>
-        <a href="../achievements/">Achievements</a>
-        <a href="../press/">Press</a>
-        <a href="../team/">Team</a>
-        <a class="nav-cta" href="../contact/">Contact</a>
+        <a class="nav-link" href="../">Home</a>
+        <div class="nav-item has-menu">
+          <a class="nav-link" href="../products/">Products</a>
+          <button class="nav-sub" type="button" aria-expanded="false" aria-controls="nav-products"><span class="sr-only">Show products</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="nav-menu" id="nav-products">
+            <p class="nav-menu-kicker">Products</p>
+            <ul class="nav-cats">
+              <li class="nav-cat is-on">
+                <a class="nav-cat-link" href="../products/time-taggers/"><span class="nav-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h3l2-6 3 12 2-8 2 4h6"/></svg></span><span class="nav-cat-text"><b>Time taggers</b><small>Picosecond event timing, 8 to 32 inputs</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+                <div class="nav-pane">
+                  <p class="nav-pane-title">Universal time taggers</p>
+                  <div class="nav-prods">
+                    <a class="nav-prod" href="../products/time-taggers/utt810/"><img src="../assets/images/nav/utt810.jpg" alt="" width="320" height="240" loading="lazy" decoding="async"><span><b>UTT810</b><small>8 inputs</small></span></a>
+                    <a class="nav-prod" href="../products/time-taggers/utt-16in-8out/"><img src="../assets/images/nav/utt160810.jpg" alt="" width="320" height="240" loading="lazy" decoding="async"><span><b>UTT160810</b><small>16 inputs, 8 outputs</small></span></a>
+                    <a class="nav-prod" href="../products/time-taggers/utt32/"><img src="../assets/images/nav/utt3210.jpg" alt="" width="320" height="240" loading="lazy" decoding="async"><span><b>UTT3210</b><small>32 inputs</small></span></a>
+                  </div>
+                  <a class="nav-pane-all" href="../products/time-taggers/">Compare the family <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+                </div>
+              </li>
+              <li class="nav-cat">
+                <a class="nav-cat-link" href="../products/laser-systems/"><span class="nav-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h10v6H3zM13 12h8M18 9.5l3 2.5-3 2.5"/></svg></span><span class="nav-cat-text"><b>Tunable laser systems</b><small>CW lasers and laser control</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+                <div class="nav-pane">
+                  <p class="nav-pane-title">Tunable laser systems</p>
+                  <a class="nav-feature" href="../products/laser-systems/"><img src="../assets/images/nav/laser.jpg" alt="" width="420" height="315" loading="lazy" decoding="async"><span><b>Precision laser systems</b><small>Continuously tunable CW lasers and control interfaces for quantum optics and spectroscopy.</small></span></a>
+                  <a class="nav-pane-all" href="../products/laser-systems/">View laser systems <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+                </div>
+              </li>
+              <li class="nav-cat">
+                <a class="nav-cat-link" href="../contact/"><span class="nav-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a4 4 0 0 1 8 0a4 4 0 0 0 8 0M4 6v12M20 6v12"/></svg></span><span class="nav-cat-text"><b>Balanced homodyne detector</b><small>BHD &middot; coming soon</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+                <div class="nav-pane">
+                  <p class="nav-pane-title">Balanced homodyne detector</p>
+                  <div class="nav-soon"><span class="nav-badge">Coming soon</span><p>A balanced homodyne detector (BHD) is on the way. Tell us about your measurement and we will keep you posted.</p><a class="nav-pane-all" href="../contact/">Talk to us <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <a class="nav-link" href="../downloads/" aria-current="page">Downloads</a>
+        <a class="nav-link" href="../achievements/">Achievements</a>
+        <a class="nav-link" href="../press/">Press</a>
+        <a class="nav-link" href="../team/">Team</a>
+        <a class="nav-link nav-cta" href="../contact/">Contact</a>
       </nav>
     </div>
   </header>
