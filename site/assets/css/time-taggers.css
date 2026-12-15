@@ -6065,3 +6065,50 @@ main:has(> .tt-finale:last-child) ~ .site-footer a:hover {
 .page:not(.tt-main) > .tt-finale .tt-finale-facts a:hover {
   color: var(--tt-green-hi);
 }
+
+/* ---------- No status dots ----------
+   Kickers, badges, "live" labels and status lines read as plain text. Window controls
+   (the three dots in a mock window bar) and chart markers stay. */
+
+.tt-kicker::before,
+.tt-badge::before { content: none; }
+
+.tt-kicker { padding-left: 12px; }
+
+.tt-live-dot,
+.tt-guiwin-led,
+.tt-agent .tt-agent-status i,
+.tt-agent.is-busy .tt-agent-status i { display: none; }
+
+/* A finished tool call shows a plain check, not a green disc. */
+.tt-agent-tool-state { background: none; }
+.tt-agent-tool-state::after { border-color: var(--tt-green-hi); }
+
+/* Mock window controls in one neutral tone, like the other window bars. */
+.tt-plotwin-bar .tt-dots i,
+.tt-plotwin-bar .tt-dots i:nth-child(2),
+.tt-plotwin-bar .tt-dots i:nth-child(3) { background: rgba(22, 32, 38, 0.16); }
+
+.tt-agent-bar .tt-dots i,
+.tt-agent-bar .tt-dots i:nth-child(2),
+.tt-agent-bar .tt-dots i:nth-child(3) { background: rgba(255, 255, 255, 0.2); }
+
+/* ---------- Premium touches on dark sections (see styles.css) ---------- */
+
+main.page .tt-dark :is(h1, h2) {
+  background: linear-gradient(100deg, #fff 0%, #fff 58%, #a8e9cb 88%, #7fd0d8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.tt-dark .button.secondary::before {
+  background: linear-gradient(100deg, transparent 35%, rgba(70, 201, 138, 0.22) 100%);
+}
+
+/* Centred headings keep their place now that headings hug their text. */
+.tt-mcp-live .tt-mcp-hero h2,
+.tt-video-section .tt-section-head h2 {
+  margin-left: auto;
+  margin-right: auto;
+}

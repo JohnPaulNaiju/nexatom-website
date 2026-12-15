@@ -984,11 +984,21 @@ body.lightbox-open {
   justify-self: end;
 }
 
+/* The product image is the hero: it runs past the content edge towards the window edge,
+   and the laser screen only tucks under its lower-left corner. */
+@media (min-width: 1081px) {
+  .home-hero-visuals {
+    margin-right: max(-150px, calc((1160px - 100vw) / 2));
+  }
+
+  .home-hero-laser { margin-left: -28px; }
+}
+
 .home-hero-laser {
   position: relative;
   z-index: 1;
-  width: 56%;
-  margin-top: -18%;
+  width: 44%;
+  margin-top: -5%;
   box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.7), var(--shadow-lg);
   order: 2;
 }
@@ -2076,4 +2086,49 @@ html:not(.js) .has-menu:hover .nav-menu {
   .page:not(.tt-main) .home-hero { min-height: 0; }
   .home-trusted-row img { height: 28px; }
   .home-trusted-label { font-size: 10.5px; letter-spacing: 0.08em; }
+}
+
+/* ---------- No status dots ----------
+   Labels and pills read as plain text: no glowing green dots anywhere on the site. */
+
+.eyebrow::before { content: none; }
+.eyebrow { padding-left: 12px; }
+
+/* ---------- Premium touches ----------
+   Key titles (page and section headings) end in a short ink-to-teal gradient over their last
+   words; the heading box hugs its text so the tint lands on the words. Buttons warm into a
+   teal-to-green gradient towards their end on hover. Dark sections: time-taggers.css. */
+
+main.page :is(h1, h2) {
+  width: fit-content;
+  background: linear-gradient(100deg, var(--ink) 0%, var(--ink) 58%, #0b6f82 86%, #2d7d56 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.button {
+  position: relative;
+  isolation: isolate;
+}
+
+.button::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(100deg, transparent 30%, rgba(70, 201, 138, 0.6) 100%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.button.secondary::before {
+  background: linear-gradient(100deg, transparent 35%, rgba(70, 201, 138, 0.16) 100%);
+}
+
+.button:hover::before,
+.button:focus-visible::before {
+  opacity: 1;
 }

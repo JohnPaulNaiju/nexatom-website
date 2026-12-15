@@ -54,3 +54,8 @@ macOS command-line tools (AVFoundation) used to prepare the GUI clips in
 - `trim.swift SRC OUT START END` cuts a clip without re-encoding.
 - `cropper.swift` crops a region to a muted H.264 clip or a JPEG still (usage in the file).
 - `transcode.swift SRC OUT WIDTH HEIGHT BITRATE FPS` re-encodes to H.264.
+
+## Preview
+
+`python3 tools/serve.py` serves `site/` at http://localhost:8000 (and on your network at this
+computer's IP). It sends `Cache-Control: no-cache`, so browsers always pick up the latest edit.
