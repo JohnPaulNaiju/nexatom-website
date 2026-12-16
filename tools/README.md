@@ -34,8 +34,15 @@ Run `verify_site.py` afterwards.
 
 ## 3D models (`models/`)
 
-The web models in `site/assets/models/` come from the enclosure CAD (STEP) files, which are
-not in this repo.
+The web models in `site/assets/models/` are the finished Blender exports (December 2026):
+`nexAtom_UTT_8ch.glb` is `utt810.glb`, `nexAtom_UTT_16ch.glb` is `utt160810.glb` and
+`nexAtom_UTT_32ch.glb` is `utt3210.glb`. They carry their own materials and printed labels,
+so `site/assets/js/tt-3d.js` shows them as they are; it only finds the SMA jacks (nodes named
+`sma_jack_*`) for the input animation. To update a model, replace the file under the same name.
+
+The steps below are the older pipeline from the enclosure CAD (STEP) files, which are not in
+this repo. A raw CAD export like that has no textures, and `tt-3d.js` then gives it the
+product finish and a logo itself.
 
 1. `step2glb.py SRC.step OUT.glb [linear_deflection] [angular_deflection]` converts a STEP
    assembly to glTF. Needs OpenCascade's Python bindings (`pip install cadquery-ocp`).

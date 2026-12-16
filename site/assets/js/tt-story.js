@@ -83,7 +83,7 @@ function init() {
     loadTagger(url, story.dataset.logo ? JSON.parse(story.dataset.logo) : {}).then((m) => {
       model = m;
       pivot.add(m.object);
-      connectors = pickInputs(m.connectors);
+      connectors = pickInputs(m.connectors, m.size);
       const span = Math.max(m.size.x, m.size.z);
       camera.position.set(0, span * 2.5, span * 2.15);
       camera.lookAt(0, 0, 0);
@@ -91,18 +91,25 @@ function init() {
     }).catch(() => { story.dataset['3d'] = 'off'; });
   }
 
-  // UTT810 panel: a row of four inputs across one end plus the long-side row of four
-  // next to it; the opposite long-side row is GPIO.
-  function pickInputs(all) {
-    const key = (v) => Math.round(v * 1000);
-    const byZ = new Map();
-    all.forEach((c) => { const k = key(c.z); byZ.set(k, (byZ.get(k) || []).concat([c])); });
-    const ends = Array.from(byZ.values()).filter((g) => g.length >= 3);
-    if (!ends.length) return all.slice(0, N);
-    const end = ends.sort((a, b) => Math.abs(b[0].z) - Math.abs(a[0].z))[0];
-    const rest = all.filter((c) => end.indexOf(c) === -1);
-    const side = rest.filter((c) => c.x > 0).length >= 4 ? rest.filter((c) => c.x > 0) : rest.filter((c) => c.x <= 0);
-    return end.concat(side).slice(0, N);
+  // UTT810 top panel, as printed on it: inputs 1-4 along one long side (the +short-axis
+  // side), inputs 5-8 across the end next to them, GPIO along the other long side.
+  // Returned in input order: 1 farthest from the end column, 5 nearest the input row.
+  function pickInputs(all, size) {
+    const L = size.x >= size.z ? 'x' : 'z';
+    const S = L === 'x' ? 'z' : 'x';
+    const lines = (axis) => {
+      const by = new Map();
+      all.forEach((c) => { const k = Math.round(c[axis] * 1000); by.set(k, (by.get(k) || []).concat([c])); });
+      return Array.from(by.values()).filter((g) => g.length >= 3);
+    };
+    const ends = lines(L), rows = lines(S);
+    if (!ends.length || !rows.length) return all.slice(0, N);
+    const end = ends.sort((a, b) => Math.abs(b[0][L]) - Math.abs(a[0][L]))[0];
+    const row = rows.sort((a, b) => b[0][S] - a[0][S])[0];
+    const endAt = end[0][L], rowAt = row[0][S];
+    row.sort((a, b) => Math.abs(b[L] - endAt) - Math.abs(a[L] - endAt));
+    end.sort((a, b) => Math.abs(a[S] - rowAt) - Math.abs(b[S] - rowAt));
+    return row.concat(end).slice(0, N);
   }
 
   function pose(p) {

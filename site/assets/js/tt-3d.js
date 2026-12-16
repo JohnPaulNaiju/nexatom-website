@@ -1,6 +1,7 @@
-// Shared three.js helpers for the time tagger pages: load a converted CAD model,
-// give it the product finish (black anodised enclosure, gold SMA connectors, white logo),
-// and mount drag-to-rotate product viewers.
+// Shared three.js helpers for the time tagger pages: load a time tagger model, find its SMA
+// connectors, and mount drag-to-rotate product viewers. Finished models (Blender exports with
+// their own materials and printed labels) are shown as they are; a raw CAD export without
+// textures gets the product finish (black anodised enclosure, gold SMA connectors, white logo).
 import * as THREE from './vendor/three/three.module.js';
 import { GLTFLoader } from './vendor/three/loaders/GLTFLoader.js';
 import { RoomEnvironment } from './vendor/three/environments/RoomEnvironment.js';
@@ -34,14 +35,15 @@ const anodised = new THREE.MeshStandardMaterial({ color: 0x1c2125, metalness: 0.
 const anodisedEdge = new THREE.MeshStandardMaterial({ color: 0x111417, metalness: 0.5, roughness: 0.5 });
 const gold = new THREE.MeshStandardMaterial({ color: 0xd8b25e, metalness: 1.0, roughness: 0.28 });
 
-function styleModel(root) {
+function styleModel(root, finished) {
   root.traverse((o) => {
     if (!o.isMesh) return;
     if (isConnector(o)) {
-      o.material = gold;
+      if (!finished) o.material = gold;
       o.userData.connector = true;
       return;
     }
+    if (finished) return;
     const src = Array.isArray(o.material) ? o.material[0] : o.material;
     const c = src && src.color ? src.color : new THREE.Color(0.5, 0.5, 0.5);
     const max = Math.max(c.r, c.g, c.b), min = Math.min(c.r, c.g, c.b);
@@ -101,7 +103,9 @@ export function loadTagger(url, opts = {}) {
     cache.set(key, new Promise((resolve, reject) => {
       new GLTFLoader().load(url, async (gltf) => {
         const inner = gltf.scene;
-        styleModel(inner);
+        // A model with its own textures already carries its finish and printed labels.
+        const finished = (gltf.parser.json.textures || []).length > 0;
+        styleModel(inner, finished);
         inner.updateMatrixWorld(true);
 
         const body = new THREE.Box3();
@@ -124,7 +128,7 @@ export function loadTagger(url, opts = {}) {
           sizeX: body.max.x - body.min.x,
           sizeZ: body.max.z - body.min.z,
         };
-        await addLogo(object, top, opts);
+        if (!finished) await addLogo(object, top, opts);
 
         // One point per connector: the top centre of its box (merging boxes of multi-mesh parts).
         const pts = [];
