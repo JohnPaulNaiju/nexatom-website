@@ -2480,19 +2480,29 @@ main.page :is(h1, h2) {
   .bhd-soon { flex-direction: column; align-items: flex-start; padding: 24px; }
 }
 
-/* Footer: the NEXΛTOM wordmark, redrawn from the logo, set huge in the middle of the
-   footer in a faint white that fades downward. It sits behind the footer content,
-   which is drawn on top of it. */
+/* Footer: NEXΛTOM set huge in the site's bold sans (the Λ drawn as in the logo), in a
+   faint white that fades downward. It spans the footer, sits behind the content, and
+   its feet run a little past the bottom edge (the footer clips them). Each letter is
+   centred in its own slot, so the spacing holds whatever system font draws it. */
 .footer-wordmark {
   position: absolute;
-  top: 50%;
   left: 50%;
+  bottom: calc(min(100vw - 32px, 1600px) * -0.022);
   z-index: 0;
-  width: min(1160px, calc(100% - 48px));
-  transform: translate(-50%, -50%);
+  width: min(calc(100% - 32px), 1600px);
+  transform: translateX(-50%);
   pointer-events: none;
   user-select: none;
 }
+
+.footer-wordmark svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.footer-wordmark text { font-family: var(--sans); }
 
 .site-footer-inner,
 .site-footer-base { z-index: 1; }
