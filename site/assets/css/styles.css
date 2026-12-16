@@ -2481,15 +2481,17 @@ main.page :is(h1, h2) {
 }
 
 /* Footer: NEXΛTOM set huge in the site's bold sans (the Λ drawn as in the logo), in a
-   faint white that fades downward. It spans the footer, sits behind the content, and
-   its feet run a little past the bottom edge (the footer clips them). Each letter is
+   faint white that fades downward. It is 20% wider than the footer, so the outer
+   letters run just past the sides, sits behind the content, and its feet run a little
+   past the bottom edge (the footer clips all of these). Each letter is
    centred in its own slot, so the spacing holds whatever system font draws it. */
 .footer-wordmark {
+  --wm-w: min(calc((100vw - 32px) * 1.2), 1920px);
   position: absolute;
   left: 50%;
-  bottom: calc(min(100vw - 32px, 1600px) * -0.022);
+  bottom: calc(var(--wm-w) * -0.022);
   z-index: 0;
-  width: min(calc(100% - 32px), 1600px);
+  width: var(--wm-w);
   transform: translateX(-50%);
   pointer-events: none;
   user-select: none;
