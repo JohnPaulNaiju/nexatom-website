@@ -126,7 +126,7 @@ MODELS = {
         'ports': ports([('IN', [1, 2, 3, 4, 5, 6, 7, 8], ''), ('GPIO', [1, 2, 3, 4, None, None, None, None], 'is-gpio')],
                        {'label': 'UTT810 connector layout: eight inputs and four GPIO', 'items': [('USB 3', 'usb'), ('10 MHz sync on GPIO 2', ''), ('Power', 'usb')]}),
         'specs': [('Model', 'Nexatom UTT810 Universal Time Tagger'), ('Channels', '8 input channels, 4 GPIO')] + TIMING + [
-            ('Software', 'GUI and API with absolute time-tag saving; Nexatom MCP; C, C++, Python and MATLAB'),
+            ('Software', 'GUI and API with absolute time-tag saving; Nexatom MCP; C, C++, Python and MATLAB (MCP and MATLAB on Windows first, Linux coming soon)'),
             ('Synchronization', 'External 10 MHz TTL clock signal on GPIO pin 2. The GUI detects a valid clock when Use External Sync is enabled.'),
         ],
         'coinc': 'Multi-fold coincidence histograms up to 8 channels.',
@@ -150,7 +150,7 @@ MODELS = {
         'ports': ports([('OUT', [1, 2, 3, 4, 5, 6, 7, 8], 'is-out'), ('IN', [1, 2, 3, 4, 5, 6, 7, 8], ''), ('IN', [9, 10, 11, 12, 13, 14, 15, 16], '')],
                        {'label': 'UTT160810 connector layout: eight outputs and sixteen inputs', 'items': [('Ext. CLK', ''), ('GPIO', ''), ('USB 3', 'usb')]}),
         'specs': [('Model', 'Nexatom UTT160810 Universal Time Tagger'), ('Variant', '16 input / 8 output time tagger'), ('Channels', '16 input channels, 8 pulse outputs (DTC), GPIO')] + TIMING + [
-            ('Software', 'Native GUI, Nexatom MCP, C, C++, Python and MATLAB APIs; Fast TIHI and pulse outputs in the SDK preview'),
+            ('Software', 'Native GUI, Nexatom MCP, C, C++, Python and MATLAB APIs (MCP and MATLAB on Windows first, Linux coming soon); Fast TIHI and pulse outputs in the SDK preview'),
             ('Synchronization', 'Dedicated Ext. CLK input for an external 10 MHz reference'),
             ('Use case', 'Custom board for 16-input, 8-output timing systems'),
             ('Integration', 'Contact Nexatom for software and system integration details.'),
@@ -176,7 +176,7 @@ MODELS = {
         'ports': ports([('IN', list(range(1, 9)), ''), ('IN', list(range(9, 17)), ''), ('IN', list(range(17, 25)), ''), ('IN', list(range(25, 33)), '')],
                        {'label': 'UTT3210 connector layout: thirty-two inputs', 'items': [('Ext. CLK', ''), ('GPIO', ''), ('USB 3', 'usb')]}),
         'specs': [('Model', 'Nexatom UTT3210 Universal Time Tagger'), ('Variant', '32-channel, 10 ps class time tagger'), ('Channels', '32 input channels, GPIO')] + TIMING + [
-            ('Software', 'Native GUI, Nexatom MCP, C, C++, Python and MATLAB APIs'),
+            ('Software', 'Native GUI, Nexatom MCP, C, C++, Python and MATLAB APIs (MCP and MATLAB on Windows first, Linux coming soon)'),
             ('Synchronization', 'Dedicated Ext. CLK input for an external 10 MHz reference'),
             ('Use case', 'Custom board for high-channel-count timing systems'),
             ('Integration', 'Contact Nexatom for software and system integration details.'),
