@@ -87,17 +87,17 @@ def main() -> None:
         "assets/css/styles.css",
         "assets/images/nexatom-lockup.png",
         "assets/images/nexatom-favicon-filled.png",
-        "assets/images/laser-systems/ecdl-mount.png",
+        "assets/images/laser-systems/ecdl-mount.jpg",
         "assets/images/laser-systems/ecdl-gui-rpi3.png",
-        "assets/images/laser-systems/new-controller-sas.png",
+        "assets/images/laser-systems/new-controller-sas.jpg",
         "assets/images/current-site/portfolio.png",
-        "assets/images/current-site/closer-look.png",
+        "assets/images/current-site/closer-look.jpg",
         "assets/images/current-site/license-agreement-group.jpg",
         "assets/images/current-site/license-agreement-signing.jpg",
         "assets/images/current-site/press-dst.jpg",
         "assets/images/current-site/press-times-of-india.jpg",
         "assets/images/current-site/press-deccan-herald.png",
-        "assets/images/current-site/team-overview.png",
+        "assets/images/current-site/team-overview.jpg",
         "assets/images/time-taggers/utt810-working-setup.jpg",
         "assets/images/time-taggers/tt-accuracy-histogram.jpg",
         "assets/images/time-taggers/lineup-utt810.jpg",
@@ -121,6 +121,7 @@ def main() -> None:
         "assets/js/vendor/three/three.core.js",
         "assets/js/vendor/three/LICENSE",
         "assets/js/vendor/three/loaders/GLTFLoader.js",
+        "assets/js/vendor/three/libs/meshopt_decoder.module.js",
         "assets/js/vendor/three/utils/BufferGeometryUtils.js",
         "assets/js/vendor/three/environments/RoomEnvironment.js",
         "assets/videos/precision-laser-system.mp4",
@@ -138,8 +139,8 @@ def main() -> None:
         },
         "products/laser-systems/index.html": {
             "../../assets/images/laser-systems/ecdl-gui-rpi3.png",
-            "../../assets/images/laser-systems/new-controller-sas.png",
-            "../../assets/images/laser-systems/ecdl-mount.png",
+            "../../assets/images/laser-systems/new-controller-sas.jpg",
+            "../../assets/images/laser-systems/ecdl-mount.jpg",
         },
         "products/time-taggers/utt810/index.html": {
             "../../../assets/images/time-taggers/utt810-working-setup.jpg",
@@ -149,7 +150,7 @@ def main() -> None:
             "../assets/images/current-site/license-agreement-signing.jpg",
         },
         "team/index.html": {
-            "../assets/images/current-site/team-overview.png",
+            "../assets/images/current-site/team-overview.jpg",
         },
     }
     seen_expandable_images: dict[str, set[str]] = {}
@@ -437,7 +438,7 @@ def main() -> None:
     page_checks = {
         "achievements/index.html": ["Research-led instrumentation milestones", "Raman Research Institute", "quantum and spectroscopy", "License agreement signing"],
         "press/index.html": ["DST", "Times of India", "Deccan Herald", "press-dst.jpg", "press-times-of-india.jpg", "press-deccan-herald.png", "Trademarks"],
-        "team/index.html": ["highly talented and tenacious researchers", "researchers and engineers", "team-overview.png"],
+        "team/index.html": ["highly talented and tenacious researchers", "researchers and engineers", "team-overview.jpg"],
         "contact/index.html": ["subodh@nexatom.in", "+91 8884998660", "LinkedIn", "nexatom-lockup.png", "Send enquiry", "https://api.web3forms.com/submit", "85e41654-0c13-49c3-8842-cedf6db3bf3d", "Email", "Phone / WhatsApp", "Interest / Message"],
         "404.html": ["Page not found", "Return home"],
     }

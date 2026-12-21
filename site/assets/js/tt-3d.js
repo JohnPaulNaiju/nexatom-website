@@ -4,6 +4,7 @@
 // textures gets the product finish (black anodised enclosure, gold SMA connectors, white logo).
 import * as THREE from './vendor/three/three.module.js';
 import { GLTFLoader } from './vendor/three/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from './vendor/three/libs/meshopt_decoder.module.js';
 import { RoomEnvironment } from './vendor/three/environments/RoomEnvironment.js';
 
 export { THREE };
@@ -101,7 +102,8 @@ export function loadTagger(url, opts = {}) {
   const key = url + JSON.stringify(opts);
   if (!cache.has(key)) {
     cache.set(key, new Promise((resolve, reject) => {
-      new GLTFLoader().load(url, async (gltf) => {
+      // The web models are packed with gltfpack (meshopt compression), so the loader needs its decoder.
+      new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load(url, async (gltf) => {
         const inner = gltf.scene;
         // A model with its own textures already carries its finish and printed labels.
         const finished = (gltf.parser.json.textures || []).length > 0;

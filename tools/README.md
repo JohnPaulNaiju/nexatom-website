@@ -38,7 +38,20 @@ The web models in `site/assets/models/` are the finished Blender exports (Decemb
 `nexAtom_UTT_8ch.glb` is `utt810.glb`, `nexAtom_UTT_16ch.glb` is `utt160810.glb` and
 `nexAtom_UTT_32ch.glb` is `utt3210.glb`. They carry their own materials and printed labels,
 so `site/assets/js/tt-3d.js` shows them as they are; it only finds the SMA jacks (nodes named
-`sma_jack_*`) for the input animation. To update a model, replace the file under the same name.
+`sma_jack_*`) for the input animation.
+
+The files on the site are packed with [gltfpack](https://github.com/zeux/meshoptimizer)
+1.3 (meshopt compression and quantisation), which cuts each download from about 1.4 MB
+to about 0.4 MB with no visible change. `tt-3d.js` gives `GLTFLoader` the matching decoder,
+`vendor/three/libs/meshopt_decoder.module.js`. To update a model, pack the Blender export
+and replace the file under the same name:
+
+```
+gltfpack -i nexAtom_UTT_8ch.glb -o site/assets/models/utt810.glb -cc -kn -km -ke
+```
+
+`-kn` keeps the named nodes, so the `sma_jack_*` connectors stay findable; `-km` and `-ke`
+keep the materials and extras. Do not add `-tc` or `-si`: textures and geometry stay as exported.
 
 The steps below are the older pipeline from the enclosure CAD (STEP) files, which are not in
 this repo. A raw CAD export like that has no textures, and `tt-3d.js` then gives it the
