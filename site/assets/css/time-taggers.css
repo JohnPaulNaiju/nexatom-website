@@ -427,8 +427,11 @@ main.page.tt-main {
   transition: opacity 0.5s ease;
 }
 
+/* Once the 3D model is live the still image only fades out; it must not keep catching the
+   pointer, or dragging works only in the gaps around it. */
 .tt-viewer.is-live .tt-viewer-fallback {
   opacity: 0;
+  pointer-events: none;
 }
 
 .tt-viewer-hint {
@@ -443,6 +446,7 @@ main.page.tt-main {
   font-weight: 700;
   opacity: 0;
   transition: opacity 0.4s ease;
+  pointer-events: none;
 }
 
 .tt-viewer.is-live .tt-viewer-hint {
