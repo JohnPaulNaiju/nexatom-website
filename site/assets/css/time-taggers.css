@@ -16,7 +16,7 @@
   --tt-shadow: 0 1px 2px rgba(22, 32, 38, 0.04), 0 24px 48px -24px rgba(22, 32, 38, 0.24);
   --tt-shadow-lg: 0 2px 4px rgba(22, 32, 38, 0.04), 0 40px 80px -32px rgba(14, 26, 32, 0.38);
   --tt-dark: #0d171c;
-  --tt-sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --tt-sans: -apple-system, BlinkMacSystemFont, Inter, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
 @media (max-width: 860px) {
@@ -3386,8 +3386,15 @@ main.page.tt-main {
   letter-spacing: -0.035em;
 }
 
+/* The block span carries the last line and its own gradient, so it takes the room for the
+   descenders instead of the heading (see styles.css). */
+main.page .tt-mcp-head h2 {
+  padding-bottom: 0;
+}
+
 .tt-mcp-head h2 span {
   display: block;
+  padding-bottom: 0.2em;
   background: linear-gradient(90deg, #7fd0d8, var(--tt-green-hi));
   -webkit-background-clip: text;
   background-clip: text;
@@ -4926,7 +4933,7 @@ main:has(> .tt-finale:last-child) ~ .site-footer a:hover {
 }
 
 .tt-mcp-live .tt-mcp-hero h2 span {
-  padding-bottom: 0.08em;
+  padding-bottom: 0.2em;
   background: linear-gradient(90deg, #8fd3c8 10%, var(--tt-green-hi) 55%, #f3d48a 100%);
   -webkit-background-clip: text;
   background-clip: text;
