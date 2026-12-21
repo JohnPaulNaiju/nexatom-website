@@ -282,8 +282,8 @@ def main() -> None:
         "Balanced homodyne detector",
         "Explore BHD",
         "Nexatom Universal Time Taggers",
-        "16-in / 8-out custom board",
-        "32-channel time tagger board",
+        "View UTT160810",
+        "View UTT3210",
     ]:
         if phrase not in products:
             fail(f"products index missing phrase: {phrase}")
